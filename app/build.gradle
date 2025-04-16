@@ -25,6 +25,14 @@ dependencies {
     implementation libs.guava
 }
 
+sourceSets {
+   main {
+      resources {
+         srcDirs './src/main/resources'
+      }
+   }
+}
+
 // Apply a specific Java toolchain to ease working on different environments.
 java {
     toolchain {
@@ -44,6 +52,26 @@ jar {
       )
    }
 }
+
+task buildReactFrontend(type: Exec){
+   workingDir '../frontend'
+   commandLine 'npm', 'run', 'build'
+}
+
+task importReactFrontend(type: Copy){
+   dependsOn buildReactFrontend
+   delete './src/main/resources/public'
+   from '../frontend/dist'
+   into './src/main/resources/public'
+}
+
+tasks {
+   jar {
+      dependsOn importReactFrontend
+   }
+}
+
+
 
 tasks.named('test') {
     // Use JUnit Platform for unit tests.

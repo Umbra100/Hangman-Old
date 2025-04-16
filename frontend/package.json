@@ -5,11 +5,13 @@
   "source": "src/index.html",
   "scripts": {
     "start": "parcel",
-    "build": "parcel build"
+    "clean": "rimraf dist/*",
+    "build": "npm run clean && parcel build"
   },
   "dependencies": {
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "rimraf": "^6.0.1"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
