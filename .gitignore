@@ -4,3 +4,9 @@
 
 # Ignore Gradle build output directory
 build
+
+# Ignore unnecessary elements in the react frontend project
+frontend/node_modules/
+frontend/dist/
+frontend/.parcel-cache/
+frontend/.DS_Store
