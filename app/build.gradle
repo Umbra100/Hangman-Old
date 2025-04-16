@@ -8,7 +8,10 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
+    id 'com.gradleup.shadow' version '8.3.6'
 }
+apply plugin: 'java'
+apply plugin: 'com.gradleup.shadow'
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -18,8 +21,9 @@ repositories {
 dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation libs.junit.jupiter
-
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    implementation("io.javalin:javalin:6.6.0")
 
     // This dependency is used by the application.
     implementation libs.guava
@@ -31,6 +35,14 @@ sourceSets {
          srcDirs './src/main/resources'
       }
    }
+}
+
+shadowJar {
+    relocate 'io.javalin:javalin:6.6.0', 'shadow.io.javalin'
+    relocate 'org.slf4j:slf4j-simple:2.0.17', 'shadow.org.slf4j'
+    relocate 'com.fasterxml.jackson.core:jackson-databind:2.13.2', 'shadow.com.fasterxml.jackson.core'
+
+    archiveFileName = 'FinalProject.jar'
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -65,13 +77,10 @@ task importReactFrontend(type: Copy){
    into './src/main/resources/public'
 }
 
-tasks {
-   jar {
-      dependsOn importReactFrontend
-   }
+tasks.named('jar'){
+   dependsOn importReactFrontend
+   dependsOn shadowJar
 }
-
-
 
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
