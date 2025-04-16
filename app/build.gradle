@@ -34,7 +34,15 @@ java {
 
 application {
     // Define the main class for the application.
-    mainClass = 'finalproject.App'
+    mainClass = 'finalproject.Runner'
+}
+
+jar {
+   manifest {
+      attributes(
+         'Main-Class': 'finalproject.Runner'
+      )
+   }
 }
 
 tasks.named('test') {
