@@ -24,6 +24,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     implementation("io.javalin:javalin:6.6.0")
+    implementation("org.slf4j:slf4j-simple:2.0.16")
 
     // This dependency is used by the application.
     implementation libs.guava
@@ -39,7 +40,7 @@ sourceSets {
 
 shadowJar {
     relocate 'io.javalin:javalin:6.6.0', 'shadow.io.javalin'
-    relocate 'org.slf4j:slf4j-simple:2.0.17', 'shadow.org.slf4j'
+   //  relocate 'org.slf4j:slf4j-simple:2.0.17', 'shadow.org.slf4j'
     relocate 'com.fasterxml.jackson.core:jackson-databind:2.13.2', 'shadow.com.fasterxml.jackson.core'
 
     archiveFileName = 'FinalProject.jar'
@@ -77,8 +78,12 @@ task importReactFrontend(type: Copy){
    into './src/main/resources/public'
 }
 
-tasks.named('jar'){
+processResources {
    dependsOn importReactFrontend
+   duplicatesStrategy = DuplicatesStrategy.INCLUDE
+}
+
+tasks.named('jar'){
    dependsOn shadowJar
 }
 
