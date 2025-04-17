@@ -11,4 +11,4 @@ plugins {
 }
 
 rootProject.name = 'FinalProject'
-include('app')
+include('backend')
