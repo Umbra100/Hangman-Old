@@ -4,9 +4,9 @@
   "version": "0.0.0",
   "source": "src/index.html",
   "scripts": {
-    "start": "parcel",
-    "clean": "rimraf dist/*",
-    "build": "npm run clean && parcel build"
+    "start": "npm run clean && parcel",
+    "build": "npm run clean && parcel build",
+    "clean": "rimraf dist/*"
   },
   "dependencies": {
     "react": "^19.1.0",
