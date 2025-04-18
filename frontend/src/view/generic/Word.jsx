@@ -8,7 +8,7 @@ import styles from '../styling/Word.module.css'
  */
 export const Letter = ({children: letter}) => (
    <span className = {styles.letter}>
-      {letter}
+      {letter.toUpperCase()}
       {
          (letter !== ' ')
             ? <div className = {styles['letter-underline']}/> //If the letter is not a whitespace, create an underline

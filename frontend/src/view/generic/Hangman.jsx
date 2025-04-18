@@ -31,7 +31,7 @@ const SVGModel = {
  * @returns {JSX.Element}
  */
 const Hangman = (properties) => {
-   var {
+   const {
       stage = 9, 
       fillColor = new Color(104, 89, 133), 
       strokeColor = new Color(255, 255, 255), 
@@ -40,11 +40,12 @@ const Hangman = (properties) => {
 
    var models = [];
    var svgElements = [];
-   var style = {
-      fill: fillColor.createStyleString(),
+   const style = {fill: fillColor.createStyleString()};
+   const strokeStyle = {
+      fill: style.fill,
       stroke: strokeColor.createStyleString(),
       strokeWidth: strokeWidth
-   };
+   }
    
    //Adds all the model data to the models array
    for (let manModel in SVGModel.hangman){
@@ -57,7 +58,11 @@ const Hangman = (properties) => {
    //Converts all the svg raw model from models into useable html elements
    for (let index = 0; index < stage; index++){
       svgElements.push(
-         <path d = {models[index]} style = {style}/>
+         <path d = {models[index]} key = {index} style = {
+            (index > 5)
+               ? strokeStyle
+               : style
+         }/>
       )
    }
 
@@ -76,7 +81,9 @@ const Hangman = (properties) => {
  * @param {string} [properties.strokeWidth] The stroke width of the model (in CSS form)
  * @returns {JSX.Element} The stand path element
  */
-export const HangmanStand = ({fillColor = new Color(45, 33, 48), strokeColor, strokeWidth}) => {
+export const HangmanStand = (properties) => {
+   const {fillColor = new Color(45, 33, 48), strokeColor, strokeWidth} = properties;
+
    const model = SVGModel.stand;
    var style = {fill: fillColor.createStyleString()};
 
@@ -85,7 +92,7 @@ export const HangmanStand = ({fillColor = new Color(45, 33, 48), strokeColor, st
    if (strokeWidth !== undefined) style.strokeWidth = strokeWidth;
 
    return (
-      <path d = {model} style = {style}/>
+      <path d = {model} style = {style} {...properties}/>
    )
 }
 

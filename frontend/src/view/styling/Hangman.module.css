@@ -1,0 +1,18 @@
+.hangman-animation {
+   animation-name: swing;
+   animation-duration: 2s;
+   animation-iteration-count: infinite;
+   transform-origin: 27.5% 20%;
+}
+
+@keyframes swing {
+   0% {
+      rotate: -10deg;
+   }
+   50% {
+      rotate: 10deg;
+   }
+   100% {
+      rotate: -10deg;
+   }
+}
