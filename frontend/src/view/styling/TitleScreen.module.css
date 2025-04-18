@@ -1,0 +1,11 @@
+#hangman {
+   width: 25vw;
+   height: 25vw;
+   margin: auto;
+   display: block;
+}
+
+#title {
+   margin: auto;
+   width: fit-content;
+}

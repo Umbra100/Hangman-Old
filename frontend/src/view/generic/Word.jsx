@@ -1,4 +1,4 @@
-import styles from './styling/Word.module.css'
+import styles from '../styling/Word.module.css'
 
 /**
  * Creates a single letter element for the hangman word display
@@ -26,11 +26,14 @@ export const Letter = ({children: letter}) => (
  * @param {number} [properties.maxLineLength] The max line length to tolerate before the component starts making line breaks.
  * @returns {JSX.Element} The react component
  */
-const Word = ({children: word, maxLineLength}) => {
+const Word = (properties) => {
+   var {children: word, maxLineLength} = properties;
+   
    //Creates an array of characters and converts them into <Letter> components
-   var letters = word.split("").map(letter => (
-      <Letter>{letter.toUpperCase()}</Letter>
-   ));
+   var letters = word.split("");
+   for (let index = 0; index < letters.length; index++){
+      letters[index] = <Letter key = {index}>{letters[index]}</Letter>;
+   }
 
    //Checks if an maxLineLength is specified. If so it overwrites the whitespaces in the letters array with line breaks, wherever the line break is necessary.
    if (maxLineLength !== undefined && word.length > maxLineLength && word.includes(' ')){
@@ -50,9 +53,9 @@ const Word = ({children: word, maxLineLength}) => {
 
    //Returns the final element contained in a div.
    return (
-      <div className = {styles.word}>
+      <span className = {styles.word} {...properties}>
          {...letters}
-      </div>
+      </span>
    )
 }
 
