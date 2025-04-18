@@ -6,7 +6,7 @@
   "scripts": {
     "start": "npm run clean && parcel",
     "build": "npm run clean && parcel build",
-    "clean": "rimraf dist/*"
+    "clean": "rimraf --glob dist/*"
   },
   "dependencies": {
     "react": "^19.1.0",

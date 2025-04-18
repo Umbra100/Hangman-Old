@@ -1,4 +1,4 @@
-import Color from "../model/Color";
+import Color from "../../model/Color";
 
 //An object containing the raw SVG model data for the hangman and the stand.
 const SVGModel = {
@@ -38,6 +38,7 @@ const Hangman = ({stage = 9, fillColor = new Color(104, 89, 133), strokeColor = 
       stroke: strokeColor.createStyleString(),
       strokeWidth: strokeWidth
    };
+   
    //Adds all the model data to the models array
    for (let manModel in SVGModel.hangman){
       models.push(SVGModel.hangman[manModel]);
