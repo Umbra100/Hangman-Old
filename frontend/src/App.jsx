@@ -1,15 +1,12 @@
 import './App.css';
-import Hangman, { HangmanStand } from './ui/Hangman';
+import Word from './ui/Word';
 
 export function App() {
   return (
     <>
       <h1>Parcel React App</h1>
       <p>Edit <code>src/App.tsx</code> to get started!</p>
-      <svg>
-         <Hangman stage = {6}></Hangman>
-         <HangmanStand></HangmanStand>
-      </svg>
+      <Word>Test</Word>
     </>
   );
 }
