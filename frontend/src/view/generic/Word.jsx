@@ -18,11 +18,10 @@ export const Letter = ({children: letter}) => (
    </span>
 )
 
+
 class Word extends Component {
    #props
-   #word
    #lettersHTML = []
-   #maxLineLength
 
    /**
     * Creates a word display for the hangman UI. It essentially takes the word, splits it into characters and creates <Letter> components from them.
@@ -35,24 +34,25 @@ class Word extends Component {
    constructor(props){
       super(props);
       this.#props = props;
-      this.#word = props.children
       this.createListElements();
    }
 
+   /**@private */
    createListElements = () => {
+      const {children: word, maxLineLength} = this.#props;
       //Creates an array of characters and converts them into <Letter> components
-      var letters = this.#word.split("");
+      var letters = word.split("");
       for (let index = 0; index < letters.length; index++){
          letters[index] = <Letter key = {index}>{letters[index]}</Letter>;
       }
 
       //Checks if an maxLineLength is specified. If so it overwrites the whitespaces in the letters array with line breaks, wherever the line break is necessary.
-      if (this.#maxLineLength !== undefined && this.#word.length > this.#maxLineLength && this.#word.includes(' ')){
+      if (maxLineLength !== undefined && word.length > maxLineLength && word.includes(' ')){
          let breakCondition = false;
          let lastIndex = 0;
          while (!breakCondition){
-            let lineBreakIndex = this.#word.substring(lastIndex, lastIndex + this.#maxLineLength).lastIndexOf(' ') + lastIndex;
-            if (lastIndex + maxLineLength >= this.#word.length){
+            let lineBreakIndex = word.substring(lastIndex, lastIndex + maxLineLength).lastIndexOf(' ') + lastIndex;
+            if (lastIndex + maxLineLength >= word.length){
                breakCondition = true;
                continue;
             }
@@ -61,6 +61,8 @@ class Word extends Component {
             letters[lineBreakIndex] = <br/>;
          }
       }
+
+      this.#lettersHTML = letters;
    }
 
    render(){
