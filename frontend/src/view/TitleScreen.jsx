@@ -1,4 +1,4 @@
-import styles from './styling/TitleScreen.module.css'
+import styles from '../styling/screens/TitleScreen.module.css'
 import hangmanStyles from './styling/Hangman.module.css'
 import { Component } from "react";
 

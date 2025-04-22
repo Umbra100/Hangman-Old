@@ -1,8 +1,6 @@
 #hangman {
    width: 400px;
    height: 400px;
-   /* height: calc(600px - 20vw); */
-   /* height: calc(100% - 10vh); */
    margin: auto;
    display: block;
 }

@@ -1,0 +1,39 @@
+* {
+   color: rgb(31, 31, 31);
+}
+
+#usernameLabel {
+   font-family: "Courier New", Courier, monospace;
+   font-weight: bold;
+   font-size: 3vw;
+   text-align: center;
+   width: 100%;
+   margin: auto;
+   display: block;
+}
+
+#usernameInput {
+   font: "Verdana", Courier, monospace;
+   font-size: 1.6vw;
+   width: 50%;
+   resize: none;
+   margin: auto;
+   display: block;
+}
+
+#mainContainer {
+   width: 100%;
+   top: 40%;
+   position: absolute;
+   transform: translateY(-50%);
+}
+
+#playButton {
+   font: "Verdana", Courier, monospace;
+   font-size: 2vw;
+   margin: auto;
+   display: block;
+   width: 9vw;
+   height: 8vh;
+   cursor: pointer;
+}

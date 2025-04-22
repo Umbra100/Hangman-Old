@@ -1,7 +1,7 @@
-import TitleScreen from './view/TitleScreen';
+import UsernameScreen from "./view/UsernameScreen";
 
 export function App() {
   return (
-    <TitleScreen></TitleScreen>
+    <UsernameScreen></UsernameScreen>
   );
 }
