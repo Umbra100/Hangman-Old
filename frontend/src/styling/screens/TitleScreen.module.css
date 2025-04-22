@@ -49,7 +49,6 @@
 }
 #dual:focus {
    opacity: .5;
-   bottom: 3vw;
 }
 
 .backgroundGraphic {
@@ -65,4 +64,46 @@
 }
 .backgroundGraphic > path:hover {
    opacity: 0.5;
+   bottom: 5vw;
+   right: 4vw;
 }
+
+#dualMenuContainer {
+   width: fit-content;
+   position: absolute;
+   bottom: 33.2vh;
+   right: 5vw;
+}
+
+.dualMenuButton {
+   font-family: "Verdana", Courier, monospace;
+   font-weight: 500;
+   font-size: 1.4vw;
+   width: 7vw;
+   height: 6vw;
+   position: relative;
+   margin: calc(auto + 1vh);
+   border-radius: 0.2vw;
+   border-width: 0.1vw;
+   cursor: pointer;
+   transition: 0.5s;
+}
+
+#hostButton {
+   background-color: rgb(250, 145, 145);
+}
+#joinButton {
+   margin-top: 1vh;
+   background-color: rgb(252, 121, 121);
+}
+/* 
+#joinButton.menuAbort {
+   bottom: -15vh;
+}
+#joinButton.menuFocus {
+   bottom: 0vh;
+} */
+
+/* #hostButton {
+   bottom: -27vh;
+} */

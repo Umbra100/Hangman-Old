@@ -5,6 +5,7 @@ import { Component } from "react";
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import Word from "./generic/Word";
 import ChoiceButton from './titlescreen/ChoiceButton';
+import DualMenu from './titlescreen/DualMenu';
 
 const backgroundShapeColors = {
    darkTriangle: 'rgb(100, 138, 253)',
@@ -33,9 +34,10 @@ class TitleScreen extends Component {
             <div id = {styles.title}>
                <Word>Hangman</Word>
             </div>
-            
+
             <ChoiceButton buttonVersion = 'single'>Single</ChoiceButton>
             <ChoiceButton buttonVersion = 'dual'>Dual</ChoiceButton>
+            <DualMenu></DualMenu>
          </>
       )
    }

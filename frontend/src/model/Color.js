@@ -3,6 +3,12 @@ class Color {
    #green
    #blue
 
+   /**
+    * A color object useful for choosing color value through numbers
+    * @param {number} red The red value of the RGB color
+    * @param {number} green The green value of the RGB color
+    * @param {number} blue The blue value of the RGB color
+    */
    constructor(red, green, blue){
       this.#red = red;
       this.#blue = blue;

@@ -12,7 +12,7 @@ class ChoiceButton extends Component {
     * @param {"single" | "dual"} props.buttonVersion Decides which style of button to create based on this
     */
    constructor(props){
-      super(props);
+      super();
       this.#text = props.children;
       this.#buttonVersion = props.buttonVersion
 
