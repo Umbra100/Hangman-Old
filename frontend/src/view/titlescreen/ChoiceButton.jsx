@@ -1,5 +1,5 @@
 import { Component } from "react";
-import styles from '../styling/TitleScreen.module.css'
+import styles from '../../styling/screens/TitleScreen.module.css'
 
 class ChoiceButton extends Component {
    #props

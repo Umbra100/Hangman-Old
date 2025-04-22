@@ -1,6 +1,6 @@
 #hangman {
-   width: 400px;
-   height: 400px;
+   width: 25vw;
+   height: 25vw;
    margin: auto;
    display: block;
 }
@@ -13,9 +13,9 @@
 .choiceButton {
    font-family: "Verdana", Courier, monospace;
    font-weight: 500;
-   font-size: 5cap;
+   font-size: 3vw;
    color: rgb(45, 45, 45);
-   border-radius: 5px;;
+   border-radius: 0.4vw;
    position: absolute;
    width: 44%;
    height: 25%;
@@ -47,10 +47,17 @@
    background-color: rgb(255, 99, 99);
 }
 
-#backgroundGraphic {
-   width: 100%;
-   height: 100%;
-   left: 0;
-   top: 0;
+.backgroundGraphic {
+   width: 35vw;
+   height: 35vw;
    position: fixed;
+   top: 0;
+}
+
+.backgroundGraphic > path {
+   opacity: 1;
+   transition: 0.4s;
+}
+.backgroundGraphic > path:hover {
+   opacity: 0.5;
 }
