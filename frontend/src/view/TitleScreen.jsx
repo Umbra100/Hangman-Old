@@ -33,7 +33,7 @@ class TitleScreen extends Component {
             <div id = {styles.title}>
                <Word>Hangman</Word>
             </div>
-
+            
             <ChoiceButton buttonVersion = 'single'>Single</ChoiceButton>
             <ChoiceButton buttonVersion = 'dual'>Dual</ChoiceButton>
          </>
