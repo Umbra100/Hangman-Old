@@ -1,6 +1,6 @@
 /* Main letter styling */
 .letter {
-   font-size: 4vw;
+   font-size: 4rem;
    text-align: center;
    color: rgb(60, 61, 63);
    font-family: "Courier New", Courier, monospace;
@@ -18,8 +18,8 @@
 
 /* Styling for the letter underlines */
 .letter-underline {
-   width: 4vw;
-   height: 0.5vw;
+   width: 4rem;
+   height: 0.5rem;
    border-radius: 0.5vw;
    background-color: rgb(162, 194, 231);
    margin: -0.4vw auto auto auto;
