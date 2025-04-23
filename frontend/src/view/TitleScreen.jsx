@@ -4,7 +4,7 @@ import * as hangmanStyles from '../styling/Hangman.module.css'
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import Word from "./generic/Word";
 import BackButton from './generic/BackButton';
-import ChoiceButton from './titlescreen/ChoiceButton';
+import ChoiceButton from './titleScreen/ChoiceButton';
 
 const backgroundShapeColors = {
    darkTriangle: 'rgb(100, 138, 253)',
