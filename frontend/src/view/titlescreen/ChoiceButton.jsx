@@ -1,4 +1,5 @@
 import styles from '../../styling/screens/TitleScreen.module.css'
+import { useState } from 'react';
 
 /**
  * Creates a button component for choosing between single and dual player modes
@@ -8,32 +9,32 @@ import styles from '../../styling/screens/TitleScreen.module.css'
 const ChoiceButton = ({buttonVersion}) => {
    var content;
 
-   const [joinButtonStyle, setJoinButtonStyle] = useState({bottom: '-15vh'});
-   const [hostButtonStyle, setHostButtonStyle] = useState({bottom: '-27vh'});
+   const [joinButtonStyle, setJoinButtonStyle] = useState({bottom: '-15vh', opacity: 0});
+   const [hostButtonStyle, setHostButtonStyle] = useState({bottom: '-27vh', opacity: 0});
 
-   const onDualFocus = () => {
-      setJoinButtonStyle({bottom: '0vh'});
-      setHostButtonStyle({bottom: '0vh'});
+   const onMultiFocus = () => {
+      setJoinButtonStyle({bottom: '0vh', opacity: 1});
+      setHostButtonStyle({bottom: '0vh', opacity: 1});
    }
 
-   const onDualBlur = () => {
-      setJoinButtonStyle({bottom: '-15vh'});
-      setHostButtonStyle({bottom: '-27vh'});
+   const onMultiBlur = () => {
+      setJoinButtonStyle({bottom: '-15vh', opacity: 0});
+      setHostButtonStyle({bottom: '-27vh', opacity: 0});
    }
 
    if (buttonVersion == 'dual'){
       content = (
          <>
-            <div id = {styles.dualMenuContainer}>
-               <button className = {styles.dualMenuButton} id = {styles.hostButton} style = {hostButtonStyle}>Host</button><br/>
-               <button className = {styles.dualMenuButton} id = {styles.joinButton} style = {joinButtonStyle}>Join</button>
+            <div id = {styles.multiMenuContainer}>
+               <button className = {styles.multiMenuButton} id = {styles.hostButton} style = {hostButtonStyle}>Host</button><br/>
+               <button className = {styles.multiMenuButton} id = {styles.joinButton} style = {joinButtonStyle}>Join</button>
             </div>
-            <button className = {styles.choiceButton} id = {styles.dual} onFocus = {onDualFocus} onBlur = {onDualBlur}>Dual</button>
+            <button className = {styles.choiceButton} id = {styles.multi} onFocus = {onMultiFocus} onBlur = {onMultiBlur}>Multiplayer</button>
          </>
       );
    } else {
       content = (
-         <button className = {styles.choiceButton} id = {styles.single}>Single</button>
+         <button className = {styles.choiceButton} id = {styles.single}>Singleplayer</button>
       )
    }
 
