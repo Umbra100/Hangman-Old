@@ -51,13 +51,6 @@
    opacity: .5;
 }
 
-.backgroundGraphic {
-   width: 35vw;
-   height: 35vw;
-   position: fixed;
-   top: 0;
-}
-
 #multiMenuContainer {
    width: fit-content;
    position: absolute;
@@ -86,6 +79,12 @@
    margin-top: 1vh;
 }
 
+.backgroundGraphic {
+   width: 35vw;
+   height: 35vw;
+   position: absolute;
+   top: -1vh;
+}
 .backgroundGraphic > path {
    opacity: 1;
    transition: 0.4s;

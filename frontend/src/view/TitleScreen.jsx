@@ -1,5 +1,5 @@
-import styles from '../styling/screens/TitleScreen.module.css'
-import hangmanStyles from '../styling/Hangman.module.css'
+import * as styles from '../styling/screens/TitleScreen.module.css'
+import * as hangmanStyles from '../styling/Hangman.module.css'
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import Word from "./generic/Word";

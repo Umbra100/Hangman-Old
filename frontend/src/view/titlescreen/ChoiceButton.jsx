@@ -1,4 +1,4 @@
-import styles from '../../styling/screens/TitleScreen.module.css'
+import * as styles from '../../styling/screens/TitleScreen.module.css'
 import { useState } from 'react';
 
 /**
@@ -26,7 +26,7 @@ const ChoiceButton = ({buttonVersion}) => {
       content = (
          <>
             <div id = {styles.multiMenuContainer}>
-               <button className = {styles.multiMenuButton} id = {styles.hostButton} style = {hostButtonStyle}>Host</button><br/>
+               <button className = {styles.multiMenuButton} style = {hostButtonStyle}>Host</button><br/>
                <button className = {styles.multiMenuButton} id = {styles.joinButton} style = {joinButtonStyle}>Join</button>
             </div>
             <button className = {styles.choiceButton} id = {styles.multi} onFocus = {onMultiFocus} onBlur = {onMultiBlur}>Multiplayer</button>

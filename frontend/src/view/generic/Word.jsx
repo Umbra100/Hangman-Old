@@ -1,4 +1,4 @@
-import styles from '../../styling/Word.module.css'
+import * as styles from '../../styling/Word.module.css'
 
 /**
  * Creates a single letter element for the hangman word display
