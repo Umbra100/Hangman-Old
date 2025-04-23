@@ -8,12 +8,12 @@
    margin: 0.2vw 0.2vw;
    float: left;
    cursor: default;
+   transition: scale 0.2s, color 0.2s;
 }
 /* The hover animation for the letters */
 .letter:hover {
    scale: 1.2;
    color: rgb(80, 81, 83);
-   transition: 0.2s;
 }
 
 /* Styling for the letter underlines */

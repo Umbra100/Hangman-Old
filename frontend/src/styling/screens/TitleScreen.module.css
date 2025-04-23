@@ -19,7 +19,7 @@
    position: absolute;
    width: 44%;
    height: 25%;
-   transition-duration: 0.08s;
+   transition: background-color 0.08s;
    cursor: pointer;
 }
 
@@ -39,7 +39,7 @@
    bottom: 4vw;
    right: 4vw;
    background-color: rgb(255, 97, 97);
-   transition: 0.3s;
+   transition: background-color 0.3s, opacity 0.3s;
 }
 #multi:hover {
    background-color: rgb(252, 114, 114);
@@ -68,7 +68,7 @@
    border-radius: 0.2vw;
    border-width: 0.1vw;
    cursor: pointer;
-   transition: 0.5s;
+   transition: background-color 0.5s, bottom 0.35s;
    background-color: rgb(250, 145, 145);
 }
 .multiMenuButton:hover {
