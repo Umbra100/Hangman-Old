@@ -24,7 +24,7 @@ class SlideState {
 }
 
 const App = () => {
-   const StartingScreen = () => <TitleScreen transitionLeft = {transitionLeft}/>
+   const StartingScreen = () => <UsernameScreen transitionRight = {transitionRight}/>
 
    const transitionRight = (to) => {
       slides[slideOrder[0]].setContentState(getScreenRender('None'));
