@@ -32,7 +32,7 @@ const TitleScreen = ({transitionLeft}) => (
          <Word>Hangman</Word>
       </div>
       
-      <BackButton/>
+      <BackButton onClick = {() => transitionLeft('UsernameScreen')} isTransparent = {true}/>
 
       <ChoiceButton buttonVersion = 'single'>Single</ChoiceButton>
       <ChoiceButton buttonVersion = 'dual'>Dual</ChoiceButton>

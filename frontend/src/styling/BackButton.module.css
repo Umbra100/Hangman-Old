@@ -11,14 +11,22 @@
    top: 0.5vw;
    left: 0.8vw;
 
-   color: rgb(46, 46, 46);
+   color: rgb(86, 86, 86);
    background-color: rgb(154, 179, 255);
    border: 0.1vw solid rgb(92, 92, 92);
    border-radius: 0.2vw;
 
    cursor: pointer;
-   transition: background-color 0.15s;
+   transition: background-color 0.15s, opacity 0.3s;
 }
 .backButton:hover {
    background-color: rgb(172, 193, 255);
+}
+
+.backButtonTransparent {
+   opacity: 0.4;
+   transition: opacity 0.3s;
+}
+.backButtonTransparent:hover {
+   opacity: 1;
 }
