@@ -24,6 +24,8 @@ class SlideState {
 }
 
 const App = () => {
+   const StartingScreen = () => <TitleScreen transitionLeft = {transitionLeft}/>
+
    const transitionRight = (to) => {
       slides[slideOrder[0]].setContentState(getScreenRender('None'));
       slides[slideOrder[0]].setClassState('slideRight');
@@ -64,7 +66,7 @@ const App = () => {
    }
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>));
-   slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<UsernameScreen transitionRight = {transitionRight}/>));
+   slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>));
    slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>))
 
    return (

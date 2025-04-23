@@ -3,6 +3,7 @@ import * as hangmanStyles from '../styling/Hangman.module.css'
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import Word from "./generic/Word";
+import BackButton from './generic/BackButton';
 import ChoiceButton from './titlescreen/ChoiceButton';
 
 const backgroundShapeColors = {
@@ -30,7 +31,8 @@ const TitleScreen = ({transitionLeft}) => (
       <div id = {styles.title}>
          <Word>Hangman</Word>
       </div>
-      <button onClick = {() => transitionLeft('TitleScreen')} style = {{position: 'fixed'}}>test</button>
+      
+      <BackButton/>
 
       <ChoiceButton buttonVersion = 'single'>Single</ChoiceButton>
       <ChoiceButton buttonVersion = 'dual'>Dual</ChoiceButton>
