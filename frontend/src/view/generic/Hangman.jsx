@@ -1,4 +1,3 @@
-import { Component } from "react";
 import Color from "../../model/Color";
 
 //An object containing the raw SVG model data for the hangman and the stand.
@@ -19,102 +18,82 @@ const SVGModel = {
    stand: 'M 23 0 c -5 0 -6 1 -6 6 l 0 19 l 3 3 l 3 -3 l 0 -16 c 0 -2 1 -3 3 -3 l 38 0 c 2 0 3 1 3 3 l 0 75 l 3 3 l 3 -3 l 0 -78 c 0 -5 -1 -6 -6 -6 l -44 0 z'
 }
 
+/**
+ * Creates the hangman model contained in a <g> element.
+ * @param {object} props 
+ * @param {number} props.stage What stage the hangman is at, meaning what parts of the body it should show.
+ *    0 = Nothing
+ *    6 = Full body
+ *    9 = Full body + clothing
+ * @param {Color} [props.fillColor] The fill color of the model
+ * @param {Color} [props.strokeColor] The stroke color of the model
+ * @param {string} [props.strokeWidth] The stroke width of the model (in CSS unit format)
+ * @returns {JSX.ReactComponent}
+ */
+const Hangman = (props) => {
+   const {stage, fillColor, strokeColor, strokeWidth} = props;
 
-class Hangman extends Component {
-   #props
-   #pathElements = []
-   #stage
-   #normalStyle
-   #strokeStyle
 
-   /**
-    * Creates the hangman model contained in a <g> element.
-    * @param {object} $props 
-    * @param {number} $props.stage What stage the hangman is at, meaning what parts of the body it should show.
-    *    0 = Nothing
-    *    6 = Full body
-    *    9 = Full body + clothing
-    * @param {Color} [$props.fillColor] The fill color of the model
-    * @param {Color} [$props.strokeColor] The stroke color of the model
-    * @param {string} [$props.strokeWidth] The stroke width of the model (in CSS form)
-    */
-   constructor(props){
-      super(props);
-      this.#props = props;
-      this.#stage = props.stage;
-      this.#normalStyle = {
-         fill: (props.fillColor ?? new Color(104, 89, 133)).createStyleString()
-      };
-      this.#strokeStyle = {
-         fill: this.#normalStyle.fill,
-         stroke: (props.strokeColor ?? new Color(255, 255, 255)).createStyleString(),
-         strokeWidth: props.strokeWidth ?? '1px'
-      };
-
-      this.createProps();
+   var models = [];
+   var pathElements = [];
+   const normalStyle = {
+      fill: (fillColor ?? new Color(104, 89, 133)).createStyleString()
+   }
+   const strokeStyle = {
+      fill: normalStyle.fill,
+      stroke: (strokeColor ?? new Color(255, 255, 255)).createStyleString(),
+      strokeWidth: strokeWidth ?? '1px'
    }
 
-   /**@private */
-   createProps = () => {
-      var models = [];
-
-      //Adds all the model data to the models array
-      for (let manModel in SVGModel.hangman){
-         models.push(SVGModel.hangman[manModel]);
-      }
-      for (let clothesModel in SVGModel.hangmanClothes){
-         models.push(SVGModel.hangmanClothes[clothesModel]);
-      }
-
-      //Converts all the svg raw model from models into useable html elements
-      for (let index = 0; index < this.#stage; index++){
-         this.#pathElements.push(
-            <path d = {models[index]} key = {index} style = {
-               (index > 5)
-                  ? this.#strokeStyle
-                  : this.#normalStyle
-            }/>
-         )
-      }
+   //Adds all the model data to the models array
+   for (let manModel in SVGModel.hangman){
+      models.push(SVGModel.hangman[manModel]);
+   }
+   for (let clothesModel in SVGModel.hangmanClothes){
+      models.push(SVGModel.hangmanClothes[clothesModel]);
    }
 
-   render(){
-      return (
-         <g {...this.#props}>
-            {...this.#pathElements}
-         </g>
+   //Converts all the svg raw model from models into useable html elements
+   for (let index = 0; index < stage; index++){
+      pathElements.push(
+         <path d = {models[index]} key = {index} style = {
+            (index > 5)
+               ? strokeStyle
+               : normalStyle
+         }/>
       )
    }
+
+   //Returns the main element
+   return (
+      <g {...props}>
+         {...pathElements}
+      </g>
+   )
 }
 
-export class HangmanStand extends Component {
-   #props
-   #style
+/**
+ * Creates the <path> element used for the hangman stand
+ * @param {object} props 
+ * @param {Color} props.fillColor The color to fill the hangman stand with
+ * @param {Color} [props.strokeColor] The color to outline the hangman stand with
+ * @param {string} [props.strokeWidth] The width of the stroke in CSS unit format.
+ * @returns {JSX.ReactComponent}
+ */
+export const HangmanStand = (props) => {
+   const {fillColor, strokeColor, strokeWidth} = props;
 
-   /**
-    * Creates the hangman stand svg path element contains in a <g> tag
-    * @param {object} $props 
-    * @param {Color} [$props.fillColor] The fill color of the model
-    * @param {Color} [$props.strokeColor] The stroke color of the model
-    * @param {string} [$props.strokeWidth] The stroke width of the model (in CSS form)
-    */
-   constructor(props){
-      super(props);
-      this.#props = props;
-      this.#style = {
-         fill: (props.fillColor ?? new Color(45, 33, 48)).createStyleString()
-      }
-
-      //If these properties exist, then put them in the style object
-      if (props.strokeColor !== undefined) this.#style.stroke = strokeColor.createStyleString();
-      if (props.strokeWidth !== undefined) this.#style.strokeWidth = strokeWidth;
+   //Creates and checks for styling settings
+   const style = {
+      fill: (fillColor ?? new Color(45, 33, 48)).createStyleString()
    }
+   if (strokeColor !== undefined) style.stroke = strokeColor.createStyleString();
+   if (strokeWidth !== undefined) style.strokeWidth = strokeWidth;
 
-   render(){
-      return (
-         <path d = {SVGModel.stand} style = {this.#style} {...this.#props}/>
-      )
-   }
+   //Returns the path
+   return (
+      <path d = {SVGModel.stand} style = {style} {...props}/>
+   )
 }
 
 export default Hangman
