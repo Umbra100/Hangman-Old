@@ -11,7 +11,7 @@ const backgroundShapeColors = {
    whiteTriangle: 'rgb(255, 255, 255)'
 }
 
-const TitleScreen = () => (
+const TitleScreen = ({transitionLeft}) => (
    <>
       <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{left: '0'}}>
          <path d = 'M 250 0 L 0 150 L 0 0 L 200 0 Z' fill = {backgroundShapeColors.lightTriangle}/>
@@ -30,6 +30,7 @@ const TitleScreen = () => (
       <div id = {styles.title}>
          <Word>Hangman</Word>
       </div>
+      <button onClick = {() => transitionLeft('TitleScreen')} style = {{position: 'fixed'}}>test</button>
 
       <ChoiceButton buttonVersion = 'single'>Single</ChoiceButton>
       <ChoiceButton buttonVersion = 'dual'>Dual</ChoiceButton>

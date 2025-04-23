@@ -2,27 +2,50 @@ import { useState } from "react";
 import UsernameScreen from "./view/UsernameScreen";
 import TitleScreen from './view/TitleScreen'
 
-/**
- * @typedef {object} SlideState
- * @property {string} name
- * @property {string} slideClass
- * @property {function} setSlideClass
- * @property {JSX.ReactComponent} slideContent
- * @property {function} setSlideContent
- */
+var slides = {slideOne: null, slideTwo: null, slideThree: null};
+var slideOrder = ['slideOne', 'slideTwo', 'slideThree'];
 
-/**@type {SlideState[]} */
-var slides = [{}, {}, {}];
+class SlideState {
+   name
+   classState
+   contentState
+   #setClassState
+   #setContentState
+   constructor(name, classState, contentState){
+      this.name = name;
+      this.classState = classState[0];
+      this.contentState = contentState[0];
+      this.#setClassState = classState[1];
+      this.#setContentState = contentState[1];
+   }
+
+   setClassState = (arg) => this.#setClassState(arg)
+   setContentState = (arg) => this.#setContentState(arg)
+}
 
 const App = () => {
    const transitionRight = (to) => {
-      slides[0].setSlideContent(getScreenRender('none'));
-      slides[0].setSlideClass('slideRight');
+      slides[slideOrder[0]].setContentState(getScreenRender('None'));
+      slides[slideOrder[0]].setClassState('slideRight');
 
-      slides[1].setSlideClass('slideLeft');
+      slides[slideOrder[1]].setClassState('slideLeft');
+      
+      slides[slideOrder[2]].setContentState(getScreenRender(to));
+      slides[slideOrder[2]].setClassState('slideMiddle');
 
-      slides[2].setSlideContent(getScreenRender(to));
-      slides[2].setSlideClass('slideMiddle');
+      slideOrder.push(slideOrder.shift());
+   }
+
+   const transitionLeft = (to) => {
+      slides[slideOrder[0]].setContentState(getScreenRender(to));
+      slides[slideOrder[0]].setClassState('slideMiddle');
+
+      slides[slideOrder[1]].setClassState('slideRight');
+      
+      slides[slideOrder[2]].setContentState(getScreenRender('None'));
+      slides[slideOrder[2]].setClassState('slideLeft');
+
+      slideOrder.unshift(slideOrder.pop());
    }
 
    const getScreenRender = (componentName) => {
@@ -34,34 +57,26 @@ const App = () => {
             content = <UsernameScreen transitionRight = {transitionRight}/>;
             break;
          case 'TitleScreen':
-            content = <TitleScreen/>
+            content = <TitleScreen transitionLeft = {transitionLeft}/>
             break;
       }
       return content;
    }
 
-   const [slideOneClass, setSlideOneClass] = useState('slideLeft');
-   const [slideTwoClass, setSlideTwoClass] = useState('slideMiddle');
-   const [slideThreeClass, setSlideThreeClass] = useState('slideRight');
-
-   const [slideOneContent, setSlideOneContent] = useState(<></>);
-   const [slideTwoContent, setSlideTwoContent] = useState(<UsernameScreen transitionRight = {transitionRight}/>);
-   const [slideThreeContent, setSlideThreeContent] = useState(<TitleScreen/>);
-
-   slides[0] = {name: 'slideOne', slideClass: slideOneClass, setSlideClass: setSlideOneClass, slideContent: slideOneContent, setSlideContent: setSlideOneContent};
-   slides[1] = {name: 'slideTwo', slideClass: slideTwoClass, setSlideClass: setSlideTwoClass, slideContent: slideTwoContent, setSlideContent: setSlideTwoContent};
-   slides[2] = {name: 'slideThree', slideClass: slideThreeClass, setSlideClass: setSlideThreeClass, slideContent: slideThreeContent, setSlideContent: setSlideThreeContent};
+   slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>));
+   slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<UsernameScreen transitionRight = {transitionRight}/>));
+   slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>))
 
    return (
       <>
-         <section id = 'slideOne' className = {slideOneClass}>
-            {slideOneContent}
+         <section id = 'slideOne' className = {slides.slideOne.classState}>
+            {slides.slideOne.contentState}
          </section>
-         <section id = 'slideTwo' className  = {slideTwoClass}>
-            {slideTwoContent}
+         <section id = 'slideTwo' className  = {slides.slideTwo.classState}>
+            {slides.slideTwo.contentState}
          </section>
-         <section id = 'slideThree' className = {slideThreeClass}>
-            {slideThreeContent}
+         <section id = 'slideThree' className = {slides.slideThree.classState}>
+            {slides.slideThree.contentState}
          </section>
       </>
    )
