@@ -14,7 +14,7 @@ const UsernameScreen = ({transitionRight}) => (
          <path d = 'M 40 0 L 500 250 L 446 233 L 375 0 Z' fill = {backgroundShapeColors.whiteTriangle}/>
       </svg>
       <div id = {styles.mainContainer}>
-         <label id = {styles.usernameLabel}>What's Your Username?</label><br/>
+         <label for = {styles.usernameInput} id = {styles.usernameLabel}>What's Your Username?</label><br/>
          <textarea id = {styles.usernameInput} rows = {1}/><br/><br/>
          <button id = {styles.playButton} onClick = {() => transitionRight('TitleScreen')}>Play</button>
       </div>

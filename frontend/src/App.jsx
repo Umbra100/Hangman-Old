@@ -1,6 +1,7 @@
 import { useState } from "react";
 import UsernameScreen from "./view/UsernameScreen";
 import TitleScreen from './view/TitleScreen'
+import GameSettingsScreen from './view/GameSettingsScreen'
 
 var slides = {slideOne: null, slideTwo: null, slideThree: null};
 var slideOrder = ['slideOne', 'slideTwo', 'slideThree'];
@@ -24,7 +25,7 @@ class SlideState {
 }
 
 const App = () => {
-   const StartingScreen = () => <UsernameScreen transitionRight = {transitionRight}/>
+   const StartingScreen = () => <GameSettingsScreen/>
 
    const transitionRight = (to) => {
       slides[slideOrder[0]].setContentState(getScreenRender('None'));
