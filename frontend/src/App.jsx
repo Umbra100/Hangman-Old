@@ -2,6 +2,7 @@ import { useState } from "react";
 import UsernameScreen from "./view/UsernameScreen";
 import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
+import LoadingScreen from "./view/LoadingScreen";
 
 var slides = {slideOne: null, slideTwo: null, slideThree: null};
 var slideOrder = ['slideOne', 'slideTwo', 'slideThree'];
@@ -72,7 +73,8 @@ const App = () => {
       return content;
    }
 
-   const StartingScreen = () => getScreenRender('UsernameScreen');
+   // const StartingScreen = () => getScreenRender('UsernameScreen');
+   const StartingScreen = () => <LoadingScreen/>;
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>));
