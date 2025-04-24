@@ -74,7 +74,12 @@ const App = () => {
    }
 
    // const StartingScreen = () => getScreenRender('UsernameScreen');
-   const StartingScreen = () => <LoadingScreen/>;
+   const StartingScreen = () => <LoadingScreen
+      task = {new Promise((resolve, reject) => {
+         setTimeout(resolve, 3000);
+      })}
+      onCompletion = {() => {console.log('Done!')}}
+   >Waiting for opponent...</LoadingScreen>;
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>));
