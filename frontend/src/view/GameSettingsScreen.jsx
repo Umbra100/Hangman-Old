@@ -6,7 +6,7 @@ import InputSlider, { SliderSegment } from './gameSettingsScreen/InputSlider';
 import Hangman, { HangmanStand } from './generic/Hangman';
 
 const GameSettingsScreen = () => {
-   const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('withClothing');
+   const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('noClothing');
 
    const onChancesChange = (value) => {
       if (value == 6) setHangmanAppearanceClass('noClothing')
@@ -15,10 +15,13 @@ const GameSettingsScreen = () => {
 
    return (
       <>
-         <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{left: '0'}}>
-            <path d = 'M 250 0 L 0 150 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.light}/>
-            <path d = 'M 150 0 L 0 250 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.dark}/>
-            <path d = 'M 100 0 L 0 125 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.white}/>
+         <svg viewBox = '0 0 300 300' className = {styles.backgroundGraphic} id = {styles.bgTop}>
+            <path d = 'M 0 0 L 225 0 L 0 55 Z' fill = {ColorScheme.triangles.light}/>
+            <path d = 'M 0 0 L 150 0 L 0 65 Z' fill = {ColorScheme.triangles.dark}/>
+         </svg>
+         <svg viewBox = '0 0 300 300' className = {styles.backgroundGraphic} id = {styles.bgBottom}>
+            <path d = 'M 300 300 L 150 300 L 300 225 Z' fill = {ColorScheme.triangles.light}/>
+            <path d = 'M 300 300 L 75 300 L 300 262.5 Z' fill = {ColorScheme.triangles.dark}/>
          </svg>
          <svg viewBox = '0 0 100 110' id = {styles.hangman} className = {styles[hangmanAppearanceClass]}>
             <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' hasAnimation={true}></Hangman>

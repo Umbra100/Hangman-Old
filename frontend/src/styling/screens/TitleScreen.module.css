@@ -87,10 +87,8 @@
 }
 .backgroundGraphic > path {
    opacity: 1;
-   transition: 0.4s;
+   transition: opacity 0.4s;
 }
 .backgroundGraphic > path:hover {
    opacity: 0.5;
-   bottom: 5vw;
-   right: 4vw;
 }

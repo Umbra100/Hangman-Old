@@ -26,7 +26,7 @@ const InputSlider = (props) => {
    var segmentHTML = [];
    const segmentWidth = `${100 / segments.length}%`;
    const valueBand = 9999 / segments.length;
-   const [value, setValue] = useState(5045);
+   const [value, setValue] = useState(5043);
 
    for (let segment of segments){
       keyTrack += 2;

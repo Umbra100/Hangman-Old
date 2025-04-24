@@ -107,3 +107,25 @@
 .settingSlider:hover {
    scale: 1.1;
 }
+
+.backgroundGraphic {
+   width: 65vw;
+   height: 65vw;
+   position: absolute;
+}
+.backgroundGraphic > path {
+   opacity: 1;
+   transition: opacity 0.4s;
+}
+.backgroundGraphic > path:hover {
+   opacity: 0.5;
+}
+
+#bgTop {
+   left: 0;
+   top: -1vh;
+}
+#bgBottom {
+   right: 0;
+   bottom: 0vh;
+}
