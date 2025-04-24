@@ -11,10 +11,14 @@ export class SliderSegment {
 
 /**
  * @param {Object} props 
+ * @param {string} props.id 
  * @param {Array<SliderSegment>} props.segments
+ * @param {string} [props.labelText]
  * @returns 
  */
-const InputSlider = ({segments}) => {
+const InputSlider = (props) => {
+   const {segments, labelText = '', id} = props;
+   
    var segmentHTML = [];
    const segmentWidth = `${100 / segments.length}%`;
 
@@ -27,7 +31,9 @@ const InputSlider = ({segments}) => {
 
    return (
       <>
-         <input type = 'range' className = {styles.inputSlider} min = {0} max = {1000}/><br/>
+         <label className = {styles.sliderLabelText} for = {id}>{labelText}</label>
+         <input type = 'range' id = {id} className = {styles.inputSlider} min = {0} max = {1000}/>
+         <br/>
          <table className = {styles.segmentTable}>
             <tbody>
                <tr>

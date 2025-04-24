@@ -6,6 +6,8 @@
    background-color: rgb(232, 232, 232);
    border: 0.05vw solid rgb(133, 133, 133);
    border-radius: 5vw;
+
+   float: right;
 }
 
 .inputSlider::-webkit-slider-thumb {
@@ -16,6 +18,8 @@
 
    background-color: rgb(56, 56, 56);
    border-radius: 10vw;
+
+   transition: background-color 0.2s;
 }
 .inputSlider::-webkit-slider-thumb:hover {
    background-color: rgb(87, 87, 87);
@@ -41,6 +45,17 @@
    border-radius: 1vw;
 }
 
+.sliderLabelText {
+   font-family: "Courier New", Courier, monospace;
+   font-weight: 600;
+   font-size: 2vw;
+
+   position: relative;
+   left: 5.8vw;
+   top: 2.9vh;
+   float: right;
+}
+
 .segmentTable {
    width: 100%;
 }
@@ -49,4 +64,10 @@
 }
 .segmentTable > tbody > tr {
    width: 100%;
+   user-select: none;
+}
+
+
+#settingsSliders {
+   width: 40vw;
 }
