@@ -1,3 +1,4 @@
+import * as styles from '../../styling/Hangman.module.css';
 import Color from "../../model/Color";
 
 //An object containing the raw SVG model data for the hangman and the stand.
@@ -25,13 +26,15 @@ const SVGModel = {
  *    0 = Nothing
  *    6 = Full body
  *    9 = Full body + clothing
+ * @param {Color} [props.hasAnimation]
  * @param {Color} [props.fillColor] The fill color of the model
  * @param {Color} [props.strokeColor] The stroke color of the model
  * @param {string} [props.strokeWidth] The stroke width of the model (in CSS unit format)
  * @returns {JSX.ReactComponent}
  */
 const Hangman = (props) => {
-   const {stage, fillColor, strokeColor, strokeWidth} = props;
+   const {stage, fillColor, strokeColor, strokeWidth, hasAnimation} = props;
+   var adjustedProps;
 
 
    var models = [];
@@ -64,9 +67,14 @@ const Hangman = (props) => {
       )
    }
 
+   if (hasAnimation) {
+      adjustedProps = {...props, className: styles['hangman-animation']};
+      delete adjustedProps.hasAnimation;
+   }
+
    //Returns the main element
    return (
-      <g {...props}>
+      <g {...adjustedProps}>
          {...pathElements}
       </g>
    )

@@ -1,3 +1,12 @@
+#hangman {
+   position: absolute;
+   top: 5vw;
+   right: 4vw;
+
+   width: 32vw;
+   height: 32vw;
+}
+
 .inputSlider {
    appearance: none;
    width: 100%;
@@ -38,7 +47,6 @@
    text-align: center;
 
    margin: auto;
-   
 }
 
 .sliderSeparator {
@@ -54,6 +62,7 @@
    font-family: "Courier New", Courier, monospace;
    font-weight: 600;
    font-size: 2vw;
+   color: rgb(56, 56, 56);
 
    position: relative;
    left: calc(100% + 1vw);
@@ -72,7 +81,16 @@
    user-select: none;
 }
 
+#settingsForm {
+   position: absolute;
+   bottom: 3vh;
+   left: 2vw;
+}
 
 #settingsSliders {
    width: 40vw;
+}
+
+.settingSlider {
+   margin-bottom: 4vh;
 }

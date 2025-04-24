@@ -13,12 +13,13 @@ export class SliderSegment {
 /**
  * @param {Object} props 
  * @param {string} props.id 
+ * @param {string} props.className
  * @param {Array<SliderSegment>} props.segments
  * @param {string} [props.labelText]
  * @returns 
  */
 const InputSlider = (props) => {
-   const {segments, labelText = '', id} = props;
+   const {segments, labelText = '', id, className} = props;
    
    var segmentHTML = [];
    const segmentWidth = `${100 / segments.length}%`;
@@ -32,7 +33,7 @@ const InputSlider = (props) => {
    segmentHTML.pop();
 
    return (
-      <>
+      <div className = {className}>
          <label className = {styles.sliderLabelText}>{labelText}</label>
          <input 
             type = 'range' 
@@ -52,7 +53,7 @@ const InputSlider = (props) => {
                </tr>
             </tbody>
          </table>
-      </>
+      </div>
    )
 }
 export default InputSlider;
