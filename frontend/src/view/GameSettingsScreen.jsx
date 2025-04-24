@@ -4,8 +4,16 @@ import { useState } from 'react';
 
 import InputSlider, { SliderSegment } from './gameSettingsScreen/InputSlider';
 import Hangman, { HangmanStand } from './generic/Hangman';
+import Word from './generic/Word';
+import BackButton from './generic/BackButton';
 
-const GameSettingsScreen = () => {
+/**
+ * 
+ * @param {Object} props 
+ * @param {'singleplayer' | 'multiplayer'} props.gameType
+ * @returns 
+ */
+const GameSettingsScreen = ({gameType}) => {
    const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('noClothing');
 
    const onChancesChange = (value) => {
@@ -27,6 +35,19 @@ const GameSettingsScreen = () => {
             <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' hasAnimation={true}></Hangman>
             <HangmanStand key = {1} transform = 'translate(8, 0)'></HangmanStand>
          </svg>
+         <div id = {styles.title}>
+            <Word>{(
+               gameType == 'singleplayer'
+                  ? 'Game'
+                  : 'Match'
+            )}</Word><br/>
+            <Word>Settings</Word>
+         </div>
+         <span id = {styles.screenLabel}>{(
+            gameType == 'singleplayer'
+               ? 'Singleplayer Game'
+               : 'Multiplayer Game'
+         )}</span>
          <form id = {styles.settingsForm}>
             <div id = {styles.settingsSliders}>
                <InputSlider className = {styles.settingSlider} id = 'difficulty' labelText = 'Difficulty' segments = {[
@@ -45,7 +66,13 @@ const GameSettingsScreen = () => {
                   new SliderSegment('9', 9)
                ]} onChange = {onChancesChange} returnType = 'customValue'/>
             </div>
+            <button id = {styles.startButton} onClick = {(e) => {e.preventDefault()}}>{(
+               gameType == 'singleplayer'
+                  ? 'Play'
+                  : 'Create'
+            )}</button>
          </form>
+         <BackButton/>
       </>
    )
 }

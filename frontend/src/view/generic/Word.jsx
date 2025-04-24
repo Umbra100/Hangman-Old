@@ -34,22 +34,6 @@ const Word = (props) => {
       letters[index] = <Letter key = {index}>{letters[index]}</Letter>;
    }
 
-   //Checks if an maxLineLength is specified. If so it overwrites the whitespaces in the letters array with line breaks, wherever the line break is necessary.
-   if (maxLineLength !== undefined && word.length > maxLineLength && word.includes(' ')){
-      let breakCondition = false;
-      let lastIndex = 0;
-      while (!breakCondition){
-         let lineBreakIndex = word.substring(lastIndex, lastIndex + maxLineLength).lastIndexOf(' ') + lastIndex;
-         if (lastIndex + maxLineLength >= word.length){
-            breakCondition = true;
-            continue;
-         }
-
-         lastIndex = lineBreakIndex;
-         letters[lineBreakIndex] = <br/>;
-      }
-   }
-
    return (
       <span className = {styles.word} {...props}>
          {...letters}

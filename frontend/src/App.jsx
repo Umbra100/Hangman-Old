@@ -25,7 +25,7 @@ class SlideState {
 }
 
 const App = () => {
-   const StartingScreen = () => <GameSettingsScreen/>
+   const StartingScreen = () => <GameSettingsScreen gameType = "singleplayer"/>
 
    const transitionRight = (to) => {
       slides[slideOrder[0]].setContentState(getScreenRender('None'));

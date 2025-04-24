@@ -5,6 +5,12 @@
 
    width: 32vw;
    height: 32vw;
+
+   z-index: 3;
+   transition: scale 0.2s;
+}
+#hangman:hover {
+   scale: 1.1;
 }
 #hangman > g > path:nth-last-child(-n+3) {
    transition: opacity 0.3s;;
@@ -14,6 +20,34 @@
 }
 #hangman.noClothing > g > path:nth-last-child(-n+3) {
    opacity: 0;
+}
+
+#title {
+   position: absolute;
+   top: 25vh;
+   left: 10vw;
+   scale: 1.2;
+}
+#title > span {
+   float: left;
+}
+
+#screenLabel {
+   font-family: Verdana, Geneva, Tahoma, sans-serif;
+   font-size: 1.5vw;
+   color: rgb(117, 117, 117);
+   opacity: 0.3;
+
+   position: absolute;
+   top: 0.5vh;
+   right: 1vw;
+
+   user-select: none;
+   z-index: 3;
+   transition: opacity 0.3s;
+}
+#screenLabel:hover {
+   opacity: 1;
 }
 
 .inputSlider {
@@ -49,7 +83,7 @@
 }
 
 .sliderSegment {
-   font-family: "Courier New", Courier, monospace;
+   font-family: 'Courier New', Courier, monospace;
    font-weight: 600;
    font-size: 2vw;
    color: rgb(56, 56, 56);
@@ -92,20 +126,56 @@
 
 #settingsForm {
    position: absolute;
+   width: 100%;
+   bottom: 0;
+   left: 0;
+}
+
+#settingsSliders {
+   position: relative;
+   width: 40vw;
    bottom: 3vh;
    left: 2.4vw;
 }
 
-#settingsSliders {
-   width: 40vw;
-}
-
 .settingSlider {
-   margin-bottom: 4vh;
+   margin-bottom: 3vh;
    transition: scale 0.3s;
 }
 .settingSlider:hover {
    scale: 1.1;
+}
+
+#startButton {
+   font: Verdana, Courier, monospace;
+   font-size: 2.6vw;
+
+   padding-right: 1.2vw;
+   padding-left: 1.2vw;
+
+   position: absolute;
+   width: fit-content;
+   height: 5vw;
+   bottom: 19vh;
+   right: 22.63vw;
+
+   background-color: rgb(158, 189, 255);
+   border: 0.1vw solid rgb(56, 56, 56);
+   border-radius: 0.2vw;
+
+   cursor: pointer;
+   user-select: none;
+   z-index: 1;
+   transition: 
+      background-color 0.2s, 
+      scale 0.2s,
+      border-radius 0.2s
+   ;
+}
+#startButton:hover {
+   background-color: rgb(194, 213, 254);
+   scale: 1.2;
+   border-radius: 0.3vw;;
 }
 
 .backgroundGraphic {
@@ -128,4 +198,5 @@
 #bgBottom {
    right: 0;
    bottom: 0vh;
+   z-index: 1;
 }
