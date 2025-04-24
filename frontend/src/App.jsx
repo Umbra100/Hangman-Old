@@ -25,30 +25,30 @@ class SlideState {
 }
 
 const App = () => {
-   const StartingScreen = () => <GameSettingsScreen gameType = "singleplayer"/>
+   const transitions = {
+      slideRight: (to) => {
+         slides[slideOrder[0]].setContentState(getScreenRender('None'));
+         slides[slideOrder[0]].setClassState('slideRight');
 
-   const transitionRight = (to) => {
-      slides[slideOrder[0]].setContentState(getScreenRender('None'));
-      slides[slideOrder[0]].setClassState('slideRight');
+         slides[slideOrder[1]].setClassState('slideLeft');
+         
+         slides[slideOrder[2]].setContentState(getScreenRender(to));
+         slides[slideOrder[2]].setClassState('slideMiddle');
 
-      slides[slideOrder[1]].setClassState('slideLeft');
+         slideOrder.push(slideOrder.shift());
+      },
       
-      slides[slideOrder[2]].setContentState(getScreenRender(to));
-      slides[slideOrder[2]].setClassState('slideMiddle');
+      slideLeft: (to) => {
+         slides[slideOrder[0]].setContentState(getScreenRender(to));
+         slides[slideOrder[0]].setClassState('slideMiddle');
 
-      slideOrder.push(slideOrder.shift());
-   }
+         slides[slideOrder[1]].setClassState('slideRight');
+         
+         slides[slideOrder[2]].setContentState(getScreenRender('None'));
+         slides[slideOrder[2]].setClassState('slideLeft');
 
-   const transitionLeft = (to) => {
-      slides[slideOrder[0]].setContentState(getScreenRender(to));
-      slides[slideOrder[0]].setClassState('slideMiddle');
-
-      slides[slideOrder[1]].setClassState('slideRight');
-      
-      slides[slideOrder[2]].setContentState(getScreenRender('None'));
-      slides[slideOrder[2]].setClassState('slideLeft');
-
-      slideOrder.unshift(slideOrder.pop());
+         slideOrder.unshift(slideOrder.pop());
+      }
    }
 
    const getScreenRender = (componentName) => {
@@ -57,14 +57,22 @@ const App = () => {
          case 'None':
             break;
          case 'UsernameScreen':
-            content = <UsernameScreen transitionRight = {transitionRight}/>;
+            content = <UsernameScreen transitions = {transitions}/>;
             break;
          case 'TitleScreen':
-            content = <TitleScreen transitionLeft = {transitionLeft}/>
+            content = <TitleScreen transitions = {transitions}/>
+            break;
+         case 'GameSettingScreen-Single':
+            content = <GameSettingsScreen gameType = 'singleplayer' transitions = {transitions}/>
+            break;
+         case 'GameSettingScreen-Multi'://
+            content = <GameSettingsScreen gameType = 'multiplayer' transitions = {transitions}/>
             break;
       }
       return content;
    }
+
+   const StartingScreen = () => getScreenRender('UsernameScreen');
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>));

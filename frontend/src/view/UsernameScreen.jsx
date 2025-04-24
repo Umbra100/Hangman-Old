@@ -1,7 +1,13 @@
 import * as styles from '../styling/screens/UsernameScreen.module.css'
 import ColorScheme from '../model/ColorScheme';
 
-const UsernameScreen = ({transitionRight}) => (
+/**
+ * 
+ * @param {Object} props 
+ * @param {Object} props.transitions
+ * @returns 
+ */
+const UsernameScreen = ({transitions}) => (
    <>
       <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{right: '0'}}>
          <path d = 'M 350 200 L 250 0 L 500 0 L 500 250 L 350 200 Z' fill = {ColorScheme.triangles.light}/>
@@ -11,7 +17,7 @@ const UsernameScreen = ({transitionRight}) => (
       <div id = {styles.mainContainer}>
          <label id = {styles.usernameLabel}>What's Your Username?</label><br/>
          <textarea id = {styles.usernameInput} rows = {1}/><br/><br/>
-         <button id = {styles.playButton} onClick = {() => transitionRight('TitleScreen')}>Play</button>
+         <button id = {styles.playButton} onClick = {() => transitions.slideRight('TitleScreen')}>Play</button>
       </div>
    </>
 )

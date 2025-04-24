@@ -6,7 +6,13 @@ import Word from "./generic/Word";
 import BackButton from './generic/BackButton';
 import ChoiceButton from './titleScreen/ChoiceButton';
 
-const TitleScreen = ({transitionLeft}) => (
+/**
+ * 
+ * @param {Object} props
+ * @param {Object} props.transitions 
+ * @returns 
+ */
+const TitleScreen = ({transitions}) => (
    <>
       <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{left: '0'}}>
          <path d = 'M 250 0 L 0 150 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.light}/>
@@ -26,10 +32,13 @@ const TitleScreen = ({transitionLeft}) => (
          <Word>Hangman</Word>
       </div>
       
-      <BackButton onClick = {() => transitionLeft('UsernameScreen')} isTransparent = {true}/>
+      <BackButton onClick = {() => transitions.slideLeft('UsernameScreen')} isTransparent = {true}/>
 
-      <ChoiceButton buttonVersion = 'single'>Single</ChoiceButton>
-      <ChoiceButton buttonVersion = 'dual'>Dual</ChoiceButton>
+      <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingScreen-Single')}>Single</ChoiceButton>
+      <ChoiceButton 
+         buttonVersion = 'dual'
+         onHostClick = {() => transitions.slideRight('GameSettingScreen-Multi')}
+      >Dual</ChoiceButton>
    </>
 )
 

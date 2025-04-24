@@ -11,9 +11,10 @@ import BackButton from './generic/BackButton';
  * 
  * @param {Object} props 
  * @param {'singleplayer' | 'multiplayer'} props.gameType
+ * @param {Object} props.transitions
  * @returns 
  */
-const GameSettingsScreen = ({gameType}) => {
+const GameSettingsScreen = ({gameType, transitions}) => {
    const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('noClothing');
 
    const onChancesChange = (value) => {
@@ -72,7 +73,7 @@ const GameSettingsScreen = ({gameType}) => {
                   : 'Create'
             )}</button>
          </form>
-         <BackButton/>
+         <BackButton onClick = {() => {transitions.slideLeft('TitleScreen')}}/>
       </>
    )
 }
