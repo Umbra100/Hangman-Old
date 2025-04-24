@@ -19,10 +19,15 @@
    background-color: rgb(56, 56, 56);
    border-radius: 10vw;
 
-   transition: background-color 0.2s;
+   transition: background-color 0.2s, box-shadow 0.3s;
+   cursor: pointer;
 }
 .inputSlider::-webkit-slider-thumb:hover {
    background-color: rgb(87, 87, 87);
+   box-shadow: 0 0 0 0.8vw rgba(87, 87, 87, .1)
+}
+.inputSlider:active::-webkit-slider-thumb {
+   box-shadow: 0 0 0 1vw rgba(87, 87, 87, .2)
 }
 
 .sliderSegment {
@@ -51,9 +56,9 @@
    font-size: 2vw;
 
    position: relative;
-   left: 5.8vw;
+   left: calc(100% + 1vw);
    top: 2.9vh;
-   float: right;
+   float: left;
 }
 
 .segmentTable {

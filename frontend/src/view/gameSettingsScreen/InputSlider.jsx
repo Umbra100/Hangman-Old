@@ -1,4 +1,5 @@
 import * as styles from '../../styling/screens/GameSettingsScreen.module.css'
+import { useState } from 'react';
 
 var keyTrack = 0;
 
@@ -21,6 +22,7 @@ const InputSlider = (props) => {
    
    var segmentHTML = [];
    const segmentWidth = `${100 / segments.length}%`;
+   const [value, setValue] = useState(5041);
 
    for (let segment of segments){
       keyTrack += 2;
@@ -31,8 +33,17 @@ const InputSlider = (props) => {
 
    return (
       <>
-         <label className = {styles.sliderLabelText} for = {id}>{labelText}</label>
-         <input type = 'range' id = {id} className = {styles.inputSlider} min = {0} max = {1000}/>
+         <label className = {styles.sliderLabelText}>{labelText}</label>
+         <input 
+            type = 'range' 
+            id = {id} 
+            name = {id} 
+            className = {styles.inputSlider} 
+            min = {0} 
+            max = {10000}
+            value = {value}
+            onChange = {(event) => setValue(event.target.value)}
+         />
          <br/>
          <table className = {styles.segmentTable}>
             <tbody>

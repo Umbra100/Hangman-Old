@@ -5,20 +5,20 @@ import InputSlider, { SliderSegment } from './gameSettingsScreen/InputSlider';
 const GameSettingsScreen = () => (
    <form>
       <div id = {styles.settingsSliders}>
-         <InputSlider id = 'test1' segments = {[
-            new SliderSegment('E', 0),
-            new SliderSegment('M', 1),
-            new SliderSegment('H', 2)
+         <InputSlider id = 'difficulty' labelText = 'Difficulty' segments = {[
+            new SliderSegment('E', 'easy'),
+            new SliderSegment('M', 'medium'),
+            new SliderSegment('H', 'hard')
          ]}/>
-         <InputSlider id = 'test2' segments = {[
-            new SliderSegment('E', 0),
-            new SliderSegment('M', 1),
-            new SliderSegment('H', 2)
+         <InputSlider id = 'hints' labelText = 'Hints' segments = {[
+            new SliderSegment('0', 0),
+            new SliderSegment('1', 1),
+            new SliderSegment('2', 2),
+            new SliderSegment('3', 3)
          ]}/>
-         <InputSlider id = 'test3' segments = {[
-            new SliderSegment('E', 0),
-            new SliderSegment('M', 1),
-            new SliderSegment('H', 2)
+         <InputSlider id = 'chances' labelText = 'Chances' segments = {[
+            new SliderSegment('6', 6),
+            new SliderSegment('9', 9)
          ]}/>
       </div>
    </form>
