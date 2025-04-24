@@ -6,6 +6,15 @@
    width: 32vw;
    height: 32vw;
 }
+#hangman > g > path:nth-last-child(-n+3) {
+   transition: opacity 0.3s;;
+}
+#hangman.withClothing > g > path:nth-last-child(-n+3) {
+   opacity: 1;
+}
+#hangman.noClothing > g > path:nth-last-child(-n+3) {
+   opacity: 0;
+}
 
 .inputSlider {
    appearance: none;
@@ -84,7 +93,7 @@
 #settingsForm {
    position: absolute;
    bottom: 3vh;
-   left: 2vw;
+   left: 2.4vw;
 }
 
 #settingsSliders {
@@ -93,4 +102,8 @@
 
 .settingSlider {
    margin-bottom: 4vh;
+   transition: scale 0.3s;
+}
+.settingSlider:hover {
+   scale: 1.1;
 }

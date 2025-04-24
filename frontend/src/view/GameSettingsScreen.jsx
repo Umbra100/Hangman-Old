@@ -5,11 +5,16 @@ import InputSlider, { SliderSegment } from './gameSettingsScreen/InputSlider';
 import Hangman, { HangmanStand } from './generic/Hangman';
 
 const GameSettingsScreen = () => {
-   const [hangmanStage, setHangmanStage] = useState(6);
+   const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('withClothing');
+
+   const onChancesChange = (value) => {
+      if (value == 6) setHangmanAppearanceClass('noClothing')
+      else setHangmanAppearanceClass('withClothing');
+   }
 
    return (
       <>
-         <svg viewBox = '0 0 100 110' id = {styles.hangman}>
+         <svg viewBox = '0 0 100 110' id = {styles.hangman} className = {styles[hangmanAppearanceClass]}>
             <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' hasAnimation={true}></Hangman>
             <HangmanStand key = {1} transform = 'translate(8, 0)'></HangmanStand>
          </svg>
@@ -29,7 +34,7 @@ const GameSettingsScreen = () => {
                <InputSlider className = {styles.settingSlider} id = 'chances' labelText = 'Chances' segments = {[
                   new SliderSegment('6', 6),
                   new SliderSegment('9', 9)
-               ]}/>
+               ]} onChange = {onChancesChange} returnType = 'customValue'/>
             </div>
          </form>
       </>
