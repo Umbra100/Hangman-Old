@@ -12,17 +12,17 @@ import { useState } from 'react';
 const ChoiceButton = ({buttonVersion, onClick, onHostClick, onJoinClick}) => {
    var content;
 
-   const [joinButtonStyle, setJoinButtonStyle] = useState({bottom: '-15vh', opacity: 0});
-   const [hostButtonStyle, setHostButtonStyle] = useState({bottom: '-27vh', opacity: 0});
+   const [joinButtonStyle, setJoinButtonStyle] = useState({bottom: '-15vh', opacity: 0, zIndex: 1});
+   const [hostButtonStyle, setHostButtonStyle] = useState({bottom: '-27vh', opacity: 0, zIndex: 1});
 
    const onMultiFocus = () => {
-      setJoinButtonStyle({bottom: '0vh', opacity: 1});
-      setHostButtonStyle({bottom: '0vh', opacity: 1});
+      setJoinButtonStyle({bottom: '0vh', opacity: 1, zIndex: 3});
+      setHostButtonStyle({bottom: '0vh', opacity: 1, zIndex: 3});
    }
 
    const onMultiBlur = () => {
-      setJoinButtonStyle({bottom: '-15vh', opacity: 0});
-      setHostButtonStyle({bottom: '-27vh', opacity: 0});
+      setJoinButtonStyle({bottom: '-15vh', opacity: 0, zIndex: 1});
+      setHostButtonStyle({bottom: '-27vh', opacity: 0, zIndex: 1});
    }
 
    if (buttonVersion == 'dual'){

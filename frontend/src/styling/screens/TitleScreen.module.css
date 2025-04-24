@@ -21,6 +21,7 @@
    height: 25%;
    transition: background-color 0.08s;
    cursor: pointer;
+   z-index: 2;
 }
 
 #single {
@@ -40,6 +41,7 @@
    right: 4vw;
    background-color: rgb(255, 97, 97);
    transition: background-color 0.3s, opacity 0.3s;
+   z-index: 1;
 }
 #multi:hover {
    background-color: rgb(252, 114, 114);
