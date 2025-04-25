@@ -1,5 +1,9 @@
 import * as styles from '../../styling/screens/LoadingScreen.module.css'
 
+/**
+ * A loading wheel that's used in the loading screen.
+ * @returns {JSX.Component}
+ */
 const LoadingWheel = () => {
    const gradientID = styles.loadingGradient;
    return (

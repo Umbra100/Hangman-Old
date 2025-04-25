@@ -8,11 +8,12 @@ import Word from './generic/Word';
 import BackButton from './generic/BackButton';
 
 /**
- * 
+ * The settings screen to choose how you want to play
+ * Offers the ability to change difficulty, number of chances and number of hints
  * @param {Object} props 
- * @param {'singleplayer' | 'multiplayer'} props.gameType
- * @param {Object} props.transitions
- * @returns 
+ * @param {'singleplayer' | 'multiplayer'} props.gameType What game setting screen to show based on play mode
+ * @param {Object} props.transitions The transitions object for the screen to utilize
+ * @returns {JSX.Component}
  */
 const GameSettingsScreen = ({gameType, transitions}) => {
    const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('noClothing');

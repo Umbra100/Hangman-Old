@@ -6,15 +6,15 @@ import LoadingWheel from './loadingScreen/LoadingWheel';
 var repetitionBreaker = false;
 
 /**
- * 
+ * A loading screen meant for external or asynchronous functionality
  * @param {Object} props 
- * @param {String} props.children
- * @param {Promise} props.task
- * @param {Function} props.onCompletion
- * 
- * @returns 
+ * @param {String} props.children The text to show as the loading screen header/prompt. The program will add '...' at the end of it.
+ * @param {Promise} props.task The task to execute during the loading screen. This will dictate when the loading is complete.
+ * @param {Function} props.onCompletion The event function to execute when the task is complete. This is where a transition of screen change would be put.
+ * @returns {JSX.Component}
  */
 const LoadingScreen = ({children: text, task, onCompletion}) => {
+   //Creates state trackers for the letters of the heading word
    const [letterElements, setLetterElements] = useState(
       (() => {
          var letters = [];
@@ -28,6 +28,7 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
    );
    var [letterElementsTracker, setLetterElementsTracker] = useState(text.split(''));
 
+   //Runs the background task that the loading screen is for.
    useEffect(() => {
       if (!repetitionBreaker){
          repetitionBreaker = true;
@@ -39,6 +40,7 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
       }
    }, []);
 
+   //Repeatedly updates the header to add the '...' animation
    useEffect(() => {
       const updateTitle = async () => {
          await new Promise((resolve, reject) => setTimeout(resolve, 500));

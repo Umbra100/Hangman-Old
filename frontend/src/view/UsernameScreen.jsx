@@ -2,10 +2,11 @@ import * as styles from '../styling/screens/UsernameScreen.module.css'
 import ColorScheme from '../model/ColorScheme';
 
 /**
- * 
+ * The screen that shows a Username input for the game.
+ * A username is needed in order to organize the multiplayer mode.
  * @param {Object} props 
- * @param {Object} props.transitions
- * @returns 
+ * @param {Object} props.transitions The transitions object for the screen to utilize
+ * @returns {JSX.Component}
  */
 const UsernameScreen = ({transitions}) => (
    <>

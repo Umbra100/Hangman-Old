@@ -7,10 +7,10 @@ import BackButton from './generic/BackButton';
 import ChoiceButton from './titleScreen/ChoiceButton';
 
 /**
- * 
+ * The main screen that prompts the user to choose between singleplayer and multiplayer modes
  * @param {Object} props
- * @param {Object} props.transitions 
- * @returns 
+ * @param {Object} props.transitions The transitions object for the screen to utilize
+ * @returns {JSX.Component}
  */
 const TitleScreen = ({transitions}) => (
    <>
@@ -33,7 +33,7 @@ const TitleScreen = ({transitions}) => (
       </div>
       
       <BackButton onClick = {() => transitions.slideLeft('UsernameScreen')} isTransparent = {true}/>
-
+      
       <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingScreen-Single')}>Single</ChoiceButton>
       <ChoiceButton 
          buttonVersion = 'dual'
