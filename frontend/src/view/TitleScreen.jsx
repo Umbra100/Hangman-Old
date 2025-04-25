@@ -1,5 +1,7 @@
 import * as styles from '../styling/screens/TitleScreen.module.css'
 import ColorScheme from '../model/ColorScheme';
+import { TransitionContext } from '../App';
+import { useContext } from 'react';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import Word from "./generic/Word";
@@ -12,35 +14,40 @@ import ChoiceButton from './titleScreen/ChoiceButton';
  * @param {Object} props.transitions The transitions object for the screen to utilize
  * @returns {JSX.Component}
  */
-const TitleScreen = ({transitions}) => (
-   <>
-      <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{left: '0'}}>
-         <path d = 'M 250 0 L 0 150 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.light}/>
-         <path d = 'M 150 0 L 0 250 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.dark}/>
-         <path d = 'M 100 0 L 0 125 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.white}/>
-      </svg>
-      <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{right: '0'}}>
-         <path d = 'M 350 200 L 250 0 L 500 0 L 500 250 L 350 200 Z' fill = {ColorScheme.triangles.light}/>
-         <path d = 'M 500 400 L 375 0 L 500 0 Z' fill = {ColorScheme.triangles.dark}/>
-         <path d = 'M 400 0 L 500 250 L 446 233 L 375 0 Z' fill = {ColorScheme.triangles.white}/>
-      </svg>
-      <svg viewBox = '0 0 100 110' id = {styles.hangman}>
-         <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' hasAnimation = {true}></Hangman>
-         <HangmanStand key = {1} transform = 'translate(8, 0)'></HangmanStand>
-      </svg>
-      <div id = {styles.title}>
-         <Word>Hangman</Word>
-      </div>
-      
-      <BackButton onClick = {() => transitions.slideLeft('UsernameScreen')} isTransparent = {true}/>
-      
-      <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingScreen-Single')}>Single</ChoiceButton>
-      <ChoiceButton 
-         buttonVersion = 'dual'
-         onHostClick = {() => transitions.slideRight('GameSettingScreen-Multi')}
-         onJoinClick = {() => transitions.slideRight('LoadingScreen-Connect')}
-      >Dual</ChoiceButton>
-   </>
-)
+const TitleScreen = () => {
+   const transitions = useContext(TransitionContext);
+   return (
+      (
+         <>
+            <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{left: '0'}}>
+               <path d = 'M 250 0 L 0 150 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.light}/>
+               <path d = 'M 150 0 L 0 250 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.dark}/>
+               <path d = 'M 100 0 L 0 125 L 0 0 L 200 0 Z' fill = {ColorScheme.triangles.white}/>
+            </svg>
+            <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{right: '0'}}>
+               <path d = 'M 350 200 L 250 0 L 500 0 L 500 250 L 350 200 Z' fill = {ColorScheme.triangles.light}/>
+               <path d = 'M 500 400 L 375 0 L 500 0 Z' fill = {ColorScheme.triangles.dark}/>
+               <path d = 'M 400 0 L 500 250 L 446 233 L 375 0 Z' fill = {ColorScheme.triangles.white}/>
+            </svg>
+            <svg viewBox = '0 0 100 110' id = {styles.hangman}>
+               <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' hasAnimation = {true}></Hangman>
+               <HangmanStand key = {1} transform = 'translate(8, 0)'></HangmanStand>
+            </svg>
+            <div id = {styles.title}>
+               <Word>Hangman</Word>
+            </div>
+            
+            <BackButton onClick = {() => transitions.slideLeft('UsernameScreen')} isTransparent = {true}/>
+            
+            <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingScreen-Single')}>Single</ChoiceButton>
+            <ChoiceButton 
+               buttonVersion = 'dual'
+               onHostClick = {() => transitions.slideRight('GameSettingScreen-Multi')}
+               onJoinClick = {() => transitions.slideRight('LoadingScreen-Connect')}
+            >Dual</ChoiceButton>
+         </>
+      )
+   )
+}
 
 export default TitleScreen

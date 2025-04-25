@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useContext, createContext } from "react";
 import UsernameScreen from "./view/UsernameScreen";
 import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
@@ -38,66 +38,67 @@ class SlideState {
    setDeletionState = (arg) => this.#setDeletionState(arg)
 }
 
+//Context object holding all the transition functions for the app
+const transitions = {
+   //Transitions to a slide screen by creating a slide animation that moves right
+   slideRight: (to) => {
+      slides[slideOrder[0]].setContentState(getScreenRender('None'));
+      slides[slideOrder[0]].setClassState('slideRight');
+
+      slides[slideOrder[1]].setClassState('slideLeft');
+      slides[slideOrder[1]].setDeletionState(true);
+      
+      slides[slideOrder[2]].setContentState(getScreenRender(to));
+      slides[slideOrder[2]].setClassState('slideMiddle');
+
+      slideOrder.push(slideOrder.shift());
+   },
+   //Transitions to a slide screen by creating a slide animation that moves left
+   slideLeft: (to) => {
+      slides[slideOrder[0]].setContentState(getScreenRender(to));
+      slides[slideOrder[0]].setClassState('slideMiddle');
+
+      slides[slideOrder[1]].setClassState('slideRight');
+      
+      slides[slideOrder[2]].setContentState(getScreenRender('None'));
+      slides[slideOrder[2]].setClassState('slideLeft');
+      
+      slideOrder.unshift(slideOrder.pop());
+   }
+};
+export const TransitionContext = createContext(transitions);
+
+//Creates the screen JSX component based on a string given. This is ued for the transitions
+const getScreenRender = (componentName) => {
+   var content = '';
+   switch(componentName){
+      case 'None':
+         break;
+      case 'UsernameScreen':
+         content = <UsernameScreen/>;
+         break;
+      case 'TitleScreen':
+         content = <TitleScreen/>
+         break;
+      case 'GameSettingScreen-Single':
+         content = <GameSettingsScreen gameType = 'singleplayer'/>
+         break;
+      case 'GameSettingScreen-Multi'://
+         content = <GameSettingsScreen gameType = 'multiplayer'/>
+         break;
+      case 'LoadingScreen-Connect':
+         content = <LoadingScreen 
+            //todo - Put Websocket connect function here
+            onCompletion = {() => transitions.slideRight('UsernameScreen')}
+            task = {new Promise((resolve, reject) => setTimeout(resolve, 3000))}
+         >Connecting to Server</LoadingScreen>
+         break;
+   }
+   return content;
+};
+
 //The main app screen
 const App = () => {
-   //Object holding all the transition functions for the app
-   const transitions = {
-      //Transitions to a slide screen by creating a slide animation that moves right
-      slideRight: (to) => {
-         slides[slideOrder[0]].setContentState(getScreenRender('None'));
-         slides[slideOrder[0]].setClassState('slideRight');
-
-         slides[slideOrder[1]].setClassState('slideLeft');
-         slides[slideOrder[1]].setDeletionState(true);
-         
-         slides[slideOrder[2]].setContentState(getScreenRender(to));
-         slides[slideOrder[2]].setClassState('slideMiddle');
-
-         slideOrder.push(slideOrder.shift());
-      },
-      //Transitions to a slide screen by creating a slide animation that moves left
-      slideLeft: (to) => {
-         slides[slideOrder[0]].setContentState(getScreenRender(to));
-         slides[slideOrder[0]].setClassState('slideMiddle');
-
-         slides[slideOrder[1]].setClassState('slideRight');
-         
-         slides[slideOrder[2]].setContentState(getScreenRender('None'));
-         slides[slideOrder[2]].setClassState('slideLeft');
-
-         slideOrder.unshift(slideOrder.pop());
-      }
-   }
-
-   //Creates the screen JSX component based on a string given. This is ued for the transitions
-   const getScreenRender = (componentName) => {
-      var content = '';
-      switch(componentName){
-         case 'None':
-            break;
-         case 'UsernameScreen':
-            content = <UsernameScreen transitions = {transitions}/>;
-            break;
-         case 'TitleScreen':
-            content = <TitleScreen transitions = {transitions}/>
-            break;
-         case 'GameSettingScreen-Single':
-            content = <GameSettingsScreen gameType = 'singleplayer' transitions = {transitions}/>
-            break;
-         case 'GameSettingScreen-Multi'://
-            content = <GameSettingsScreen gameType = 'multiplayer' transitions = {transitions}/>
-            break;
-         case 'LoadingScreen-Connect':
-            content = <LoadingScreen 
-               //todo - Put Websocket connect function here
-               onCompletion = {() => transitions.slideRight('UsernameScreen')}
-               task = {new Promise((resolve, reject) => setTimeout(resolve, 3000))}
-            >Connecting to Server</LoadingScreen>
-            break;
-      }
-      return content;
-   }
-
    //Triggers when a transition ends. This makes the slides decide whether ot not to delete itself.
    const selfDeleteEvent = (slideSelector) => {
       if (slides[slideSelector].deletionState){

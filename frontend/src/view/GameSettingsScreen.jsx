@@ -1,6 +1,7 @@
 import * as styles from '../styling/screens/GameSettingsScreen.module.css'
 import ColorScheme from '../model/ColorScheme';
-import { useState } from 'react';
+import { TransitionContext } from '../App';
+import { useState, useContext } from 'react';
 
 import InputSlider, { SliderSegment } from './gameSettingsScreen/InputSlider';
 import Hangman, { HangmanStand } from './generic/Hangman';
@@ -15,7 +16,8 @@ import BackButton from './generic/BackButton';
  * @param {Object} props.transitions The transitions object for the screen to utilize
  * @returns {JSX.Component}
  */
-const GameSettingsScreen = ({gameType, transitions}) => {
+const GameSettingsScreen = ({gameType}) => {
+   const transitions = useContext(TransitionContext);
    const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('noClothing');
 
    const onChancesChange = (value) => {
