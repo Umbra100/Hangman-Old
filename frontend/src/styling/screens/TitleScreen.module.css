@@ -1,3 +1,4 @@
+/* Positioning for the hangman graphic */
 #hangman {
    width: 25vw;
    height: 25vw;
@@ -5,28 +6,35 @@
    display: block;
 }
 
+/* Positioning of the main title */
 #title {
    margin: auto;
    width: fit-content;
 }
 
+/* Styling for the two choice buttons on either side */
 .choiceButton {
    font-family: "Verdana", Courier, monospace;
    font-weight: 500;
    font-size: 3vw;
    color: rgb(45, 45, 45);
+
    border-radius: 0.4vw;
+
    position: absolute;
    width: 44%;
    height: 25%;
+
    transition: background-color 0.08s;
    cursor: pointer;
    z-index: 2;
 }
 
+/* Positioning and color for the singleplayer choice button */
 #single {
    bottom: 4vw;
    left: 4vw;
+
    background-color: rgb(97, 170, 269);
 }
 #single:hover {
@@ -36,12 +44,15 @@
    background-color: rgb(99, 172, 255);
 }
 
+/* Positioning and color for the multiplayer choice button */
 #multi {
    bottom: 4vw;
    right: 4vw;
-   background-color: rgb(255, 97, 97);
+
    transition: background-color 0.3s, opacity 0.3s;
    z-index: 1;
+
+   background-color: rgb(255, 97, 97);
 }
 #multi:hover {
    background-color: rgb(252, 114, 114);
@@ -53,6 +64,7 @@
    opacity: .5;
 }
 
+/* Positioning for the container that holds the two sub-buttons that come from the multiplayer choice button */
 #multiMenuContainer {
    width: fit-content;
    position: absolute;
@@ -60,27 +72,32 @@
    right: 5vw;
 }
 
+/* Styling for the individual sub-buttons that come from the multiplayer choice button */
 .multiMenuButton {
    font-family: "Verdana", Courier, monospace;
    font-weight: 500;
    font-size: 1.4vw;
+
+   border-radius: 0.2vw;
+   border-width: 0.1vw;
+   background-color: rgb(250, 145, 145);
+
    width: 7vw;
    height: 6vw;
    position: relative;
-   border-radius: 0.2vw;
-   border-width: 0.1vw;
+   
    cursor: pointer;
    transition: background-color 0.5s, bottom 0.35s;
-   background-color: rgb(250, 145, 145);
 }
 .multiMenuButton:hover {
    background-color: rgb(249, 168, 168);
 }
-
+/* Some extra styling for the join sub-button specifically */
 #joinButton {
    margin-top: 1vh;
 }
 
+/* Styling for the background graphics */
 .backgroundGraphic {
    width: 35vw;
    height: 35vw;

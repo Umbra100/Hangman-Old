@@ -1,3 +1,4 @@
+/* Positioning for the hangman graphic */
 #hangman {
    position: absolute;
    top: 5vw;
@@ -12,6 +13,7 @@
 #hangman:hover {
    scale: 1.1;
 }
+/* Adds extra styling to make clothing fade in */
 #hangman > g > path:nth-last-child(-n+3) {
    transition: opacity 0.3s;;
 }
@@ -22,6 +24,7 @@
    opacity: 0;
 }
 
+/* Positioning for the title text */
 #title {
    position: absolute;
    top: 25vh;
@@ -33,6 +36,7 @@
    float: left;
 }
 
+/* Styling for the screen label in the top right corner */
 #screenLabel {
    font-family: Verdana, Geneva, Tahoma, sans-serif;
    font-size: 1.5vw;
@@ -51,8 +55,8 @@
    opacity: 1;
 }
 
+/* Styling for the input slider and its track */
 .inputSlider {
-   appearance: none;
    width: 100%;
    height: 0.9vh;
 
@@ -61,11 +65,10 @@
    border-radius: 5vw;
 
    float: right;
-}
-
-.inputSlider::-webkit-slider-thumb {
    appearance: none;
-
+}
+/* Styling for the input sliders' thumb (selecting circle) */
+.inputSlider::-webkit-slider-thumb {
    width: 1.1vw;
    height: 1.1vw;
 
@@ -74,7 +77,9 @@
 
    transition: background-color 0.2s, box-shadow 0.3s;
    cursor: pointer;
+   appearance: none;
 }
+/* Adds the selecting animations */
 .inputSlider::-webkit-slider-thumb:hover {
    background-color: rgb(87, 87, 87);
    box-shadow: 0 0 0 0.8vw rgba(87, 87, 87, .1)
@@ -82,7 +87,7 @@
 .inputSlider:active::-webkit-slider-thumb {
    box-shadow: 0 0 0 1vw rgba(87, 87, 87, .2)
 }
-
+/* Styling for the segments below the slider */
 .sliderSegment {
    font-family: 'Courier New', Courier, monospace;
    font-weight: 600;
@@ -92,7 +97,7 @@
 
    margin: auto;
 }
-
+/* Styling for the separators between the segments below the input slider */
 .sliderSeparator {
    width: 0.1vw;
    height: 2vh;
@@ -101,7 +106,18 @@
    background-color: rgb(107, 107, 107);
    border-radius: 1vw;
 }
-
+/* Position constraints for the slider segments */
+.segmentTable {
+   width: 100%;
+}
+.segmentTable > tbody {
+   width: 100%
+}
+.segmentTable > tbody > tr {
+   width: 100%;
+   user-select: none;
+}
+/* Styling for the label text to the right of the input slider */
 .sliderLabelText {
    font-family: "Courier New", Courier, monospace;
    font-weight: 600;
@@ -113,25 +129,7 @@
    top: 2.9vh;
    float: left;
 }
-
-.segmentTable {
-   width: 100%;
-}
-.segmentTable > tbody {
-   width: 100%
-}
-.segmentTable > tbody > tr {
-   width: 100%;
-   user-select: none;
-}
-
-#settingsForm {
-   position: absolute;
-   width: 100%;
-   bottom: 0;
-   left: 0;
-}
-
+/* Positioning for the container that holds the multiple sliders in the screen */
 #settingsSliders {
    position: relative;
    width: 40vw;
@@ -139,7 +137,7 @@
    left: 2.4vw;
    z-index: 4;
 }
-
+/* Adds positioning and an animation to the individual setting sliders */
 .settingSlider {
    margin-bottom: 3vh;
    transition: scale 0.3s;
@@ -148,6 +146,7 @@
    scale: 1.1;
 }
 
+/* Styling for the start button below the hangman */
 #startButton {
    font: Verdana, Courier, monospace;
    font-size: 2.6vw;
@@ -180,6 +179,15 @@
    border-radius: 0.3vw;;
 }
 
+/* Positioning for the container of all interactive elements */
+#settingsForm {
+   position: absolute;
+   width: 100%;
+   bottom: 0;
+   left: 0;
+}
+
+/* Positioning for the background graphics */
 .backgroundGraphic {
    width: 65vw;
    height: 65vw;
@@ -192,7 +200,7 @@
 .backgroundGraphic > path:hover {
    opacity: 0.5;
 }
-
+/* Positioning for the top left and bottom right background graphics */
 #bgTop {
    left: 0;
    top: -1vh;
