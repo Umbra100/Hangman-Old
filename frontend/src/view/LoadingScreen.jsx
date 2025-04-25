@@ -1,4 +1,5 @@
 import * as styles from '../styling/screens/LoadingScreen.module.css'
+import ColorScheme from '../model/ColorScheme';
 import { useState, useEffect } from 'react';
 
 import LoadingWheel from './loadingScreen/LoadingWheel';
@@ -72,6 +73,10 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
 
    return (
       <>
+         <svg viewBox = '0 0 300 300' id = {styles.backgroundGraphic}>
+            <path d = 'M 0 0 L 0 200 L 75 0 Z' fill = {ColorScheme.triangles.dark}/>
+            <path d = 'M 0 0 L 0 125 L 50 0 Z' fill = {ColorScheme.triangles.white}/>
+         </svg>
          <div id = {styles.titleText}>{...letterElements}</div><br/>
          <LoadingWheel/>
       </>

@@ -11,7 +11,7 @@
 }
 .titleLetter {
    font-family: Verdana, Geneva, Tahoma, sans-serif;
-   font-size: 5vw;
+   font-size: 4vw;
    color: rgb(99, 99, 99);
 
    transition: color 0.2s;
@@ -19,6 +19,22 @@
 .titleLetter:hover {
    color: rgb(62, 62, 62);
 }
+
+#backgroundGraphic {
+   position: absolute;
+   top: -1vh;
+   left: 0;
+   width: 40vw;
+   height: 40vw;
+}
+#backgroundGraphic > path {
+   opacity: 1;
+   transition: opacity 0.2s;
+}
+#backgroundGraphic > path:hover {
+   opacity: 0.5;
+}
+
 
 .loadingWheel {
    position: absolute;

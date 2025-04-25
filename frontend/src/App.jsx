@@ -109,8 +109,8 @@ const App = () => {
       }
    }
 
-   // const StartingScreen = () => getScreenRender('UsernameScreen');
-   const StartingScreen = () => <UsernameScreen transitions = {transitions}/>
+   const StartingScreen = () => getScreenRender('UsernameScreen');
+   // const StartingScreen = () => <LoadingScreen onCompletion = {() => {}}>Loading</LoadingScreen>
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
