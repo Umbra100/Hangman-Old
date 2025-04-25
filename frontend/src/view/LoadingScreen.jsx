@@ -1,4 +1,5 @@
 import * as styles from '../styling/screens/LoadingScreen.module.css'
+import { useState, useEffect } from 'react';
 
 import LoadingWheel from './loadingScreen/LoadingWheel';
 
@@ -12,19 +13,53 @@ import LoadingWheel from './loadingScreen/LoadingWheel';
  * @returns 
  */
 const LoadingScreen = ({children: text, task, onCompletion}) => {
-   var letterElementsHTML = [];
-   for (let index = 0; index < text.length; index++){
-      letterElementsHTML.push(
-         <span className = {styles.titleLetter} key = {index}>{text[index]}</span>
-      )
-   }
+   const [letterElements, setLetterElements] = useState(
+      (() => {
+         var letters = [];
+         for (let index = 0; index < text.length; index++){
+            letters.push(
+               <span className = {styles.titleLetter} key = {index}>{text[index]}</span>
+            )
+         }
+         return letters;
+      })()
+   );
+   var [letterElementsTracker, setLetterElementsTracker] = useState(text.split(''));
+
+   useEffect(() => {
+      const updateTitleText = async () => {
+         await new Promise((resolve,reject) => setTimeout(resolve, 500));
+         if (letterElementsTracker[ letterElementsTracker.length - 3 ] == '.'){
+            setLetterElements(letterElements.slice(
+               0,
+               letterElements.length - 3
+            ));
+
+            setLetterElementsTracker(letterElementsTracker.slice(
+               0,
+               letterElementsTracker.length - 3
+            ));
+         } else {
+            setLetterElements([
+               ...letterElements,
+               <span className = {styles.titleLetter} key = {letterElements.length}>.</span>
+            ]);
+
+            setLetterElementsTracker([
+               ...letterElementsTracker,
+               '.'
+            ]);
+         }
+      }
+      updateTitleText();
+   }, [letterElements, letterElementsTracker]);
 
    const loadingTask = async () => task.then(onCompletion);
    loadingTask();
 
    return (
       <>
-         <div id = {styles.titleText}>{...letterElementsHTML}</div><br/>
+         <div id = {styles.titleText}>{...letterElements}</div><br/>
          <LoadingWheel/>
       </>
    )

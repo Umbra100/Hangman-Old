@@ -2,7 +2,6 @@ import * as styles from '../../styling/screens/LoadingScreen.module.css'
 
 const LoadingWheel = () => {
    const gradientID = styles.loadingGradient;
-
    return (
       <svg viewBox='25 25 50 50' className = {styles.loadingWheel}>
          <linearGradient id = {gradientID}>

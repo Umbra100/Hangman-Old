@@ -79,7 +79,7 @@ const App = () => {
          setTimeout(resolve, 3000);
       })}
       onCompletion = {() => {console.log('Done!')}}
-   >Waiting for opponent...</LoadingScreen>;
+   >Waiting for opponent</LoadingScreen>;
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>));
