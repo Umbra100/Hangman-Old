@@ -38,6 +38,7 @@ const TitleScreen = ({transitions}) => (
       <ChoiceButton 
          buttonVersion = 'dual'
          onHostClick = {() => transitions.slideRight('GameSettingScreen-Multi')}
+         onJoinClick = {() => transitions.slideRight('LoadingScreen-Connect')}
       >Dual</ChoiceButton>
    </>
 )

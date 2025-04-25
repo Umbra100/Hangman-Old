@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 
 import LoadingWheel from './loadingScreen/LoadingWheel';
 
+var repetitionBreaker = false;
+
 /**
  * 
  * @param {Object} props 
@@ -27,14 +29,26 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
    var [letterElementsTracker, setLetterElementsTracker] = useState(text.split(''));
 
    useEffect(() => {
-      const updateTitleText = async () => {
-         await new Promise((resolve,reject) => setTimeout(resolve, 500));
+      if (!repetitionBreaker){
+         repetitionBreaker = true;
+         const loadingTask = async () => {
+            await task;
+            onCompletion();
+         };
+         loadingTask();
+      }
+   }, []);
+
+   useEffect(() => {
+      const updateTitle = async () => {
+         await new Promise((resolve, reject) => setTimeout(resolve, 500));
          if (letterElementsTracker[ letterElementsTracker.length - 3 ] == '.'){
+         
             setLetterElements(letterElements.slice(
                0,
                letterElements.length - 3
             ));
-
+   
             setLetterElementsTracker(letterElementsTracker.slice(
                0,
                letterElementsTracker.length - 3
@@ -44,18 +58,15 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
                ...letterElements,
                <span className = {styles.titleLetter} key = {letterElements.length}>.</span>
             ]);
-
+   
             setLetterElementsTracker([
                ...letterElementsTracker,
                '.'
             ]);
          }
       }
-      updateTitleText();
+      updateTitle();
    }, [letterElements, letterElementsTracker]);
-
-   const loadingTask = async () => task.then(onCompletion);
-   loadingTask();
 
    return (
       <>
