@@ -4,6 +4,6 @@
    "word": "banana",
    "wsResponse": {
       "waitForResponse": false,
-      "responseType": null
+      "responseSubject": null
    }
 }

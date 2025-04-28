@@ -26,6 +26,8 @@ dependencies {
     implementation("io.javalin:javalin:6.6.0")
     implementation("org.slf4j:slf4j-simple:2.0.16")
 
+    implementation("com.fasterxml.jackson.core:jackson-databind:2.19.0")
+
     // This dependency is used by the application.
     implementation libs.guava
 }

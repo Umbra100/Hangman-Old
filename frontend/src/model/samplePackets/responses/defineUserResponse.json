@@ -7,6 +7,6 @@
    },
    "wsResponse": {
       "waitForResponse": false,
-      "responseType": null
+      "responseSubject": null
    }
 }

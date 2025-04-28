@@ -35,6 +35,6 @@
    ],
    "wsResponse": {
       "waitForResponse": true,
-      "responseType": "match-listings"
+      "responseSubject": "match-listings"
    }
 }

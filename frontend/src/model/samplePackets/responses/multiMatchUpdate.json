@@ -27,6 +27,6 @@
    },
    "wsResponse": {
       "waitForResponse": true,
-      "responseType": "match-update"
+      "responseSubject": "match-update"
    }
 }
