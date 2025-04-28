@@ -1,0 +1,6 @@
+{
+   "type": "action",
+   "subject": "define-user",
+   "username": "New Guy",
+   "sender": null
+}

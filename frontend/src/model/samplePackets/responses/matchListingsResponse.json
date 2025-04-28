@@ -1,0 +1,40 @@
+{
+   "type": "response",
+   "subject": "update-match-listings",
+   "listings": [
+      {
+         "username": "Billy Bob",
+         "userID": "41d231bc-b4de-43b6-be41-bb192da92cf6",
+         "matchID": "41d231bc-b4de-43b6-be41-bb192da92cf6",
+         "status": "open",
+         "capacity": {
+            "current": 1,
+            "max": 2
+         },
+         "settings": {
+            "difficulty": "H",
+            "chances": 6,
+            "hints": 2
+         }
+      },
+      {
+         "username": "Bob Billy",
+         "userID": "41d231bc-b4de-43b6-be41-bb192da92cf6",
+         "matchID": "41d231bc-b4de-43b6-be41-bb192da92cf6",
+         "status": "closed",
+         "capacity": {
+            "current": 2,
+            "max": 2
+         },
+         "settings": {
+            "difficulty": "E",
+            "chances": 8,
+            "hints": 3
+         }
+      }
+   ],
+   "wsResponse": {
+      "waitForResponse": true,
+      "responseType": "match-listings"
+   }
+}

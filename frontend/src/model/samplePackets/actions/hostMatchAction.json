@@ -1,0 +1,14 @@
+{
+   "type": "action",
+   "subject": "host-match",
+   "sender": {
+      "username": "Billy Bob",
+      "userID": "41d231bc-b4de-43b6-be41-bb192da92cf6"
+   },
+   "matchInfo": {
+      "playerAmount": 2,
+      "difficulty": "H",
+      "chances": 8,
+      "hints": 1
+   }
+}

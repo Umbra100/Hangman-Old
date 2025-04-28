@@ -1,0 +1,13 @@
+{
+   "type": "response",
+   "subject": "host-match-status",
+   "status": "fulfilled",
+   "matchInfo": {
+      "opponentUsername": "Billy Bob",
+      "word": "banana"
+   },
+   "wsResponse": {
+      "waitForResponse": true,
+      "responseType": "match-update"
+   }
+}

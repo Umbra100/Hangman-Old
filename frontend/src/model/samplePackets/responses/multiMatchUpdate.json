@@ -1,0 +1,32 @@
+{
+   "type": "response",
+   "subject": "match-update",
+   "match": {
+      "word": "banana",
+      "status": "ongoing"
+   },
+   "matchID": "41d231bc-b4de-43b6-be41-bb192da92cf6",
+   "playerOne": {
+      "username": "Jack",
+      "userID": "41d231bc-b4de-43b6-be41-bb192da92cf6",
+      "wordGuessed": false,
+      "hintsUsed": 2,
+      "lettersGuessed": [
+         "a",
+         "b"
+      ]
+   },
+   "playerTwo": {
+      "username": "Billy Bob",
+      "userID": "41d231bc-b4de-43b6-be41-bb192da92cf6",
+      "wordGuessed": false,
+      "hintsUsed": 0,
+      "lettersGuessed": [
+         "n"
+      ]
+   },
+   "wsResponse": {
+      "waitForResponse": true,
+      "responseType": "match-update"
+   }
+}
