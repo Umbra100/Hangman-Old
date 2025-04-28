@@ -103,7 +103,7 @@ const App = () => {
    const selfDeleteEvent = (slideSelector) => {
       if (slides[slideSelector].deletionState){
          (async () => {
-            await new Promise((resolve,reject) => setTimeout(resolve, 500));
+            await new Promise((resolve,reject) => setTimeout(resolve, 350));
             slides[slideSelector].setContentState(getScreenRender('None'));
             slides[slideSelector].setDeletionState(false);
          })();

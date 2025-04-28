@@ -26,7 +26,8 @@ const ChoiceButton = ({buttonVersion, onClick, onHostClick, onJoinClick}) => {
 
    //Function that runs when the multiplayer button itself gets clicked off of.
    //Hides the host and join submenu buttons.
-   const onMultiBlur = () => {
+   const onMultiBlur = async () => {
+      await new Promise((resolve, reject) => setTimeout(resolve, 50));
       setJoinButtonStyle({bottom: '-15vh', opacity: 0, zIndex: 1});
       setHostButtonStyle({bottom: '-27vh', opacity: 0, zIndex: 1});
    }

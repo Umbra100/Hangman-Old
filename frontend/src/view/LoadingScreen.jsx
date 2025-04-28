@@ -36,6 +36,7 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
          const loadingTask = async () => {
             await task;
             onCompletion();
+            repetitionBreaker = false;
          };
          loadingTask();
       }
