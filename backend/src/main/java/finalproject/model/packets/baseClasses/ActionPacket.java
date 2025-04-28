@@ -3,9 +3,9 @@ package finalproject.model.packets.baseClasses;
 public abstract class ActionPacket {
    private String type = "action";
    private String subject;
-   private Sender sender;
+   private User sender;
 
-   public ActionPacket(String subject, Sender sender){
+   public ActionPacket(String subject, User sender){
       this.subject = subject;
       this.sender = sender;
    }
@@ -21,10 +21,10 @@ public abstract class ActionPacket {
       this.subject = subject;
    }
 
-   protected Sender getSender() {
+   protected User getBaseSender() {
       return sender;
    }
-   protected void setSender(Sender sender) {
+   protected void setBaseSender(User sender) {
       this.sender = sender;
    }
 }

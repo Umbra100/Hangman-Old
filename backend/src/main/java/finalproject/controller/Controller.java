@@ -1,6 +1,13 @@
 package finalproject.controller;
 
+import java.util.UUID;
+
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+
+import finalproject.model.packets.DefineUserAction;
+import finalproject.model.packets.DefineUserResponse;
+import finalproject.model.packets.baseClasses.User;
 
 public class Controller {
    private WebController webapp;
@@ -11,13 +18,14 @@ public class Controller {
    }
 
    public void start(){
-      // Test test = new Test()
-      //    .setWSResponse(new WSResponse("New Subject!"));
-      // try {
-      //    String testString = objectMapper.writeValueAsString(test);
-      //    System.out.println(testString);
-      // } catch (JsonProcessingException error){
-      //    System.err.println(error);
-      // }
+      DefineUserAction test = new DefineUserAction()
+         .setUsername("Umbra");
+
+      try {
+         String testString = objectMapper.writeValueAsString(test);
+         System.out.println(testString);
+      } catch (JsonProcessingException error){
+         System.err.println(error);
+      }
    }
 }

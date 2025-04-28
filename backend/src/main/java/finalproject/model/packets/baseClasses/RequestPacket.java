@@ -3,13 +3,13 @@ package finalproject.model.packets.baseClasses;
 public abstract class RequestPacket {
    private String type = "response";
    private String subject;
-   private Sender sender;
+   private User sender;
 
    public RequestPacket(String subject){
       this.subject = subject;
       this.sender = null;
    }
-   public RequestPacket(String subject, Sender sender){
+   public RequestPacket(String subject, User sender){
       this.subject = subject;
       this.sender = sender;
    }
@@ -25,10 +25,10 @@ public abstract class RequestPacket {
       this.subject = subject;
    }
 
-   protected Sender getBaseSender() {
+   protected User getBaseSender() {
       return sender;
    }
-   protected void setBaseSender(Sender sender) {
+   protected void setBaseSender(User sender) {
       this.sender = sender;
    }
 }

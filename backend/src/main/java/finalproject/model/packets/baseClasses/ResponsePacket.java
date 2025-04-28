@@ -11,6 +11,7 @@ public abstract class ResponsePacket {
 
    public ResponsePacket(String subject){
       this.subject = subject;
+      this.wsResponse = new WSResponse();
    }
    public ResponsePacket(String subject, WSResponse wsResponse){
       this.subject = subject;

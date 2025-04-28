@@ -2,15 +2,15 @@ package finalproject.model.packets.baseClasses;
 
 import java.util.UUID;
 
-public class Sender {
+public class User {
    private String username;
    private UUID userID;
 
-   public Sender(String username, UUID userID){
+   public User(String username, UUID userID){
       this.username = username;
       this.userID = userID;
    }
-   public Sender(String username, String userID){
+   public User(String username, String userID){
       this.username = username;
       this.userID = UUID.fromString(userID);
    }
