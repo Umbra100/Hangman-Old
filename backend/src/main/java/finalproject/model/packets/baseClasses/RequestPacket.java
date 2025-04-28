@@ -1,8 +1,11 @@
 package finalproject.model.packets.baseClasses;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public abstract class RequestPacket {
-   private String type = "response";
+   private String type = "request";
    private String subject;
+   @JsonProperty("sender")
    private User sender;
 
    public RequestPacket(String subject){
