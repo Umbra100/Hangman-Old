@@ -1,10 +1,9 @@
 package finalproject.model.packets;
 
+import finalproject.model.MatchInfo;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-
-import finalproject.model.packets.baseClasses.MatchInfo;
 
 public class HostMatchResponse extends ResponsePacket {
    private String status;

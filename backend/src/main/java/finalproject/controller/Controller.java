@@ -10,15 +10,13 @@ import finalproject.model.packets.MatchListingsRequest;
 import finalproject.model.packets.MatchListingsUpdate;
 import finalproject.model.packets.MatchListingsUpdate.MatchListing;
 import finalproject.model.packets.MatchUpdateResponse.PlayerStatus;
-import finalproject.model.packets.baseClasses.MatchInfo;
-import finalproject.model.packets.baseClasses.MatchSettings;
-import finalproject.model.packets.baseClasses.User;
-
 import finalproject.model.packets.JoinMatchAction;
 import finalproject.model.packets.JoinMatchResponse;
 
 import finalproject.model.packets.MatchUpdateResponse;
-
+import finalproject.model.MatchInfo;
+import finalproject.model.MatchSettings;
+import finalproject.model.User;
 import finalproject.model.packets.EndAcknowledgementAction;
 
 public class Controller {

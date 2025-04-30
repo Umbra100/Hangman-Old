@@ -2,9 +2,9 @@ package finalproject.model.packets;
 
 import java.util.UUID;
 
+import finalproject.model.MatchInfo;
+import finalproject.model.User;
 import finalproject.model.packets.baseClasses.ActionPacket;
-import finalproject.model.packets.baseClasses.MatchInfo;
-import finalproject.model.packets.baseClasses.User;
 
 public class JoinMatchAction extends ActionPacket {
    private UUID matchID;

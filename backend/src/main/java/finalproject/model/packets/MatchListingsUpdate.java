@@ -5,8 +5,8 @@ import java.util.UUID;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import finalproject.model.packets.baseClasses.MatchInfo;
-import finalproject.model.packets.baseClasses.MatchSettings;
+import finalproject.model.MatchInfo;
+import finalproject.model.MatchSettings;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 public class MatchListingsUpdate extends ResponsePacket {

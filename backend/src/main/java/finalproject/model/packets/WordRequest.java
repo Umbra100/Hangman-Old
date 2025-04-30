@@ -2,8 +2,8 @@ package finalproject.model.packets;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
+import finalproject.model.User;
 import finalproject.model.packets.baseClasses.RequestPacket;
-import finalproject.model.packets.baseClasses.User;
 
 public class WordRequest extends RequestPacket {
    private String difficulty;

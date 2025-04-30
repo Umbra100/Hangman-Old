@@ -1,4 +1,4 @@
-package finalproject.model.packets.baseClasses;
+package finalproject.model;
 
 import java.util.UUID;
 

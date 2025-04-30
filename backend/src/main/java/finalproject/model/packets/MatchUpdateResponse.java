@@ -3,9 +3,9 @@ package finalproject.model.packets;
 import java.util.ArrayList;
 import java.util.UUID;
 
-import finalproject.model.packets.baseClasses.MatchInfo;
+import finalproject.model.MatchInfo;
+import finalproject.model.User;
 import finalproject.model.packets.baseClasses.ResponsePacket;
-import finalproject.model.packets.baseClasses.User;
 
 public class MatchUpdateResponse extends ResponsePacket {
    private UUID matchID;

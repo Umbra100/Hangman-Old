@@ -2,7 +2,7 @@ package finalproject.model.packets;
 
 import java.util.UUID;
 
-import finalproject.model.packets.baseClasses.MatchInfo;
+import finalproject.model.MatchInfo;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 public class JoinMatchResponse extends ResponsePacket {
