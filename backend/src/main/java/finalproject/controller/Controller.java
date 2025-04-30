@@ -19,6 +19,8 @@ import finalproject.model.packets.JoinMatchResponse;
 
 import finalproject.model.packets.MatchUpdateResponse;
 
+import finalproject.model.packets.EndAcknowledgementAction;
+
 public class Controller {
    private WebController webapp;
    private ObjectMapper objectMapper = new ObjectMapper();
@@ -29,34 +31,7 @@ public class Controller {
 
    public void start(){
       String[] hints = {"Hint one", "Hint two", "Hint three"};
-      ArrayList<String> playerOneGuesses = new ArrayList<>();
-      playerOneGuesses.add("b");
-      playerOneGuesses.add("a");
-      playerOneGuesses.add("k");
-
-      ArrayList<String> playerTwoGuesses = new ArrayList<>();
-      playerTwoGuesses.add("m");
-      playerTwoGuesses.add("q");
-      playerTwoGuesses.add("a");
-
-      MatchUpdateResponse test = new MatchUpdateResponse()
-         .setMatchID(UUID.randomUUID())
-         .setMatchInfo(new MatchInfo()
-            .setStatus("ongoing")
-            .setWord("banana")
-            .setHints(hints)
-            .setPlayerOne(new User("Umbra", UUID.randomUUID()))
-            .setPlayerTwo(new User("Jack", UUID.randomUUID())))
-         .setPlayerOneStatus(new PlayerStatus()
-            .setPlayer(new User("Umbra", UUID.randomUUID()))
-            .setHintsUsed(2)
-            .setGuessedWord(false)
-            .setLettersGuessed(playerOneGuesses))
-         .setPlayerTwoStatus(new PlayerStatus()
-            .setPlayer(new User("Jack", UUID.randomUUID()))
-            .setHintsUsed(1)
-            .setGuessedWord(true)
-            .setLettersGuessed(playerTwoGuesses));
+      EndAcknowledgementAction test = new EndAcknowledgementAction(new User("Umbra", UUID.randomUUID()));
 
       try {
          String testString = objectMapper.writeValueAsString(test);
