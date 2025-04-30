@@ -13,6 +13,9 @@ import finalproject.model.packets.baseClasses.MatchInfo;
 import finalproject.model.packets.baseClasses.MatchSettings;
 import finalproject.model.packets.baseClasses.User;
 
+import finalproject.model.packets.JoinMatchAction;
+import finalproject.model.packets.JoinMatchResponse;
+
 public class Controller {
    private WebController webapp;
    private ObjectMapper objectMapper = new ObjectMapper();
@@ -24,35 +27,13 @@ public class Controller {
    public void start(){
       String[] hints = {"Hint one", "Hint two", "Hint three"};
       ArrayList<MatchListing> listings = new ArrayList<>();
-      listings.add(new MatchListing()
+      JoinMatchResponse test = new JoinMatchResponse()
          .setMatchID(UUID.randomUUID())
          .setMatchInfo(new MatchInfo()
-            .setStatus("open")
-            .setWord("banana")
             .setHints(hints)
             .setPlayerOne(new User("Umbra", UUID.randomUUID()))
-            .setPlayerTwo(null))
-         .setMatchSettings(new MatchSettings()
-            .setDifficulty("H")
-            .setMaxPlayers(2)
-            .setNumberOfChances(6)
-            .setNumberOfHints(3)));
-
-         listings.add(new MatchListing()
-            .setMatchID(UUID.randomUUID())
-            .setMatchInfo(new MatchInfo()
-               .setStatus("open")
-               .setWord("banana")
-               .setHints(hints)
-               .setPlayerOne(new User("Billy", UUID.randomUUID()))
-               .setPlayerTwo(new User("Bob", UUID.randomUUID())))
-            .setMatchSettings(new MatchSettings()
-               .setDifficulty("E")
-               .setMaxPlayers(2)
-               .setNumberOfChances(6)
-               .setNumberOfHints(2)));
-      MatchListingsUpdate test = new MatchListingsUpdate()
-         .setListings(listings);
+            .setStatus("waiting")
+            .setWord("banana"));
 
       try {
          String testString = objectMapper.writeValueAsString(test);
