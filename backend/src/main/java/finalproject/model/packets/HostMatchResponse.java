@@ -1,6 +1,9 @@
 package finalproject.model.packets;
 
 import finalproject.model.packets.baseClasses.ResponsePacket;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import finalproject.model.packets.baseClasses.MatchInfo;
 
 public class HostMatchResponse extends ResponsePacket {
@@ -28,9 +31,11 @@ public class HostMatchResponse extends ResponsePacket {
       return this;
    }
 
+   @JsonIgnore
    public WSResponse getWSResponse(){
       return super.getBaseWsResponse();
    }
+   @JsonIgnore
    public HostMatchResponse setWSResponse(WSResponse wsResponse){
       super.setBaseWSResponse(wsResponse);
       return this;

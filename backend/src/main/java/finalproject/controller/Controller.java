@@ -1,18 +1,17 @@
 package finalproject.controller;
 
+import java.util.ArrayList;
 import java.util.UUID;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import finalproject.model.packets.DefineUserAction;
-import finalproject.model.packets.WordRequest;
-import finalproject.model.packets.WordResponse;
+import finalproject.model.packets.MatchListingsRequest;
+import finalproject.model.packets.MatchListingsUpdate;
+import finalproject.model.packets.MatchListingsUpdate.MatchListing;
 import finalproject.model.packets.baseClasses.MatchInfo;
 import finalproject.model.packets.baseClasses.MatchSettings;
 import finalproject.model.packets.baseClasses.User;
-import finalproject.model.packets.HostMatchAction;
-import finalproject.model.packets.HostMatchResponse;
 
 public class Controller {
    private WebController webapp;
@@ -24,13 +23,36 @@ public class Controller {
 
    public void start(){
       String[] hints = {"Hint one", "Hint two", "Hint three"};
-      HostMatchResponse test = new HostMatchResponse()
+      ArrayList<MatchListing> listings = new ArrayList<>();
+      listings.add(new MatchListing()
+         .setMatchID(UUID.randomUUID())
          .setMatchInfo(new MatchInfo()
-            .setWord("Banana")
-            .setStatus("ongoing")
+            .setStatus("open")
+            .setWord("banana")
+            .setHints(hints)
             .setPlayerOne(new User("Umbra", UUID.randomUUID()))
-            .setPlayerTwo(new User("Umbra", UUID.randomUUID()))
-            .setHints(hints));
+            .setPlayerTwo(null))
+         .setMatchSettings(new MatchSettings()
+            .setDifficulty("H")
+            .setMaxPlayers(2)
+            .setNumberOfChances(6)
+            .setNumberOfHints(3)));
+
+         listings.add(new MatchListing()
+            .setMatchID(UUID.randomUUID())
+            .setMatchInfo(new MatchInfo()
+               .setStatus("open")
+               .setWord("banana")
+               .setHints(hints)
+               .setPlayerOne(new User("Billy", UUID.randomUUID()))
+               .setPlayerTwo(new User("Bob", UUID.randomUUID())))
+            .setMatchSettings(new MatchSettings()
+               .setDifficulty("E")
+               .setMaxPlayers(2)
+               .setNumberOfChances(6)
+               .setNumberOfHints(2)));
+      MatchListingsUpdate test = new MatchListingsUpdate()
+         .setListings(listings);
 
       try {
          String testString = objectMapper.writeValueAsString(test);
