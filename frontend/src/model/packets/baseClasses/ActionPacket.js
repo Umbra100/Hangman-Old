@@ -13,6 +13,10 @@ class ActionPacket {
          throw new Error("Abstract classes can't be instantiated.");
       }
    }
+   constructor(subject, sender){
+      this.subject = subject;
+      this.sender = sender;
+   }
 
    /**
     * Sets the subject of the packet
