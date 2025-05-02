@@ -14,6 +14,9 @@ class ActionPacket {
       }
    }
    constructor(subject, sender){
+      if (this.constructor == ActionPacket) {
+         throw new Error("Abstract classes can't be instantiated.");
+      }
       this.subject = subject;
       this.sender = sender;
    }

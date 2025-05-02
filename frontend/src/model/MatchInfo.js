@@ -2,7 +2,7 @@ import User from "./User";
 
 class MatchInfo {
    constructor(){
-      /**@type {String} The status of the match. Either 'waiting', 'ongoing', or 'finished'*/
+      /**@type {'waiting' | 'ongoing' | 'finished'} The status of the match. Either 'waiting', 'ongoing', or 'finished'*/
       this.status = "";
       /**@type {String} The word chosen for the match */
       this.word = "";
