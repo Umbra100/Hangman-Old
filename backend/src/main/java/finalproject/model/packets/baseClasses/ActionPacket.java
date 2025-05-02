@@ -1,5 +1,7 @@
 package finalproject.model.packets.baseClasses;
 
+import finalproject.model.User;
+
 public abstract class ActionPacket {
    private String type = "action";
    private String subject;

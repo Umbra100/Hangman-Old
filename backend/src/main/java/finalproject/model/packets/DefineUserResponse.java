@@ -1,7 +1,7 @@
 package finalproject.model.packets;
 
+import finalproject.model.User;
 import finalproject.model.packets.baseClasses.ResponsePacket;
-import finalproject.model.packets.baseClasses.User;
 
 public class DefineUserResponse extends ResponsePacket {
    private User userInfo;

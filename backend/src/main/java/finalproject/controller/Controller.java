@@ -6,16 +6,6 @@ import java.util.UUID;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import finalproject.model.packets.MatchListingsRequest;
-import finalproject.model.packets.MatchListingsUpdate;
-import finalproject.model.packets.MatchListingsUpdate.MatchListing;
-import finalproject.model.packets.MatchUpdateResponse.PlayerStatus;
-import finalproject.model.packets.JoinMatchAction;
-import finalproject.model.packets.JoinMatchResponse;
-
-import finalproject.model.packets.MatchUpdateResponse;
-import finalproject.model.MatchInfo;
-import finalproject.model.MatchSettings;
 import finalproject.model.User;
 import finalproject.model.packets.EndAcknowledgementAction;
 

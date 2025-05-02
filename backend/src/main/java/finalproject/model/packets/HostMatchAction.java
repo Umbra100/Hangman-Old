@@ -1,8 +1,8 @@
 package finalproject.model.packets;
 
+import finalproject.model.MatchSettings;
+import finalproject.model.User;
 import finalproject.model.packets.baseClasses.ActionPacket;
-import finalproject.model.packets.baseClasses.MatchSettings;
-import finalproject.model.packets.baseClasses.User;
 
 public class HostMatchAction extends ActionPacket {
    private MatchSettings matchSettings;

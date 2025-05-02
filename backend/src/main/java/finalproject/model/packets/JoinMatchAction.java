@@ -8,7 +8,7 @@ import finalproject.model.packets.baseClasses.ActionPacket;
 
 public class JoinMatchAction extends ActionPacket {
    private UUID matchID;
-   private MatchInfo selectedMatch;
+   private MatchInfo matchInfo;
 
    public JoinMatchAction(User sender){
       super("join-match", sender);
@@ -22,11 +22,11 @@ public class JoinMatchAction extends ActionPacket {
       return this;
    }
 
-   public MatchInfo getSelectedMatch() {
-      return selectedMatch;
+   public MatchInfo getMatchInfo() {
+      return matchInfo;
    }
-   public JoinMatchAction setSelectedMatch(MatchInfo selectedMatch) {
-      this.selectedMatch = selectedMatch;
+   public JoinMatchAction setMatchInfo(MatchInfo selectedMatch) {
+      this.matchInfo = selectedMatch;
       return this;
    }
 
