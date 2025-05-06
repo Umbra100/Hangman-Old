@@ -4,6 +4,7 @@ import { TransitionContext, SenderContext, URLContext } from '../App';
 import { useContext, useState } from 'react';
 
 import { DefineUserAction } from '../model/packets/ExtendedActionPackets';
+import { DefineUserResponse } from '../model/packets/ExtendedResponsePackets';
 import { sendPOSTRequest } from '../controller/Utilites';
 
 /**
@@ -25,9 +26,13 @@ const UsernameScreen = () => {
       const packet = new DefineUserAction()
          .setUsername(textInput);
       
-      const responseData = await sendPOSTRequest(url + '/define-user', packet);
+      /**@type {DefineUserResponse} */
+      const userData = await sendPOSTRequest(url + '/define-user', packet);
 
-      console.log(responseData);
+      clientUser.setUserID(userData.userInfo.userID)
+      clientUser.setUsername(userData.userInfo.username);
+
+      transitions.slideRight('TitleScreen');
    }
 
    return (

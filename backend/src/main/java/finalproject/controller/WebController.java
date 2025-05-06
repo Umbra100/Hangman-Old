@@ -3,9 +3,6 @@ package finalproject.controller;
 import io.javalin.Javalin;
 import io.javalin.http.staticfiles.Location;
 
-import java.util.UUID;
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 import finalproject.model.User;
 import finalproject.model.packets.*;
 public class WebController {
@@ -29,7 +26,16 @@ public class WebController {
          .start(8888);
       
       webApp.post("/define-user", ctx -> {
-         
+         DefineUserAction action = ctx.bodyAsClass(DefineUserAction.class);
+         if (action.getSubject().equals("define-user")){
+            User newUser = userController.createUser(action.getUsername());
+            DefineUserResponse response = new DefineUserResponse()
+               .setUserInfo(newUser);
+
+            ctx.json(response);
+         } else {
+            ctx.status(422);
+         }
       });
    }
 }
