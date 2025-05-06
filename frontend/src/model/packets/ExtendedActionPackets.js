@@ -7,6 +7,8 @@ import MatchInfo from '../MatchInfo'
 export class DefineUserAction extends ActionPacket {
    /**@type {String} The username the user inputs*/
    username
+   /**@type {String} The browser UUID associated with the browser instance*/
+   browserID
 
    /**Creates an action packet that will tell the server to give the client a userID for the sender object */
    constructor(){
@@ -20,6 +22,16 @@ export class DefineUserAction extends ActionPacket {
     */
    setUsername = (username) => {
       this.username = username;
+      return this;
+   }
+
+   /**
+    * Sets the browser UUID that the server will associate the user info to that browser
+    * @param {String} browserID The UUID associated with the user's browser
+    * @returns {DefineUserAction} The object instance to build the packet
+    */
+   setBrowserID = (browserID) => {
+      this.browserID = browserID;
       return this;
    }
 }

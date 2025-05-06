@@ -6,7 +6,7 @@ import LoadingScreen from "./view/LoadingScreen"
 
 import User from "./model/User"
 
-const clientUser = new User(null, null);
+const clientUser = new User(null, null, crypto.randomUUID());
 export const SenderContext = createContext(clientUser);
 
 const mainURL = 'http://localhost:8888';
@@ -60,6 +60,8 @@ const transitions = {
       slides[slideOrder[2]].setClassState('slideMiddle');
 
       slideOrder.push(slideOrder.shift());
+
+      console.log(clientUser);
    },
    //Transitions to a slide screen by creating a slide animation that moves left
    slideLeft: (to) => {

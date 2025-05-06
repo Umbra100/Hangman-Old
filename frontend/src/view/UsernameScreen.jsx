@@ -24,7 +24,8 @@ const UsernameScreen = () => {
 
    const handleButton = async () => {
       const packet = new DefineUserAction()
-         .setUsername(textInput);
+         .setUsername(textInput)
+         .setBrowserID(clientUser.browserID);
       
       /**@type {DefineUserResponse} */
       const userData = await sendPOSTRequest(url + '/define-user', packet);

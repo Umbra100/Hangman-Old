@@ -7,21 +7,31 @@ import finalproject.model.User;
 
 public class UserController {
    private ArrayList<User> users;
+   private ArrayList<UUID> browserIDs;
 
    public UserController(){
       this.users = new ArrayList<User>();
+      this.browserIDs = new ArrayList<UUID>();
    }
 
    /**
     * Creates a new user with a random UUID
     * @param username The username to associate the ID with
+    * @param browserID The UUID of the browser that te credentials will be tied to
     * @return The new User instance that was created
     */
-   public User createUser(String username){
+   public User createUser(String username, UUID browserID){
       UUID userID = UUID.randomUUID();
-      User user = new User(username, userID);
+      User user = new User(username, userID, browserID);
 
-      addUser(user);
+      if (browserIDs.contains(browserID)){
+         int index = browserIDs.indexOf(browserID);
+         users.set(index, user);
+      } else {
+         addUser(user);
+      }
+
+      System.out.println(users.toString());
       return user;
    }
 
@@ -31,6 +41,7 @@ public class UserController {
     */
    public void addUser(User user){
       users.add(user);
+      browserIDs.add(user.getBrowserID());
    }
 
    /**
@@ -40,10 +51,9 @@ public class UserController {
    public void removeUser(User user){
       for (int index = 0; index < users.size(); index++){
          User currentUser = users.get(index);
-         if (currentUser.getUsername().equals(user.getUsername())){
-            if (currentUser.getUserID().toString().equals(user.getUserID().toString())){
-               users.remove(index);
-            }
+         if (currentUser.getBrowserID().toString().equals(user.getBrowserID().toString())){
+            users.remove(index);
+            browserIDs.remove(index);
          }
       }
    }
@@ -62,13 +72,22 @@ public class UserController {
 
    /**
     * Gets the user data from the user directory based on their userID
-    * @param userID The userID to search for
+    * @param id The userID to search for
     * @return The user data
     */
-   public User getUser(UUID userID){
+   public User getUser(UUID id, IDType idType){
       for (User user : users){
-         if (user.getUserID().toString().equals(userID.toString())) return user;
+         if (idType == IDType.BROWSER){
+            if (user.getBrowserID().toString().equals(id.toString())) return user;
+         } else {
+            if (user.getUserID().toString().equals(id.toString())) return user;
+         }
       }
       return null;
+   }
+
+   public enum IDType {
+      BROWSER,
+      USER
    }
 }

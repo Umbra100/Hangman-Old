@@ -28,7 +28,7 @@ public class WebController {
       webApp.post("/define-user", ctx -> {
          DefineUserAction action = ctx.bodyAsClass(DefineUserAction.class);
          if (action.getSubject().equals("define-user")){
-            User newUser = userController.createUser(action.getUsername());
+            User newUser = userController.createUser(action.getUsername(), action.getBrowserID());
             DefineUserResponse response = new DefineUserResponse()
                .setUserInfo(newUser);
 
