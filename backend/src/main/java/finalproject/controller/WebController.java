@@ -3,6 +3,12 @@ package finalproject.controller;
 import io.javalin.Javalin;
 import io.javalin.http.staticfiles.Location;
 
+import java.util.UUID;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import finalproject.model.User;
+import finalproject.model.packets.DefineUserResponse;
 public class WebController {
    Javalin webApp;
 
@@ -16,5 +22,15 @@ public class WebController {
          });
       })
          .start(8888);
+      
+      webApp.post("/define-user", ctx -> {
+         DefineUserResponse response = new DefineUserResponse()
+            .setUserInfo(new User("Umbra", UUID.randomUUID().toString()));
+
+         ObjectMapper mapper = new ObjectMapper();
+         String test = mapper.writeValueAsString(response);
+
+         System.out.println(test);
+      });
    }
 }

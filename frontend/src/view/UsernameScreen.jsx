@@ -1,7 +1,10 @@
 import * as styles from '../styling/screens/UsernameScreen.module.css'
 import ColorScheme from '../model/ColorScheme';
-import { TransitionContext } from '../App';
-import { useContext } from 'react';
+import { TransitionContext, SenderContext, URLContext } from '../App';
+import { useContext, useState } from 'react';
+
+import { DefineUserAction } from '../model/packets/ExtendedActionPackets';
+import { sendPOSTRequest } from '../controller/Utilites';
 
 /**
  * The screen that shows a Username input for the game.
@@ -12,6 +15,21 @@ import { useContext } from 'react';
  */
 const UsernameScreen = () => {
    const transitions = useContext(TransitionContext);
+   const clientUser = useContext(SenderContext);
+   const url = useContext(URLContext);
+
+   const [ textInput, setTextInput ] = useState('');
+   const handleTextArea = (event) => setTextInput(event.target.value);
+
+   const handleButton = async () => {
+      const packet = new DefineUserAction()
+         .setUsername(textInput);
+      
+      const responseData = await sendPOSTRequest(url + '/define-user', packet);
+
+      console.log(responseData);
+   }
+
    return (
       <>
          <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{right: '0'}}>
@@ -21,8 +39,8 @@ const UsernameScreen = () => {
          </svg>
          <div id = {styles.mainContainer}>
             <label id = {styles.usernameLabel}>What's Your Username?</label><br/>
-            <textarea id = {styles.usernameInput} rows = {1}/><br/><br/>
-            <button id = {styles.playButton} onClick = {() => transitions.slideRight('TitleScreen')}>Play</button>
+            <textarea id = {styles.usernameInput} rows = {1} onChange = {handleTextArea}/><br/><br/>
+            <button id = {styles.playButton} onClick = {handleButton}>Play</button>
          </div>
       </>
    )

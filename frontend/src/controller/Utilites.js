@@ -25,3 +25,26 @@ export const absorbObjectProperties = (targetObject, sourceObject) => {
       }
    }
 }
+
+
+export const sendPOSTRequest = async (url, jsonData) => {
+   return await fetch(url, {
+      method: 'POST',
+      headers: {
+         'Content-Type': 'application/json'
+      },
+      body: (typeof jsonData == 'object')
+         ? JSON.stringify(jsonData)
+         : jsonData
+   })
+      .then(res => res.json())
+      .catch(rej => console.error(rej.message))
+}
+
+export const sendGETRequest = async (url) => {
+   return await fetch(url, {
+      method: 'GET'
+   })
+      .then(res => res.json())
+      .catch(rej => console.error(rej.message));
+}

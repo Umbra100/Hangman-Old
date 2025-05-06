@@ -10,6 +10,16 @@ class User {
       /**@type {String} The user ID that is assigned to the client*/
       this.userID = userID;
    }
+
+   setUsername = (username) => {
+      this.username = username;
+   }
+   getUsername = () => this.username;
+
+   setUserID = (userID) => {
+      this.userID = userID;
+   }
+   getUserID = () => this.userID;
 }
 
 export default User;

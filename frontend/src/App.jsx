@@ -4,6 +4,14 @@ import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
 import LoadingScreen from "./view/LoadingScreen"
 
+import User from "./model/User"
+
+const clientUser = new User(null, null);
+export const SenderContext = createContext(clientUser);
+
+const mainURL = 'http://localhost:8888';
+export const URLContext = createContext(mainURL);
+
 /**
  * @typedef {Object} SlidesTracker
  * @property {SlideState} slideOne
