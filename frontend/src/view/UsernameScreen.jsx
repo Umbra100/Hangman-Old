@@ -27,11 +27,14 @@ const UsernameScreen = () => {
          .setUsername(textInput)
          .setBrowserID(clientUser.browserID);
       
-      /**@type {DefineUserResponse} */
-      const userData = await sendPOSTRequest(url + '/define-user', packet);
+      // /**@type {DefineUserResponse} */
+      // const userData = await sendPOSTRequest(url + '/define-user', packet)
+      //    .catch(() => console.log('Unable to define user credentials'));
 
-      clientUser.setUserID(userData.userInfo.userID)
-      clientUser.setUsername(userData.userInfo.username);
+      // if (userData !== undefined){
+      //    clientUser.setUserID(userData.userInfo.userID)
+      //    clientUser.setUsername(userData.userInfo.username);
+      // }
 
       transitions.slideRight('TitleScreen');
    }

@@ -1,9 +1,0 @@
-{
-   "type": "request",
-   "subject": "receive-word",
-   "difficulty": "H",
-   "sender": {
-      "username": "Billy Bob",
-      "userID": "41d231bc-b4de-43b6-be41-bb192da92cf6"
-   }
-}

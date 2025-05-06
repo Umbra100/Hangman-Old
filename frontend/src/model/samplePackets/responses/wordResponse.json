@@ -1,9 +1,0 @@
-{
-   "type": "response",
-   "subject": "receive-word",
-   "word": "banana",
-   "wsResponse": {
-      "waitForResponse": false,
-      "responseSubject": null
-   }
-}
