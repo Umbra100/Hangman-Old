@@ -1,10 +1,11 @@
-import { useState, createContext } from "react"
+import { useState, createContext, useEffect } from "react"
 import UsernameScreen from "./view/UsernameScreen"
 import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
 import LoadingScreen from "./view/LoadingScreen"
 
 import User from "./model/User"
+import { sendPOSTRequest } from "./controller/Utilites"
 
 const clientUser = new User(null, null, crypto.randomUUID());
 export const SenderContext = createContext(clientUser);
@@ -126,6 +127,10 @@ const App = () => {
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
    slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false))
+
+   useEffect(() => {
+      window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
+   }, [])
 
    return (
       <>
