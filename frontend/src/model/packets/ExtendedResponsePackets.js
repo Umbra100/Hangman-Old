@@ -1,5 +1,6 @@
 import ResponsePacket from './baseClasses/ResponsePacket';
 import MatchInfo from '../MatchInfo';
+import MatchSettings from '../MatchSettings'
 import User from '../User';
 
 /**A wrapper class that contains the response from the server for the hangman word */
@@ -56,6 +57,35 @@ export class DefineUserResponse extends ResponsePacket {
    constructor(){
       super();
       this.userInfo = null;
+   }
+}
+
+/**A wrapper class that contains the match listings that are active on the server */
+export class MatchListingsUpdateResponse extends ResponsePacket {
+   /**@type {Array<MatchListing>} The list of match listings active*/
+   listings
+
+   /**Creates an empty listing update response. Requires the buildFromJSON method to get data from the JSON response string */
+   constructor(){
+      super();
+      this.listings = [];
+   }
+}
+
+/**A wrapper class for each individual match listing */
+export class MatchListing {
+   /**@type {String} The UUID of the match*/
+   matchID
+   /**@type {MatchInfo} The information of the match*/
+   matchInfo
+   /**@type {MatchSettings} The settings of the match*/
+   matchSettings
+
+   /**Creates an empty define match listing. Requires the buildFromJSON method to get data from the JSON response string */
+   constructor(){
+      this.matchID = "";
+      this.matchInfo = null;
+      this.matchSettings = null;
    }
 }
 

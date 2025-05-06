@@ -1,3 +1,8 @@
+/**
+ * Copies the properties of one object and absorbs them into another
+ * @param {Object} targetObject The target object to absorb properties into.
+ * @param {Object} sourceObject The source object to absorb properties from
+ */
 export const absorbObjectProperties = (targetObject, sourceObject) => {
    const keys = Object.keys(sourceObject);
    const values = Object.values(sourceObject);

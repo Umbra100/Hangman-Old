@@ -4,11 +4,6 @@ import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
 import LoadingScreen from "./view/LoadingScreen"
 
-import { DefineUserAction } from './model/packets/ExtendedActionPackets'
-import { WordRequest } from "./model/packets/ExtendedRequestPackets"
-import User from "./model/User"
-import { absorbObjectProperties } from "./controller/Utilites"
-
 /**
  * @typedef {Object} SlidesTracker
  * @property {SlideState} slideOne
