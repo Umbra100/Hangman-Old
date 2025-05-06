@@ -3,6 +3,7 @@ import UsernameScreen from "./view/UsernameScreen"
 import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
 import LoadingScreen from "./view/LoadingScreen"
+import MatchesScreen from "./view/MatchesScreen"
 
 import User from "./model/User"
 import { sendPOSTRequest } from "./controller/Utilites"
@@ -23,6 +24,7 @@ export const URLContext = createContext(mainURL);
  */
 var slides = {slideOne: null, slideTwo: null, slideThree: null};
 var slideOrder = ['slideOne', 'slideTwo', 'slideThree'];
+
 //A class object to keep track of the changing section slide properties for transitions
 class SlideState {
    name
@@ -121,7 +123,8 @@ const App = () => {
       }
    }
 
-   const StartingScreen = () => getScreenRender('UsernameScreen');
+   // const StartingScreen = () => getScreenRender('UsernameScreen');
+   const StartingScreen = () => <MatchesScreen/>;
    // const StartingScreen = () => <LoadingScreen onCompletion = {() => {}}>Loading</LoadingScreen>
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
