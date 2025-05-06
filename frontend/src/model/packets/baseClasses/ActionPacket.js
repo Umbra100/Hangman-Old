@@ -7,12 +7,7 @@ class ActionPacket {
    subject
    /**@type {User} The sender of the packet*/
    sender
-
-   constructor() {
-      if (this.constructor == ActionPacket) {
-         throw new Error("Abstract classes can't be instantiated.");
-      }
-   }
+   
    constructor(subject, sender){
       if (this.constructor == ActionPacket) {
          throw new Error("Abstract classes can't be instantiated.");

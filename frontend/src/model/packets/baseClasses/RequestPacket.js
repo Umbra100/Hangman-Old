@@ -6,10 +6,12 @@ class RequestPacket {
    /**@type {User} The sender of the packet*/
    sender;
 
-   constructor(){
+   constructor(subject, sender){
       if (this.constructor == RequestPacket) {
          throw new Error("Abstract classes can't be instantiated.");
       }
+      this.subject = subject;
+      this.sender = sender;
    }
 
    /**

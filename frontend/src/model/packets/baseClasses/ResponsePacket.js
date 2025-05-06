@@ -6,10 +6,12 @@ class ResponsePacket {
    /**@type {WSResponse} The websocket notation object of the packet*/
    wsResponse
 
-   constructor(){
+   constructor(subject, sender){
       if (this.constructor == ResponsePacket) {
          throw new Error("Abstract classes can't be instantiated.");
       }
+      this.subject = subject;
+      this.sender = sender;
    }
 
    /**
