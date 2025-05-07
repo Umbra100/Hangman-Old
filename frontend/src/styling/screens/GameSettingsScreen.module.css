@@ -189,8 +189,8 @@
 
 /* Positioning for the background graphics */
 .backgroundGraphic {
-   width: 65vw;
-   height: 65vw;
+   width: 35vw;
+   height: 35vw;
    position: absolute;
 }
 .backgroundGraphic > path {

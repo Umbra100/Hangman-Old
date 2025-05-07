@@ -48,7 +48,7 @@ const UsernameScreen = () => {
          </svg>
          <div id = {styles.mainContainer}>
             <label id = {styles.usernameLabel}>What's Your Username?</label><br/>
-            <textarea id = {styles.usernameInput} rows = {1} onChange = {handleTextArea}/><br/><br/>
+            <textarea id = {styles.usernameInput} rows = {1} maxLength = {30} onChange = {handleTextArea}/><br/><br/>
             <button id = {styles.playButton} onClick = {handleButton}>Play</button>
          </div>
       </>

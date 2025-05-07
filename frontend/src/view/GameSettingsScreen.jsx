@@ -27,11 +27,11 @@ const GameSettingsScreen = ({gameType}) => {
 
    return (
       <>
-         <svg viewBox = '0 0 300 300' className = {styles.backgroundGraphic} id = {styles.bgTop}>
+         <svg viewBox = '0 0 215 215' className = {styles.backgroundGraphic} id = {styles.bgTop}>
             <path d = 'M 0 0 L 225 0 L 0 55 Z' fill = {ColorScheme.triangles.light}/>
             <path d = 'M 0 0 L 150 0 L 0 65 Z' fill = {ColorScheme.triangles.dark}/>
          </svg>
-         <svg viewBox = '0 0 300 300' className = {styles.backgroundGraphic} id = {styles.bgBottom}>
+         <svg viewBox = '85 83 215 215' className = {styles.backgroundGraphic} id = {styles.bgBottom}>
             <path d = 'M 300 300 L 150 300 L 300 225 Z' fill = {ColorScheme.triangles.light}/>
             <path d = 'M 300 300 L 75 300 L 300 262.5 Z' fill = {ColorScheme.triangles.dark}/>
          </svg>

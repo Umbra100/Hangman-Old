@@ -39,7 +39,7 @@ const MatchesScreen = () => {
             {...listings.map(listing => <MatchListingElement listing = {listing} key = {listing.matchID}/>)}
          </ul>
          <span id = {styles.matchesFooter}>- - - - - - - - - - - -  Nothing More To See  - - - - - - - - - - - -</span>
-         <BackButton isTransparent = {true} onClick = {() => transitions.slideLeft('TitleScreen')}/>
+         <BackButton onClick = {() => transitions.slideLeft('TitleScreen')} isTransparent/>
       </>
    )
 }

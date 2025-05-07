@@ -126,8 +126,8 @@ const App = () => {
       }
    }
 
-   // const StartingScreen = () => getScreenRender('UsernameScreen');
-   const StartingScreen = () => <MatchesScreen/>;
+   const StartingScreen = () => getScreenRender('UsernameScreen');
+   // const StartingScreen = () => <MatchesScreen/>;
    // const StartingScreen = () => <LoadingScreen onCompletion = {() => {}}>Loading</LoadingScreen>
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));

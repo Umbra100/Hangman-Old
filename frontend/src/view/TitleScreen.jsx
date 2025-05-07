@@ -37,7 +37,7 @@ const TitleScreen = () => {
                <Word>Hangman</Word>
             </div>
             
-            <BackButton onClick = {() => transitions.slideLeft('UsernameScreen')} isTransparent = {true}/>
+            <BackButton onClick = {() => transitions.slideLeft('UsernameScreen')} isTransparent/>
             
             <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingScreen-Single')}>Single</ChoiceButton>
             <ChoiceButton 
