@@ -63,8 +63,6 @@ const transitions = {
       slides[slideOrder[2]].setClassState('slideMiddle');
 
       slideOrder.push(slideOrder.shift());
-
-      console.log(clientUser);
    },
    //Transitions to a slide screen by creating a slide animation that moves left
    slideLeft: (to) => {

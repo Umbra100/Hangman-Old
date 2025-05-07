@@ -18,6 +18,7 @@ const UsernameScreen = () => {
    const transitions = useContext(TransitionContext);
    const clientUser = useContext(SenderContext);
    const url = useContext(URLContext);
+   console.log(clientUser.username);
 
    const [ textInput, setTextInput ] = useState('');
    const handleTextArea = (event) => setTextInput(event.target.value);
@@ -36,6 +37,7 @@ const UsernameScreen = () => {
       //    clientUser.setUsername(userData.userInfo.username);
       // }
 
+      clientUser.setUsername(textInput);
       transitions.slideRight('TitleScreen');
    }
 
@@ -48,7 +50,13 @@ const UsernameScreen = () => {
          </svg>
          <div id = {styles.mainContainer}>
             <label id = {styles.usernameLabel}>What's Your Username?</label><br/>
-            <textarea id = {styles.usernameInput} rows = {1} maxLength = {30} onChange = {handleTextArea}/><br/><br/>
+            <textarea 
+               id = {styles.usernameInput} 
+               autoComplete = 'off' 
+               rows = {1} 
+               maxLength = {30} 
+               defaultValue = {clientUser.username !== null ? clientUser.username : ''}
+               onChange = {handleTextArea}/><br/><br/>
             <button id = {styles.playButton} onClick = {handleButton}>Play</button>
          </div>
       </>
