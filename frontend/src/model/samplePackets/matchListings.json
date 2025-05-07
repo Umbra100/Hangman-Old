@@ -27,6 +27,26 @@
          }
       },
       {
+         "matchID": "9f6beca8-494e-4971-8fb8-6e69daeec217",
+         "matchInfo": {
+            "status": "waiting",
+            "word": "computer",
+            "hints": ["hint13", "hint14", "hint15"],
+            "playerOne": {
+               "username": "Shaun",
+               "userID": "9dcddc69-e944-454b-b443-fa300db79b4f",
+               "browserID": "15f52f96-9b4e-49b9-adb2-ad34f521e16d"
+            },
+            "playerTwo": null
+         },
+         "matchSettings": {
+            "maxPlayers": 2,
+            "difficulty": "E",
+            "numberOfChances": 2,
+            "numberOfHints": 1
+         }
+      },
+      {
          "matchID": "72ddb091-2e2b-4693-a786-04cce44d6b08",
          "matchInfo": {
             "status": "ongoing",
@@ -70,7 +90,7 @@
          "matchSettings": {
             "maxPlayers": 2,
             "difficulty": "M",
-            "numberOfChances":21,
+            "numberOfChances":1,
             "numberOfHints": 1
          }
       },

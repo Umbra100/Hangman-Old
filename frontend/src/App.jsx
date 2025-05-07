@@ -96,13 +96,16 @@ const getScreenRender = (componentName) => {
       case 'GameSettingScreen-Single':
          content = <GameSettingsScreen gameType = 'singleplayer'/>
          break;
-      case 'GameSettingScreen-Multi'://
+      case 'GameSettingScreen-Join'://
          content = <GameSettingsScreen gameType = 'multiplayer'/>
+         break;
+      case 'MatchListings':
+         content = <MatchesScreen/>
          break;
       case 'LoadingScreen-Connect':
          content = <LoadingScreen 
             //todo - Put Websocket connect function here
-            onCompletion = {() => transitions.slideRight('UsernameScreen')}
+            onCompletion = {() => transitions.slideRight('MatchListings')}
             task = {new Promise((resolve, reject) => setTimeout(resolve, 3000))}
          >Connecting to Server</LoadingScreen>
          break;
