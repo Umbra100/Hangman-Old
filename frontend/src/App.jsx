@@ -77,7 +77,6 @@ const transitions = {
       slideOrder.unshift(slideOrder.pop());
    }
 };
-export const TransitionContext = createContext(transitions);
 
 //Creates the screen JSX component based on a string given. This is ued for the transitions
 const getScreenRender = (componentName) => {
@@ -130,7 +129,7 @@ const App = () => {
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
-   slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false))
+   slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false));
 
    useEffect(() => {
       window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
@@ -152,3 +151,4 @@ const App = () => {
 }
 
 export default App;
+export const TransitionContext = createContext(transitions);
