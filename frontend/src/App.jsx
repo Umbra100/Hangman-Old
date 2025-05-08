@@ -94,7 +94,7 @@ const getScreenRender = (componentName) => {
       case 'GameSettingScreen-Single':
          content = <GameSettingsScreen gameType = 'singleplayer'/>
          break;
-      case 'GameSettingScreen-Join'://
+      case 'GameSettingScreen-Host'://
          content = <GameSettingsScreen gameType = 'multiplayer'/>
          break;
       case 'MatchListings':

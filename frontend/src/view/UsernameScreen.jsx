@@ -18,9 +18,8 @@ const UsernameScreen = () => {
    const transitions = useContext(TransitionContext);
    const clientUser = useContext(SenderContext);
    const url = useContext(URLContext);
-   console.log(clientUser.username);
 
-   const [ textInput, setTextInput ] = useState('');
+   const [ textInput, setTextInput ] = useState(clientUser.username !== null ? clientUser.username : '');
    const handleTextArea = (event) => setTextInput(event.target.value);
 
    const handleButton = async () => {
@@ -36,7 +35,7 @@ const UsernameScreen = () => {
       //    clientUser.setUserID(userData.userInfo.userID)
       //    clientUser.setUsername(userData.userInfo.username);
       // }
-
+      
       clientUser.setUsername(textInput);
       transitions.slideRight('TitleScreen');
    }
