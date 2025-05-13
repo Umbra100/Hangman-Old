@@ -9,8 +9,9 @@ import SingleplayerScreen from "./view/SingleplayerScreen"
 import User from "./model/User"
 import { sendPOSTRequest } from "./controller/Utilites"
 
-import AlertBox from "./view/generic/AlertBox"
 import AlertInterface from "./view/generic/AlertInterface"
+
+import matchBreakdown from './model/samplePackets/matchBreakdown.json'
 
 const clientUser = new User(null, null, crypto.randomUUID());
 export const SenderContext = createContext(clientUser);
@@ -128,7 +129,7 @@ const App = () => {
    }
 
    // const StartingScreen = () => getScreenRender('UsernameScreen');
-   const StartingScreen = () => <SingleplayerScreen/>;
+   const StartingScreen = () => <SingleplayerScreen matchBreakdown = {matchBreakdown}/>;
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
