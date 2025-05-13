@@ -14,7 +14,7 @@
    "matchSettings": {
       "maxPlayers": 2,
       "difficulty": "H",
-      "numberOfChances": 3,
+      "numberOfChances": 6,
       "numberOfHints": 2
    }
 }

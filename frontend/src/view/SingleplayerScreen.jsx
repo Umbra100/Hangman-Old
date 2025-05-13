@@ -1,6 +1,8 @@
 import * as styles from '../styling/screens/SingleplayerScreen.module.css'
 import MatchBreakdown from '../model/MatchBreakdown'
 
+import Hangman, { HangmanStand } from "./generic/Hangman";
+
 /**
  * The gameplay screen for singleplayer matches
  * @param {Object} props 
@@ -14,7 +16,10 @@ const SingleplayerScreen = ({ matchBreakdown }) => {
    
    return (
       <>
-         <div></div>
+         <svg viewBox = '-23 -43 125 125' id = {styles.hangman}>
+            <Hangman stage = {9} key = {0}/>
+            <HangmanStand key = {1} transform = 'translate(0, -35)'/>
+         </svg>
       </>
    )
 }

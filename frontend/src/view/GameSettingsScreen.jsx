@@ -36,7 +36,7 @@ const GameSettingsScreen = ({gameType}) => {
             <path d = 'M 300 300 L 75 300 L 300 262.5 Z' fill = {ColorScheme.triangles.dark}/>
          </svg>
          <svg viewBox = '0 0 100 110' id = {styles.hangman} className = {styles[hangmanAppearanceClass]}>
-            <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' hasAnimation={true}></Hangman>
+            <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' hasAnimation></Hangman>
             <HangmanStand key = {1} transform = 'translate(8, 0)'></HangmanStand>
          </svg>
          <div id = {styles.title}>
