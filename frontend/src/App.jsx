@@ -4,6 +4,7 @@ import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
 import LoadingScreen from "./view/LoadingScreen"
 import MatchesScreen from "./view/MatchesScreen"
+import SingleplayerScreen from "./view/SingleplayerScreen"
 
 import User from "./model/User"
 import { sendPOSTRequest } from "./controller/Utilites"
@@ -126,10 +127,8 @@ const App = () => {
       }
    }
 
-   const StartingScreen = () => getScreenRender('UsernameScreen');
-   // const StartingScreen = () => <AlertInterface/>
-   // const StartingScreen = () => <MatchesScreen/>;
-   // const StartingScreen = () => <LoadingScreen onCompletion = {() => {}}>Loading</LoadingScreen>
+   // const StartingScreen = () => getScreenRender('UsernameScreen');
+   const StartingScreen = () => <SingleplayerScreen/>;
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
