@@ -1,6 +1,7 @@
 import * as styles from '../styling/screens/UsernameScreen.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { TransitionContext, SenderContext, URLContext } from '../App';
+import { AlertContext } from './generic/AlertInterface';
 import { useContext, useState } from 'react';
 
 import { DefineUserAction } from '../model/packets/ExtendedActionPackets';
@@ -18,7 +19,6 @@ const UsernameScreen = () => {
    const transitions = useContext(TransitionContext);
    const clientUser = useContext(SenderContext);
    const url = useContext(URLContext);
-   console.log(clientUser.username);
 
    const [ textInput, setTextInput ] = useState('');
    const handleTextArea = (event) => setTextInput(event.target.value);
@@ -40,6 +40,8 @@ const UsernameScreen = () => {
       clientUser.setUsername(textInput);
       transitions.slideRight('TitleScreen');
    }
+
+   const alertHandler = useContext(AlertContext);
 
    return (
       <>

@@ -31,7 +31,32 @@ export const absorbObjectProperties = (targetObject, sourceObject) => {
  * @param {String} str The string to capitalize
  * @returns {String} The capitalized string
  */
-export const capitalizeString = (str) => (str.charAt(0).toUpperCase() + str.slice(1))
+export const capitalizeString = (str) => (str.charAt(0).toUpperCase() + str.slice(1));
+
+// /**
+//  * 
+//  * @param {String} str 
+//  * @param {Number} charLimit 
+//  */
+// export const breakStringOnCharacterLimit = (str, charLimit) => {
+//    var words = str.split(' ');
+//    var resultArray = [[], []];
+//    var totalLength = 0;
+//    var breakingIndex = 0;
+
+//    for (let index = 0; index < words.length; index++){
+//       totalLength += words[index].length + 1;
+//       if (totalLength > charLimit + 1){
+//          breakingIndex = index;
+//          break;
+//       } else {
+//          resultArray[0].push(words[index]);
+//       }
+//    }
+
+//    resultArray[1] = words.slice(breakingIndex);
+//    return resultArray;
+// }
 
 /**
  * Sends a post request to a given URL

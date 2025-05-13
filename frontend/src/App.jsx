@@ -8,6 +8,9 @@ import MatchesScreen from "./view/MatchesScreen"
 import User from "./model/User"
 import { sendPOSTRequest } from "./controller/Utilites"
 
+import AlertBox from "./view/generic/AlertBox"
+import AlertInterface from "./view/generic/AlertInterface"
+
 const clientUser = new User(null, null, crypto.randomUUID());
 export const SenderContext = createContext(clientUser);
 
@@ -124,6 +127,7 @@ const App = () => {
    }
 
    const StartingScreen = () => getScreenRender('UsernameScreen');
+   // const StartingScreen = () => <AlertInterface/>
    // const StartingScreen = () => <MatchesScreen/>;
    // const StartingScreen = () => <LoadingScreen onCompletion = {() => {}}>Loading</LoadingScreen>
 
@@ -137,6 +141,7 @@ const App = () => {
 
    return (
       <>
+         <AlertInterface/>
          <section id = 'slideOne' className = {slides.slideOne.classState} onTransitionEnd = {() => {selfDeleteEvent('slideOne')}}>
             {slides.slideOne.contentState}
          </section>
