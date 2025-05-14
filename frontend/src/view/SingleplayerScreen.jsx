@@ -2,7 +2,7 @@ import * as styles from '../styling/screens/SingleplayerScreen.module.css'
 import MatchBreakdown from '../model/MatchBreakdown'
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
-// import Word from './generic/Word';
+import WordDisplay from './gameplayScreens/WordDisplay';
 import GuessedLetters from './gameplayScreens/GuessedLetters';
 
 //todo:
@@ -26,7 +26,7 @@ const SingleplayerScreen = ({ matchBreakdown }) => {
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>
          </svg>
          <GuessedLetters id = {styles.guessedLetters} letters = {'observati'}/>
-         {/* <Word >Test</Word> */}
+         <WordDisplay id = {styles.wordDisplay}>Test Here</WordDisplay>
       </>
    )
 }

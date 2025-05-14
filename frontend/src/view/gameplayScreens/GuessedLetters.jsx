@@ -1,4 +1,4 @@
-import * as styles from '../../styling/screens/SingleplayerScreen.module.css'
+import * as styles from '../../styling/Gameplay.module.css'
 
 const GuessedLetters = ({ letters, id }) => {
    var lettersHTML = [];
