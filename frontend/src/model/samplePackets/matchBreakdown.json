@@ -2,8 +2,12 @@
    "type": "singleplayer",
    "matchInfo": {
       "status": "waiting",
-      "word": "banana",
-      "hints": ["hint1", "hint2", "hint3"],
+      "word": "protest",
+      "hints": [
+         "To act against something",
+         "When a leader makes a bad decision, people often _____",
+         "\"I went to _____ against my mother for making me go to school\""
+      ],
       "playerOne": {
          "username": "Umbra",
          "userID": "2a6ceb85-04ab-4b20-b405-0da414de2b32",

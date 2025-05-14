@@ -10,6 +10,7 @@ import LetterInput from './gameplayScreens/LetterInput';
 import GuessButton from './gameplayScreens/GuessButton';
 import BackButton from './generic/BackButton';
 import HintButton from './gameplayScreens/HintButton';
+import HintDisplay from './gameplayScreens/HintDisplay';
 
 //todo:
 //    - 
@@ -60,6 +61,7 @@ const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
          <GuessButton id = {styles.rightGuessButton}/>
          <BackButton isTransparent id = {styles.backButton}/>
          <HintButton isTransparent/>
+         <HintDisplay hints = {matchBreakdown.matchInfo.hints} hintsShown = {3} listID = {styles.hintDisplay} labelID = {styles.hintLabel}/>
       </>
    )
 }

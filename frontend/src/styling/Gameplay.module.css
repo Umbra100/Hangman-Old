@@ -147,3 +147,60 @@
    top: 0.5vw;
    opacity: 0.8;
 }
+
+
+.hintsContainer {
+   width: fit-content;
+   height: fit-content;
+   position: absolute;
+
+   list-style: none;
+}
+
+.hintLabel {
+   font-family: "Verdana", Courier, monospace;
+   font-weight: 600;
+   font-size: 2vw;
+   color: rgb(84, 74, 100);
+
+   display: block;
+   position: absolute;
+   transition: opacity 0.2s;
+}
+.labelHidden {
+   opacity: 0;
+}
+.labelShown {
+   opacity: 1;
+}
+
+.hintItem {
+   margin-bottom: 3vw;
+   transition: opacity 0.2s, margin-top 0.25s;
+}
+.itemHidden {
+   opacity: 0;
+   margin-top: 6vw;
+}
+.itemShown {
+   opacity: 1;
+   margin-top: 0vw;
+}
+
+.hintItem > div, span {
+   font-family: "Verdana", Courier, monospace;
+   font-weight: 500;
+   font-size: 1.2vw;
+   
+   display: inline-block;
+}
+.hintItem > span {
+   margin-left: 1vw;
+   display: inline;
+   color:rgb(113, 104, 116);
+}
+.hintTextPrefix {
+   font-size: 1.4vw !important;
+   font-weight: 600 !important;
+   color: rgb(84, 74, 100);
+}

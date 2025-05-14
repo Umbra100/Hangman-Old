@@ -42,6 +42,17 @@ body {
    translate: -50% -50%;
 }
 
+#hintDisplay {
+   top: 14vw;
+   left: 7vw;
+   max-width: 28vw;
+   /* border: 2px solid #000; */
+}
+#hintLabel {
+   top: 11vw;
+   left: 7.5vw;
+}
+
 #backButton {
    z-index: 4;
 }
