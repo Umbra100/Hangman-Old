@@ -165,7 +165,10 @@
 
    display: block;
    position: absolute;
-   transition: opacity 0.2s;
+   transition: opacity 0.2s, scale 0.2s;
+}
+.hintLabel:hover {
+   scale: 1.1;
 }
 .labelHidden {
    opacity: 0;
@@ -176,7 +179,10 @@
 
 .hintItem {
    margin-bottom: 3vw;
-   transition: opacity 0.2s, margin-top 0.25s;
+   transition: opacity 0.2s, margin-top 0.25s, scale 0.2s;
+}
+.hintItem:hover {
+   scale: 1.1;
 }
 .itemHidden {
    opacity: 0;

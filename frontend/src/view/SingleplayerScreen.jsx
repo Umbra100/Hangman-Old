@@ -60,7 +60,7 @@ const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
          <GuessButton id = {styles.leftGuessButton}/>
          <GuessButton id = {styles.rightGuessButton}/>
          <BackButton isTransparent id = {styles.backButton}/>
-         <HintButton isTransparent/>
+         <HintButton isTransparent hintsLeft = {2}/>
          <HintDisplay hints = {matchBreakdown.matchInfo.hints} hintsShown = {3} listID = {styles.hintDisplay} labelID = {styles.hintLabel}/>
       </>
    )

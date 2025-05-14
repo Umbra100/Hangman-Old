@@ -4,12 +4,13 @@ import { useState } from 'react';
 /**
  * The hint button that uses a hint when clicked
  * @param {Object} props 
+ * @param {Number} props.hintsLeft The amount of hints left to display
  * @param {String} [props.id] The id that is assigned to the button element
  * @param {Booleans} [props.isTransparent] Whether the button appears with a little transparency
  * @param {Function} [props.onClick] What to execute when the button is pressed
  * @returns 
  */
-const HintButton = ({ id, isTransparent = false, onClick = () => {}}) => {
+const HintButton = ({ id, hintsLeft, isTransparent = false, onClick = () => {}}) => {
    const [readoutClass, setReadoutClass] = useState(styles.readoutHidden);
    
    const onButtonHover = () => {
@@ -30,7 +31,7 @@ const HintButton = ({ id, isTransparent = false, onClick = () => {}}) => {
                ? ' ' + styles.hintButtonTransparent
                : ''
          )}>?</button>
-         <span className = {styles.hintReadout + ' ' + readoutClass}>3 Hints Left</span>
+         <span className = {styles.hintReadout + ' ' + readoutClass}>{hintsLeft} Hints Left</span>
       </div>
    )
 }

@@ -1,11 +1,13 @@
 import * as styles from '../../styling/Gameplay.module.css'
 
 /**
- * 
+ * A display that shows the current hints used
  * @param {Object} props
- * @param {String[]} props.hints
- * @param {Number} props.hintsShown 
- * @returns 
+ * @param {String} props.labelID The ID that gets assigned to the list display label
+ * @param {String} props.listID The ID that get assigned to the list containing the hints
+ * @param {String[]} props.hints The hints to display
+ * @param {Number} props.hintsShown Which hints to display
+ * @returns {JSX.Component}
  */
 const HintDisplay = ({ labelID, listID, hints, hintsShown}) => {
    var hintsHTML = [];
