@@ -23,10 +23,8 @@ export const Letter = ({children: letter}) => (
  * properties.maxLineLength parameter. It will make line breaks where necessary.
  * @param {object} props 
  * @param {string} props.children The word to display
- * @param {number} [props.maxLineLength] The max line length to tolerate before the component starts making line breaks.
  */
-const Word = (props) => {
-   const {children: word, maxLineLength} = props;
+const Word = ({children: word, id}) => {
 
    //Creates an array of characters and converts them into <Letter> components
    var letters = word.split("");
@@ -35,9 +33,9 @@ const Word = (props) => {
    }
 
    return (
-      <span className = {styles.word} {...props}>
+      <div className = {styles.word} id = {id}>
          {...letters}
-      </span>
+      </div>
    )
 }
 

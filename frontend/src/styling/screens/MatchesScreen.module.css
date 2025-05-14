@@ -103,7 +103,7 @@ body {
 .matchListing > table > tbody > tr > td:nth-child(2) {
    width: 67%;
 }
-.matchListing > table > tbody > tr > td::nth-last-child {
+.matchListing > table > tbody > tr > td:nth-last-child {
    width: 5%;
 }
 
