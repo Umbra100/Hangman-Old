@@ -6,6 +6,7 @@ import Hangman, { HangmanStand } from "./generic/Hangman";
 import WordDisplay from './gameplayScreens/WordDisplay';
 import GuessedLetters from './gameplayScreens/GuessedLetters';
 import LetterInput from './gameplayScreens/LetterInput';
+import GuessButton from './gameplayScreens/GuessButton';
 
 //todo:
 //    - 
@@ -40,7 +41,9 @@ const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
          </svg>
          <GuessedLetters id = {styles.guessedLetters} letters = {'observati'}/>
          <WordDisplay id = {styles.wordDisplay}>Test Here</WordDisplay>
-         <LetterInput/>
+         <LetterInput id = {styles.letterInput}/>
+         <GuessButton id = {styles.leftGuessButton}/>
+         <GuessButton id = {styles.rightGuessButton}/>
       </>
    )
 }

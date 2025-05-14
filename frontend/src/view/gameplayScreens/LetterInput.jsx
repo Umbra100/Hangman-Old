@@ -4,12 +4,13 @@ import { useEffect, useRef } from 'react'
 /**
  * The letter input field for the user's guesses
  * @param {Object} props 
+ * @param {String} [props.id] The id to assign to the textarea element
  * @param {String} [props.className] The class to add onto the textarea for other styling
  * @param {Function} [props.onLetterSubmit] Fires when the user pressed Enter to submit their letter
  * @param {Function} [props.onChange] Fires when the letter in the input field changes
  * @returns 
  */
-const LetterInput = ({ className, onLetterSubmit, onChange }) => {
+const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
    const inputRef = useRef(null);
 
    const onKeyPress = (event) => {
@@ -35,7 +36,7 @@ const LetterInput = ({ className, onLetterSubmit, onChange }) => {
    }, []);
 
    return (
-      <textarea className = {styles.letterInput + ' ' + className} maxLength = {1} readOnly ref = {inputRef} onChange = {onChange}/>
+      <textarea className = {styles.letterInput + ' ' + className} maxLength = {1} readOnly ref = {inputRef} onChange = {onChange} id = {id}/>
    )
 }
 

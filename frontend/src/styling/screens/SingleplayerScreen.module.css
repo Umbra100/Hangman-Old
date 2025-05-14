@@ -24,3 +24,20 @@ body {
    top: 60%;
    translate: -50% 0;
 }
+
+#letterInput {
+   left: 50%;
+   top: 83%;
+   translate: -50% -50%;
+}
+
+#leftGuessButton {
+   left: 42%;
+   top: 83%;
+   translate: -50% -50%;
+}
+#rightGuessButton {
+   left: 58%;
+   top: 83%;
+   translate: -50% -50%;
+}
