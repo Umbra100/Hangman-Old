@@ -128,8 +128,12 @@ const App = () => {
       }
    }
 
-   const StartingScreen = () => getScreenRender('UsernameScreen');
-   // const StartingScreen = () => <SingleplayerScreen matchBreakdown = {matchBreakdown}/>;
+   // const StartingScreen = () => getScreenRender('UsernameScreen');
+   const StartingScreen = () => <SingleplayerScreen matchBreakdown = {matchBreakdown} beforeStartAction = {() => {
+      return new Promise((resolve, reject) => {
+         setTimeout(resolve, 3000);
+      });
+   }}/>;
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));

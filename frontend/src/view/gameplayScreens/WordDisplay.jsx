@@ -13,7 +13,6 @@ const WordDisplay = ({children: word, id, letterGuessed = []}) => {
          letterClassBreakdown.push(styles.letterNotGuessedDisplay);
       }
    }
-   console.log(letterClassBreakdown);
 
    return (
       <>

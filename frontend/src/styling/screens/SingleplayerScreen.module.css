@@ -11,12 +11,6 @@ body {
    width: 32vw;
    height: 32vw;
 }
-#hangman.showing > g {
-   opacity: 1;
-}
-#hangman.hiding > g {
-   opacity: 0;
-}
 
 #guessedLetters {
    position: absolute;
