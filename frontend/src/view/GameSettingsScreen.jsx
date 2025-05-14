@@ -18,12 +18,7 @@ import BackButton from './generic/BackButton';
  */
 const GameSettingsScreen = ({gameType}) => {
    const transitions = useContext(TransitionContext);
-   const [hangmanAppearanceClass, setHangmanAppearanceClass] = useState('noClothing');
-
-   const onChancesChange = (value) => {
-      if (value == 6) setHangmanAppearanceClass('noClothing')
-      else setHangmanAppearanceClass('withClothing');
-   }
+   const [hangmanStage, setHangmanStage] = useState(6);
 
    return (
       <>
@@ -35,8 +30,8 @@ const GameSettingsScreen = ({gameType}) => {
             <path d = 'M 300 300 L 150 300 L 300 225 Z' fill = {ColorScheme.triangles.light}/>
             <path d = 'M 300 300 L 75 300 L 300 262.5 Z' fill = {ColorScheme.triangles.dark}/>
          </svg>
-         <svg viewBox = '0 0 100 120' id = {styles.hangman} className = {styles[hangmanAppearanceClass]}>
-            <Hangman stage = {9} key = {0} transform = 'translate(8, 35)' animation = 'swing'></Hangman>
+         <svg viewBox = '0 0 100 120' id = {styles.hangman}>
+            <Hangman stageShown = {hangmanStage} key = {0} transform = 'translate(8, 35)' animation = 'swing'></Hangman>
             <HangmanStand key = {1} transform = 'translate(8, 0)'></HangmanStand>
          </svg>
          <div id = {styles.title}>
@@ -68,7 +63,7 @@ const GameSettingsScreen = ({gameType}) => {
                <InputSlider className = {styles.settingSlider} id = 'chances' labelText = 'Chances' segments = {[
                   new SliderSegment('6', 6),
                   new SliderSegment('9', 9)
-               ]} onChange = {onChancesChange} returnType = 'customValue'/>
+               ]} onChange = {setHangmanStage} returnType = 'customValue'/>
             </div>
             <button id = {styles.startButton} onClick = {(e) => {e.preventDefault()}}>{(
                gameType == 'singleplayer'

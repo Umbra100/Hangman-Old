@@ -1,4 +1,5 @@
 import * as styles from '../../styling/Hangman.module.css';
+import { memo } from 'react';
 import Color from "../../model/Color";
 
 //An object containing the raw SVG model data for the hangman and the stand.
@@ -22,7 +23,7 @@ const SVGModel = {
 /**
  * Creates the hangman model contained in a <g> element.
  * @param {object} props 
- * @param {number} props.stage What stage the hangman is at, meaning what parts of the body it should show.
+ * @param {number} props.stageShown What stage the hangman is at, meaning what parts of the body it should show.
  *    0 = Nothing
  *    6 = Full body
  *    9 = Full body + clothing
@@ -32,12 +33,13 @@ const SVGModel = {
  * @param {string} [props.strokeWidth] The stroke width of the model (in CSS unit format)
  * @returns {JSX.ReactComponent}
  */
-const Hangman = (props) => {
-   const {stage, fillColor, strokeColor, strokeWidth, animation = 'none'} = props;
-   var adjustedProps;
-
+const Hangman = ({stageShown, transform, fillColor, strokeColor, strokeWidth, animation = 'none'}) => {
    var models = [];
    var pathElements = [];
+   var animationClass = (animation !== 'none')
+      ? styles[animation]
+      : ''
+   
    const normalStyle = {
       fill: (fillColor ?? new Color(104, 89, 133)).createStyleString()
    }
@@ -56,9 +58,13 @@ const Hangman = (props) => {
    }
 
    //Converts all the svg raw model from models into useable html elements
-   for (let index = 0; index < stage; index++){
+   for (let index = 0; index < models.length; index++){
+      let visibilityClass = '';
+      if (index <= stageShown - 1) visibilityClass = styles.shown;
+      else visibilityClass = styles.hidden;
+
       pathElements.push(
-         <path d = {models[index]} key = {index} style = {
+         <path d = {models[index]} key = {index} className = {visibilityClass} style = {
             (index > 5)
                ? strokeStyle
                : normalStyle
@@ -66,19 +72,13 @@ const Hangman = (props) => {
       )
    }
 
-   adjustedProps = {...props};
-   if (animation !== 'none'){
-      adjustedProps.className = styles[animation];
-   }
-   delete adjustedProps.animation;
-
    //Returns the main element
    return (
-      <g {...adjustedProps}>
+      <g className = {animationClass} transform = {transform}>
          {...pathElements}
       </g>
    )
-}
+};
 
 /**
  * Creates the <path> element used for the hangman stand
@@ -88,8 +88,7 @@ const Hangman = (props) => {
  * @param {string} [props.strokeWidth] The width of the stroke in CSS unit format.
  * @returns {JSX.ReactComponent}
  */
-export const HangmanStand = (props) => {
-   const {fillColor, strokeColor, strokeWidth} = props;
+export const HangmanStand = ({fillColor, strokeColor, strokeWidth, transform}) => {
 
    //Creates and checks for styling settings
    const style = {
@@ -100,7 +99,7 @@ export const HangmanStand = (props) => {
 
    //Returns the path
    return (
-      <path d = {SVGModel.stand} style = {style} {...props}/>
+      <path d = {SVGModel.stand} style = {style} transform = {transform}/>
    )
 }
 

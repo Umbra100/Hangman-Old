@@ -3,12 +3,25 @@
    animation-name: swing;
    animation-duration: 2s;
    animation-iteration-count: infinite;
-   /* transform-origin: 27.5% 20%; */
 }
 .bob {
    animation-name: bob;
    animation-duration: 2s;
    animation-iteration-count: infinite;
+}
+
+.swing > path {
+   transition: opacity 0.2s;
+}
+.bob > path {
+   transition: opacity 0.2s;
+}
+
+.shown {
+   opacity: 1;
+}
+.hidden {
+   opacity: 0;
 }
 
 @keyframes swing {
