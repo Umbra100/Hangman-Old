@@ -87,3 +87,63 @@
 .guessButton:active {
    opacity: 1;
 }
+
+.hintButton {
+   font-family: "Arial", Courier, monospace;
+   font-weight: 500;
+   font-size: 1.9vw;
+   text-align: center;
+   vertical-align: middle;
+
+   width: 2.5vw;
+   height: 2.5vw;
+   position: absolute;
+   top: 0.5vw;
+   left: 4vw;
+
+   color: rgb(86, 86, 86);
+   background-color: rgb(154, 179, 255);
+   border: 0.1vw solid rgb(92, 92, 92);
+   border-radius: 0.2vw;
+
+   cursor: pointer;
+   transition: background-color 0.15s, opacity 0.3s;
+}
+
+.hintButton:hover {
+   background-color: rgb(172, 193, 255);
+}
+
+.hintButtonTransparent {
+   opacity: 0.4;
+   transition: opacity 0.3s;
+}
+.hintButtonTransparent:hover {
+   opacity: 1;
+}
+
+.hintReadout {
+   font-family: "Verdana", Courier, monospace;
+   font-weight: 500;
+   font-size: 1.4vw;
+   color: rgb(60, 61, 63);
+   text-align: center;
+   vertical-align: middle;
+
+   background-color: rgba(127, 180, 254, 0.9);
+   padding: 0.4vw 0.6vw;
+   border-radius: 0.2vw;
+
+   position: absolute;
+   left: 7.2vw;
+
+   transition: opacity 0.2s, top 0.2s;
+}
+.readoutHidden {
+   top: -3vw;
+   opacity: 0;
+}
+.readoutShown {
+   top: 0.5vw;
+   opacity: 0.8;
+}
