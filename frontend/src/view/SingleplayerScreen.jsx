@@ -1,5 +1,6 @@
 import * as styles from '../styling/screens/SingleplayerScreen.module.css'
 import { useState, useEffect } from 'react';
+import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
@@ -35,6 +36,17 @@ const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
 
    return (
       <>
+         <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{left: '0'}}>
+            <path d = 'M 0 0 L 0 375 L 125 0 Z' fill = {ColorScheme.triangles.dark}/>
+            <path d = 'M 0 0 L 0 375 L 50 1 Z' fill = {ColorScheme.triangles.white}/>
+            <path d = 'M 0 0 L 0 75 L 75 0 Z' fill = {ColorScheme.triangles.light}/>
+            <path d = 'M 150 0 L 225 0 L 0 150 L 0 112.5 Z' fill = {ColorScheme.triangles.light}/>
+         </svg>
+         <svg viewBox = '85 83 215 215' className = {styles.backgroundGraphic} style = {{right: '0', bottom: '0'}}>
+            <path d = 'M 300 300 L 75 300 L 300 262.5 Z' fill = {ColorScheme.triangles.dark}/>
+            <path d = 'M 300 300 L 150 300 L 300 225 Z' fill = {ColorScheme.triangles.light}/>
+            <path d = 'M 300 300 L 300 200 L 250 300 Z' fill = {ColorScheme.triangles.white}/>
+         </svg>
          <svg viewBox = '-23 -43 125 125' id = {styles.hangman}>
             <Hangman stageShown = {hangmanStage} key = {0} animation = 'bob'/>
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>

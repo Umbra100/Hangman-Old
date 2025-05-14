@@ -16,16 +16,6 @@
 #hangman:hover {
    scale: 1.1;
 }
-/* Adds extra styling to make clothing fade in */
-/* #hangman > g > path:nth-last-child(-n+3) {
-   transition: opacity 0.3s;;
-} */
-/* #hangman.withClothing > g > path:nth-last-child(-n+3) {
-   opacity: 1;
-}
-#hangman.noClothing > g > path:nth-last-child(-n+3) {
-   opacity: 0;
-} */
 
 /* Positioning for the title text */
 #title {
