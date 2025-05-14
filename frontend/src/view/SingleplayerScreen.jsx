@@ -1,5 +1,5 @@
 import * as styles from '../styling/screens/SingleplayerScreen.module.css'
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
 
@@ -26,11 +26,20 @@ import HintDisplay from './gameplayScreens/HintDisplay';
 const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
 
+   const matchStarted = useRef(false);
    const [hangmanStage, setHangmanStage] = useState(matchBreakdown.matchSettings.numberOfChances);
+
+   const [hintsUsed, setHintsUsed] = useState(0);
+
+   const onHintButtonClicked = () => {
+      if (!matchStarted.current) return;
+      if (hintsUsed < matchBreakdown.matchSettings.numberOfHints) setHintsUsed(hintsUsed + 1);
+   }
 
    const onLoadEvent = async () => {
       await beforeStartAction();
       setHangmanStage(0);
+      matchStarted.current = true;
    }
 
    useEffect(() => {
@@ -60,8 +69,8 @@ const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
          <GuessButton id = {styles.leftGuessButton}/>
          <GuessButton id = {styles.rightGuessButton}/>
          <BackButton isTransparent id = {styles.backButton}/>
-         <HintButton isTransparent hintsLeft = {2}/>
-         <HintDisplay hints = {matchBreakdown.matchInfo.hints} hintsShown = {3} listID = {styles.hintDisplay} labelID = {styles.hintLabel}/>
+         <HintButton isTransparent hintsLeft = {matchBreakdown.matchSettings.numberOfHints - hintsUsed} onClick = {onHintButtonClicked}/>
+         <HintDisplay hints = {matchBreakdown.matchInfo.hints} hintsShown = {hintsUsed} listID = {styles.hintDisplay} labelID = {styles.hintLabel}/>
       </>
    )
 }

@@ -113,6 +113,9 @@
 .hintButton:hover {
    background-color: rgb(172, 193, 255);
 }
+.hintButton:active {
+   background-color: rgb(152, 178, 255);
+}
 
 .hintButtonTransparent {
    opacity: 0.4;

@@ -31,7 +31,9 @@ const HintButton = ({ id, hintsLeft, isTransparent = false, onClick = () => {}})
                ? ' ' + styles.hintButtonTransparent
                : ''
          )}>?</button>
-         <span className = {styles.hintReadout + ' ' + readoutClass}>{hintsLeft} Hints Left</span>
+         <span className = {styles.hintReadout + ' ' + readoutClass}>
+            {hintsLeft} Hint{hintsLeft !== 1 ? 's' : ''} Left
+         </span>
       </div>
    )
 }
