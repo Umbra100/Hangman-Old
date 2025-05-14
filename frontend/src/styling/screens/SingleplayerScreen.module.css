@@ -7,3 +7,15 @@
    width: 32vw;
    height: 32vw;
 }
+
+.guessedLetter {
+   font-size: 4vw;
+   text-align: center;
+   color: rgb(60, 61, 63);
+   font-family: "Courier New", Courier, monospace;
+   font-weight: bold;
+
+   display: block;
+   width: fit-content;
+   height: fit-content;
+}

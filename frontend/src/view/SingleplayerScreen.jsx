@@ -2,6 +2,7 @@ import * as styles from '../styling/screens/SingleplayerScreen.module.css'
 import MatchBreakdown from '../model/MatchBreakdown'
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
+import GuessedLetters from './singleplayerScreen/GuessedLetters';
 
 /**
  * The gameplay screen for singleplayer matches
@@ -20,6 +21,7 @@ const SingleplayerScreen = ({ matchBreakdown }) => {
             <Hangman stage = {9} key = {0}/>
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>
          </svg>
+         <GuessedLetters letters = {['C','a','r']}/>
       </>
    )
 }
