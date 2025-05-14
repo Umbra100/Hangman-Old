@@ -15,14 +15,13 @@ import GuessedLetters from './gameplayScreens/GuessedLetters';
  * Only accepts breakdowns that have the type 'singleplayer'
  * @returns {JSX.Component}
  */
-const SingleplayerScreen = ({ matchBreakdown }) => {
+const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
-   console.log(matchBreakdown);
    
    return (
       <>
          <svg viewBox = '-23 -43 125 125' id = {styles.hangman}>
-            <Hangman stage = {9} key = {0}/>
+            <Hangman stage = {9} key = {0} animation = 'bob'/>
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>
          </svg>
          <GuessedLetters id = {styles.guessedLetters} letters = {'observati'}/>

@@ -1,9 +1,14 @@
-/* This file is dedicated solely to the animation of thd hangman */
-.hangman-animation {
+/* This file is dedicated solely to the animations of the hangman */
+.swing {
    animation-name: swing;
    animation-duration: 2s;
    animation-iteration-count: infinite;
-   transform-origin: 27.5% 20%;
+   /* transform-origin: 27.5% 20%; */
+}
+.bob {
+   animation-name: bob;
+   animation-duration: 2s;
+   animation-iteration-count: infinite;
 }
 
 @keyframes swing {
@@ -15,5 +20,17 @@
    }
    100% {
       rotate: -10deg;
+   }
+}
+
+@keyframes bob {
+   0% {
+      translate: 0 0;
+   }
+   50% {
+      translate: 0 5%;
+   }
+   100% {
+      translate: 0 0;
    }
 }

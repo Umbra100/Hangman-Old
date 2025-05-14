@@ -26,16 +26,15 @@ const SVGModel = {
  *    0 = Nothing
  *    6 = Full body
  *    9 = Full body + clothing
- * @param {Color} [props.hasAnimation]
+ * @param {'swing' | 'bob' | 'none'} [props.animation] Which animation the hangman should use
  * @param {Color} [props.fillColor] The fill color of the model
  * @param {Color} [props.strokeColor] The stroke color of the model
  * @param {string} [props.strokeWidth] The stroke width of the model (in CSS unit format)
  * @returns {JSX.ReactComponent}
  */
 const Hangman = (props) => {
-   const {stage, fillColor, strokeColor, strokeWidth, hasAnimation} = props;
+   const {stage, fillColor, strokeColor, strokeWidth, animation = 'none'} = props;
    var adjustedProps;
-
 
    var models = [];
    var pathElements = [];
@@ -67,10 +66,11 @@ const Hangman = (props) => {
       )
    }
 
-   if (hasAnimation) {
-      adjustedProps = {...props, className: styles['hangman-animation']};
-      delete adjustedProps.hasAnimation;
+   adjustedProps = {...props};
+   if (animation !== 'none'){
+      adjustedProps.className = styles[animation];
    }
+   delete adjustedProps.animation;
 
    //Returns the main element
    return (

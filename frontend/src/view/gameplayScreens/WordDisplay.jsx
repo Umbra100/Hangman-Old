@@ -1,7 +1,7 @@
 import * as styles from '../../styling/Gameplay.module.css'
 import Word from "../generic/Word";
 
-const WordDisplay = ({children: word, id, letterGuessed = ['s']}) => {
+const WordDisplay = ({children: word, id, letterGuessed = []}) => {
    var letterClassBreakdown = [];
 
    for (let index = 0; index < letterGuessed.length; index++) letterGuessed[index] = letterGuessed[index].toUpperCase();

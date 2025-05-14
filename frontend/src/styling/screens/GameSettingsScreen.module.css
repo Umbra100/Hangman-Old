@@ -5,10 +5,13 @@
    right: 4vw;
 
    width: 32vw;
-   height: 32vw;
+   height: 34vw;
 
    z-index: 3;
    transition: scale 0.2s;
+}
+#hangman > g {
+   transform-origin: 27.5% 20%;
 }
 #hangman:hover {
    scale: 1.1;

@@ -5,6 +5,9 @@
    margin: auto;
    display: block;
 }
+#hangman > g {
+   transform-origin: 27.5% 20%
+}
 
 /* Positioning of the main title */
 #title {

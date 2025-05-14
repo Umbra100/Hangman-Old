@@ -1,3 +1,7 @@
+body {
+   background-color: white;
+}
+
 #hangman {
    position: absolute;
    top: 30%;
