@@ -27,7 +27,6 @@ export const Letter = ({children: letter, className = ''}) => (
  * @param {String[]} [props.classBreakdown] Array of classes to assign to each subsequent letter
  */
 const Word = ({children: word, id, classBreakdown = null}) => {
-
    //Creates an array of characters and converts them into <Letter> components
    var letters = word.split("");
    for (let index = 0; index < letters.length; index++){

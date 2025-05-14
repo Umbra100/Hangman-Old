@@ -5,6 +5,7 @@ import MatchBreakdown from '../model/MatchBreakdown'
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import WordDisplay from './gameplayScreens/WordDisplay';
 import GuessedLetters from './gameplayScreens/GuessedLetters';
+import LetterInput from './gameplayScreens/LetterInput';
 
 //todo:
 //    - 
@@ -39,6 +40,7 @@ const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
          </svg>
          <GuessedLetters id = {styles.guessedLetters} letters = {'observati'}/>
          <WordDisplay id = {styles.wordDisplay}>Test Here</WordDisplay>
+         <LetterInput/>
       </>
    )
 }

@@ -41,3 +41,32 @@
    color: rgba(0, 0, 0, 0);
    scale: unset;
 }
+
+.letterInput {
+   font-size: 5.75vw;
+   text-align: center;
+   vertical-align: super;
+   color: rgb(45, 33, 48);
+   font-family: 'Courier New', Courier, monospace;
+   font-weight: bold;
+
+   border: 0.3vw solid rgb(59, 59, 59);
+   border-radius: 0.3vw;
+
+   position: absolute;
+   width: 6vw;
+   height: 6vw;
+   left: 50%;
+   top: 80%;
+   translate: -50% -50%;
+
+   resize: none;
+   user-select: none;
+   caret-color: transparent;
+   overflow: hidden;
+   transition: border-radius 0.2s, border-color 0.2s;
+}
+.letterInput:focus {
+   border-radius: 0.8vw;
+   border-color: rgb(74, 126, 198);
+}

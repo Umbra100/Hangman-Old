@@ -1,5 +1,4 @@
 import * as styles from '../../styling/Hangman.module.css';
-import { memo } from 'react';
 import Color from "../../model/Color";
 
 //An object containing the raw SVG model data for the hangman and the stand.
