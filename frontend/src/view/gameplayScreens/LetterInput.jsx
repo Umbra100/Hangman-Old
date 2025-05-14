@@ -12,6 +12,7 @@ import { useEffect, useRef } from 'react'
  */
 const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
    const inputRef = useRef(null);
+   const wheelEventReady = useRef(true);
 
    const onKeyPress = (event) => {
       const allowedChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -27,6 +28,33 @@ const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
       }
    }
 
+   const onWheel = (event) => {
+      inputRef.current.focus();
+      if (wheelEventReady.current){
+         wheelEventReady.current = false;
+         setTimeout(() => {
+            const values = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            let currentValue = inputRef.current.value;
+
+            if (currentValue == '') inputRef.current.value = 'A';
+            else {
+               let nextIndex;
+               if (event.deltaY > 0){
+                  nextIndex = values.indexOf(currentValue) + 1;
+                  if (nextIndex >= values.length) nextIndex = 0;
+               } else {
+                  nextIndex = values.indexOf(currentValue) - 1;
+                  if (nextIndex < 0) nextIndex = values.length - 1;
+               }
+
+               inputRef.current.value = values[nextIndex];
+            }
+
+            wheelEventReady.current = true;
+         }, 50);
+      }
+   }
+
    useEffect(() => {
       document.addEventListener('keypress', onKeyPress);
 
@@ -36,7 +64,15 @@ const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
    }, []);
 
    return (
-      <textarea className = {styles.letterInput + ' ' + className} maxLength = {1} readOnly ref = {inputRef} onChange = {onChange} id = {id}/>
+      <textarea 
+         id = {id}
+         className = {styles.letterInput + ' ' + className} 
+         maxLength = {1}  
+         ref = {inputRef} 
+         onChange = {onChange} 
+         onWheel = {onWheel}
+         readOnly
+      />
    )
 }
 
