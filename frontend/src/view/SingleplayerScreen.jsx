@@ -1,5 +1,5 @@
 import * as styles from '../styling/screens/SingleplayerScreen.module.css'
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, memo } from 'react';
 import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
 
@@ -23,17 +23,50 @@ import HintDisplay from './gameplayScreens/HintDisplay';
  * @param {Function} props.beforeStartAction The action to execute before the game starts
  * @returns {JSX.Component}
  */
-const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
+const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
 
    const matchStarted = useRef(false);
-   const [hangmanStage, setHangmanStage] = useState(matchBreakdown.matchSettings.numberOfChances);
-
+   const letterInput = useRef('');
    const [hintsUsed, setHintsUsed] = useState(0);
+   const [hangmanStage, setHangmanStage] = useState(matchBreakdown.matchSettings.numberOfChances);
+   const [lettersGuessed, setLettersGuessed] = useState([]);
 
    const onHintButtonClicked = () => {
       if (!matchStarted.current) return;
       if (hintsUsed < matchBreakdown.matchSettings.numberOfHints) setHintsUsed(hintsUsed + 1);
+   }
+   const onLetterInputChange = (value) => {
+      letterInput.current = value;
+   }
+   const onLetterSubmit = () => {
+      if (!matchStarted.current) return;
+
+      if (letterInput.current !== ''){
+         setLettersGuessed([...lettersGuessed, letterInput.current]);
+      }
+   }
+
+   const getCorrectGuesses = () => {
+      var correctGuesses = [];
+
+      for (const letter of lettersGuessed){
+         if (matchBreakdown.matchInfo.word.toUpperCase().indexOf(letter) !== -1){
+            correctGuesses.push(letter);
+         }
+      }
+      return correctGuesses;
+   }
+   const getIncorrectGuesses = () => {
+      var incorrectGuesses = [];
+
+      for (const letter of lettersGuessed){
+         if (matchBreakdown.matchInfo.word.toUpperCase().indexOf(letter) == -1){
+            incorrectGuesses.push(letter);
+         }
+      }
+
+      return incorrectGuesses;
    }
 
    const onLoadEvent = async () => {
@@ -63,16 +96,16 @@ const SingleplayerScreen = ({ matchBreakdown, beforeStartAction }) => {
             <Hangman stageShown = {hangmanStage} key = {0} animation = 'bob'/>
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>
          </svg>
-         <GuessedLetters id = {styles.guessedLetters} letters = {'observati'}/>
-         <WordDisplay id = {styles.wordDisplay}>Test Here</WordDisplay>
-         <LetterInput id = {styles.letterInput}/>
-         <GuessButton id = {styles.leftGuessButton}/>
-         <GuessButton id = {styles.rightGuessButton}/>
+         <GuessedLetters id = {styles.guessedLetters} letters = {getIncorrectGuesses(lettersGuessed)}/>
+         <WordDisplay id = {styles.wordDisplay} letterGuessed = {getCorrectGuesses(lettersGuessed)}>{matchBreakdown.matchInfo.word}</WordDisplay>
+         <LetterInput id = {styles.letterInput} onChange = {onLetterInputChange} onLetterSubmit = {onLetterSubmit}/>
+         <GuessButton id = {styles.leftGuessButton} onClick = {onLetterSubmit}/>
+         <GuessButton id = {styles.rightGuessButton} onClick = {onLetterSubmit}/>
          <BackButton isTransparent id = {styles.backButton}/>
          <HintButton isTransparent hintsLeft = {matchBreakdown.matchSettings.numberOfHints - hintsUsed} onClick = {onHintButtonClicked}/>
          <HintDisplay hints = {matchBreakdown.matchInfo.hints} hintsShown = {hintsUsed} listID = {styles.hintDisplay} labelID = {styles.hintLabel}/>
       </>
    )
-}
+})
 
 export default SingleplayerScreen;

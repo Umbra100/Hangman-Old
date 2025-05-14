@@ -10,7 +10,7 @@ import { useEffect, useRef } from 'react'
  * @param {Function} [props.onChange] Fires when the letter in the input field changes
  * @returns 
  */
-const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
+const LetterInput = ({ id, className, onLetterSubmit = () => {}, onChange = () => {}}) => {
    const inputRef = useRef(null);
    const wheelEventReady = useRef(true);
 
@@ -18,6 +18,7 @@ const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
       const allowedChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
       if (allowedChars.indexOf(event.key.toUpperCase()) !== -1){
          inputRef.current.value = event.key.toUpperCase();
+         onChange(event.key.toUpperCase());
          inputRef.current.focus();
       } else {
          switch (event.key){
@@ -48,6 +49,7 @@ const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
                }
 
                inputRef.current.value = values[nextIndex];
+               onChange(values[nextIndex]);
             }
 
             wheelEventReady.current = true;
@@ -69,7 +71,7 @@ const LetterInput = ({ id, className, onLetterSubmit, onChange }) => {
          className = {styles.letterInput + ' ' + className} 
          maxLength = {1}  
          ref = {inputRef} 
-         onChange = {onChange} 
+         onChange = {(e) => {onChange(e.target.value)}} 
          onWheel = {onWheel}
          readOnly
       />
