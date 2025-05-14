@@ -1,6 +1,6 @@
 import * as styles from '../../styling/screens/SingleplayerScreen.module.css'
 
-const GuessedLetters = ({ letters }) => {
+const GuessedLetters = ({ letters, id }) => {
    var lettersHTML = [];
    for (let index = 0; index < letters.length; index++){
       lettersHTML.push(
@@ -11,7 +11,7 @@ const GuessedLetters = ({ letters }) => {
    }
 
    return (
-      <div>
+      <div id = {id}>
          {...lettersHTML}
       </div>
    )

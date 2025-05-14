@@ -1,4 +1,4 @@
-import styles from '../styling/screens/MatchesScreen.module.css'
+import * as styles from '../styling/screens/MatchesScreen.module.css'
 import { useState, useEffect, useContext } from "react";
 import data from '../model/samplePackets/matchListings.json'
 

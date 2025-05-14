@@ -13,7 +13,7 @@ import GuessedLetters from './singleplayerScreen/GuessedLetters';
  */
 const SingleplayerScreen = ({ matchBreakdown }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
-   
+   console.log(matchBreakdown);
    
    return (
       <>
@@ -21,7 +21,7 @@ const SingleplayerScreen = ({ matchBreakdown }) => {
             <Hangman stage = {9} key = {0}/>
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>
          </svg>
-         <GuessedLetters letters = {['C','a','r']}/>
+         <GuessedLetters id = {styles.guessedLetters} letters = {'observati'}/>
       </>
    )
 }
