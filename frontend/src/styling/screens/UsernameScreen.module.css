@@ -20,6 +20,9 @@
    font: "Verdana", Courier, monospace;
    font-size: 1.6vw;
 
+   border: 0.1vw solid rgb(138, 138, 138);
+   border-radius: 0.2vw;
+
    width: 50%;
 
    resize: none;

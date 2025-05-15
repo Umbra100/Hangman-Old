@@ -2,11 +2,11 @@
 #hangman {
    width: 25vw;
    height: 25vw;
-   margin: auto;
+   margin: 2vw auto auto auto;
    display: block;
 }
 #hangman > g {
-   transform-origin: 27.5% 20%
+   transform-origin: 26.88% 20%;
 }
 
 /* Positioning of the main title */

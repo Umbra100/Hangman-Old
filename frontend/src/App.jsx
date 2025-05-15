@@ -29,6 +29,7 @@ export const URLContext = createContext(mainURL);
  */
 var slides = {slideOne: null, slideTwo: null, slideThree: null};
 var slideOrder = ['slideOne', 'slideTwo', 'slideThree'];
+var fadeStatus = null;
 
 //A class object to keep track of the changing section slide properties for transitions
 class SlideState {
@@ -52,6 +53,15 @@ class SlideState {
    setClassState = (arg) => this.#setClassState(arg)
    setContentState = (arg) => this.#setContentState(arg)
    setDeletionState = (arg) => this.#setDeletionState(arg)
+}
+
+class FadeState {
+   constructor(state){
+      /**@type {String} */
+      this.value = state[0];
+      /**@type {Function} */
+      this.setValue = state[1];
+   }
 }
 
 //Context object holding all the transition functions for the app
@@ -80,8 +90,28 @@ const transitions = {
       slides[slideOrder[2]].setClassState('slideLeft');
       
       slideOrder.unshift(slideOrder.pop());
+   },
+
+   fade: async (to, beforeRender = () => {}) => {
+      fadeStatus.setValue('coverShown');
+      await new Promise((resolve,reject) => {
+         fadeCallback = () => {
+            resolve();
+         }
+      });
+      await beforeRender();
+      slides[slideOrder[1]].setContentState(getScreenRender(to));
+      
+      fadeStatus.setValue('coverHidden');
+      await new Promise((resolve, reject) => {
+         fadeCallback = () => {
+            resolve();
+         }
+      })
+      console.log('Fade over!');
    }
 };
+var fadeCallback = () => {}
 
 //Creates the screen JSX component based on a string given. This is ued for the transitions
 const getScreenRender = (componentName) => {
@@ -128,16 +158,17 @@ const App = () => {
       }
    }
 
-   // const StartingScreen = () => getScreenRender('UsernameScreen');
-   const StartingScreen = () => <SingleplayerScreen matchBreakdown = {matchBreakdown} beforeStartAction = {() => {
-      return new Promise((resolve, reject) => {
-         setTimeout(resolve, 3000);
-      });
-   }}/>;
+   const StartingScreen = () => getScreenRender('UsernameScreen');
+   // const StartingScreen = () => <SingleplayerScreen matchBreakdown = {matchBreakdown} beforeStartAction = {() => {
+   //    return new Promise((resolve, reject) => {
+   //       setTimeout(resolve, 3000);
+   //    });
+   // }}/>;
 
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
    slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false));
+   fadeStatus = new FadeState(useState('forceHidden'));
 
    useEffect(() => {
       window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
@@ -146,6 +177,7 @@ const App = () => {
    return (
       <>
          <AlertInterface/>
+         <div id = 'fadeCover' className = {fadeStatus.value} onAnimationEnd = {fadeCallback}/>
          <section id = 'slideOne' className = {slides.slideOne.classState} onTransitionEnd = {() => {selfDeleteEvent('slideOne')}}>
             {slides.slideOne.contentState}
          </section>
