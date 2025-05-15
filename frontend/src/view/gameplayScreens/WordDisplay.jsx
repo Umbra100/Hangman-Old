@@ -1,22 +1,36 @@
 import * as styles from '../../styling/Gameplay.module.css'
 import Word from "../generic/Word";
 
-const WordDisplay = ({children: word, id, letterGuessed = []}) => {
+/**
+ * The live word display for the gameplay
+ * @param {Object} props
+ * @param {String} props.children
+ * @param {String} props.id The is assigned to the div container of the word display
+ * @param {String[]} [props.letterGuessed] The letters that were already guessed by the user
+ * Will account for wrong guesses by referencing the word provided in innerHTML
+ * @param {'none' | 'win' | 'loss'} [props.winStatus] The win status to display the word in
+ * @returns 
+ */
+const WordDisplay = ({children: word, id, letterGuessed = [], winStatus = 'none'}) => {
    var letterClassBreakdown = [];
 
    for (let index = 0; index < letterGuessed.length; index++) letterGuessed[index] = letterGuessed[index].toUpperCase();
 
    for (let letter of word){
-      if (letterGuessed.indexOf(letter.toUpperCase()) !== -1){
-         letterClassBreakdown.push(styles.letterGuessedDisplay);
+      if (winStatus == 'none'){
+         if (letterGuessed.indexOf(letter.toUpperCase()) !== -1){
+            letterClassBreakdown.push(styles.letterGuessedDisplay);
+         } else {
+            letterClassBreakdown.push(styles.letterNotGuessedDisplay);
+         }
       } else {
-         letterClassBreakdown.push(styles.letterNotGuessedDisplay);
+         letterClassBreakdown.push(styles.letterGuessedDisplay);
       }
    }
 
    return (
       <>
-         <div className = {styles.wordDisplay} id = {id}>
+         <div className = {styles.wordDisplay + ' ' + styles[winStatus]} id = {id}>
             <Word classBreakdown = {letterClassBreakdown}>{word}</Word>
          </div>
       </>

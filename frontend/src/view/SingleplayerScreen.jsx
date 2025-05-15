@@ -25,12 +25,14 @@ import HintDisplay from './gameplayScreens/HintDisplay';
  */
 const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
-
+   
    const matchStarted = useRef(false);
    const letterInput = useRef('');
+   const lettersGuessedRef = useRef([]);
+   const [lettersGuessed, setLettersGuessed] = useState([]);
    const [hintsUsed, setHintsUsed] = useState(0);
    const [hangmanStage, setHangmanStage] = useState(matchBreakdown.matchSettings.numberOfChances);
-   const [lettersGuessed, setLettersGuessed] = useState([]);
+   const [winStatus, setWinStatus] = useState('none');
 
    const onHintButtonClicked = () => {
       if (!matchStarted.current) return;
@@ -43,14 +45,38 @@ const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
       if (!matchStarted.current) return;
 
       if (letterInput.current !== ''){
-         setLettersGuessed([...lettersGuessed, letterInput.current]);
+         if (lettersGuessedRef.current.indexOf(letterInput.current) == -1){
+            if (getIncorrectGuesses().length < matchBreakdown.matchSettings.numberOfChances){
+               lettersGuessedRef.current = [...lettersGuessedRef.current, letterInput.current];
+               setLettersGuessed(lettersGuessedRef.current);
+               updateWinStatus();
+            }
+         }
+      }
+   }
+
+   const updateWinStatus = () => {
+      if (getIncorrectGuesses().length == matchBreakdown.matchSettings.numberOfChances){
+         setWinStatus('loss');
+      } else {
+         let correctGuesses = getCorrectGuesses();
+         let letters = matchBreakdown.matchInfo.word.split('');
+         let wordCheck = true;
+
+         for (let letter of letters){
+            if (correctGuesses.indexOf(letter.toUpperCase()) == -1){
+               wordCheck = false;
+            }
+         }
+
+         if (wordCheck) setWinStatus('win');
       }
    }
 
    const getCorrectGuesses = () => {
       var correctGuesses = [];
 
-      for (const letter of lettersGuessed){
+      for (const letter of lettersGuessedRef.current){
          if (matchBreakdown.matchInfo.word.toUpperCase().indexOf(letter) !== -1){
             correctGuesses.push(letter);
          }
@@ -60,7 +86,7 @@ const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
    const getIncorrectGuesses = () => {
       var incorrectGuesses = [];
 
-      for (const letter of lettersGuessed){
+      for (const letter of lettersGuessedRef.current){
          if (matchBreakdown.matchInfo.word.toUpperCase().indexOf(letter) == -1){
             incorrectGuesses.push(letter);
          }
@@ -79,6 +105,22 @@ const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
       onLoadEvent();
    }, []);
 
+   useEffect(() => {
+      if (winStatus == 'win'){
+         onWin();
+      } else if (winStatus == 'loss'){
+         onLoss();
+      }
+   }, [winStatus]);
+
+   const onWin = () => {
+
+   }
+
+   const onLoss = () => {
+
+   }
+
    return (
       <>
          <svg viewBox = '0 0 500 500' className = {styles.backgroundGraphic} style = {{left: '0'}}>
@@ -93,11 +135,17 @@ const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
             <path d = 'M 300 300 L 300 200 L 250 300 Z' fill = {ColorScheme.triangles.white}/>
          </svg>
          <svg viewBox = '-23 -43 125 125' id = {styles.hangman}>
-            <Hangman stageShown = {hangmanStage} key = {0} animation = 'bob'/>
+            <Hangman stageShown = {
+               (matchStarted.current)
+                  ? (getIncorrectGuesses().length <= matchBreakdown.matchSettings.numberOfChances)
+                     ? getIncorrectGuesses().length
+                     : matchBreakdown.matchSettings.numberOfChances
+                  : hangmanStage
+            } key = {0} animation = 'bob'/>
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>
          </svg>
          <GuessedLetters id = {styles.guessedLetters} letters = {getIncorrectGuesses(lettersGuessed)}/>
-         <WordDisplay id = {styles.wordDisplay} letterGuessed = {getCorrectGuesses(lettersGuessed)}>{matchBreakdown.matchInfo.word}</WordDisplay>
+         <WordDisplay id = {styles.wordDisplay} letterGuessed = {getCorrectGuesses(lettersGuessed)} winStatus = {winStatus}>{matchBreakdown.matchInfo.word}</WordDisplay>
          <LetterInput id = {styles.letterInput} onChange = {onLetterInputChange} onLetterSubmit = {onLetterSubmit}/>
          <GuessButton id = {styles.leftGuessButton} onClick = {onLetterSubmit}/>
          <GuessButton id = {styles.rightGuessButton} onClick = {onLetterSubmit}/>
