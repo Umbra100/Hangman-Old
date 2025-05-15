@@ -1,7 +1,9 @@
 import * as styles from '../styling/screens/SingleplayerScreen.module.css'
-import { useState, useEffect, useRef, memo } from 'react';
+import { useState, useEffect, useRef, useContext, memo } from 'react';
 import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
+
+import { TransitionContext } from '../App';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import WordDisplay from './gameplayScreens/WordDisplay';
@@ -13,17 +15,16 @@ import HintButton from './gameplayScreens/HintButton';
 import HintDisplay from './gameplayScreens/HintDisplay';
 
 //todo:
-//    - 
+//    - Add transition to win/loss screen
 
 /**
  * The gameplay screen for singleplayer matches
  * @param {Object} props 
  * @param {MatchBreakdown} props.matchBreakdown The information breakdown of the match to create.
  * Only accepts breakdowns that have the type 'singleplayer'
- * @param {Function} props.beforeStartAction The action to execute before the game starts
  * @returns {JSX.Component}
  */
-const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
+const SingleplayerScreen = memo(({ matchBreakdown }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
    
    const matchStarted = useRef(false);
@@ -33,6 +34,8 @@ const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
    const [hintsUsed, setHintsUsed] = useState(0);
    const [hangmanStage, setHangmanStage] = useState(matchBreakdown.matchSettings.numberOfChances);
    const [winStatus, setWinStatus] = useState('none');
+
+   const transitions = useContext(TransitionContext);
 
    const onHintButtonClicked = () => {
       if (!matchStarted.current) return;
@@ -96,7 +99,9 @@ const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
    }
 
    const onLoadEvent = async () => {
-      await beforeStartAction();
+      await new Promise((resolve, reject) => {
+         setTimeout(resolve, 3000);
+      });
       setHangmanStage(0);
       matchStarted.current = true;
    }
@@ -113,6 +118,7 @@ const SingleplayerScreen = memo(({ matchBreakdown, beforeStartAction }) => {
       }
    }, [winStatus]);
 
+   //todo - Add event logic here
    const onWin = () => {
 
    }

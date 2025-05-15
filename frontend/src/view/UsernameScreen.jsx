@@ -28,6 +28,7 @@ const UsernameScreen = () => {
          .setUsername(textInput)
          .setBrowserID(clientUser.browserID);
       
+      //todo - Add define user handling
       // /**@type {DefineUserResponse} */
       // const userData = await sendPOSTRequest(url + '/define-user', packet)
       //    .catch(() => console.log('Unable to define user credentials'));

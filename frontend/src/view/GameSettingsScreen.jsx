@@ -20,6 +20,17 @@ const GameSettingsScreen = ({gameType}) => {
    const transitions = useContext(TransitionContext);
    const [hangmanStage, setHangmanStage] = useState(6);
 
+   const onStartButtonClick = (event) => {
+      event.preventDefault();
+      //todo - Build match object with settings and what not
+      if (gameType == 'singleplayer'){
+         //todo - Add word request as beforeAction
+         transitions.fade('SingleplayerScreen');
+      } else {
+         //todo - Add multiplayer transition
+      }
+   }
+
    return (
       <>
          <svg viewBox = '0 0 215 215' className = {styles.backgroundGraphic} id = {styles.bgTop}>
@@ -65,7 +76,7 @@ const GameSettingsScreen = ({gameType}) => {
                   new SliderSegment('9', 9)
                ]} onChange = {setHangmanStage} returnType = 'customValue'/>
             </div>
-            <button id = {styles.startButton} onClick = {(e) => {e.preventDefault()}}>{(
+            <button id = {styles.startButton} onClick = {onStartButtonClick}>{(
                gameType == 'singleplayer'
                   ? 'Play'
                   : 'Create'

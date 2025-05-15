@@ -10,6 +10,7 @@ import User from "./model/User"
 import { sendPOSTRequest } from "./controller/Utilites"
 
 import AlertInterface from "./view/generic/AlertInterface"
+import PromptInterface from "./view/generic/PromptInterface"
 
 import matchBreakdown from './model/samplePackets/matchBreakdown.json'
 
@@ -141,6 +142,9 @@ const getScreenRender = (componentName) => {
             task = {new Promise((resolve, reject) => setTimeout(resolve, 3000))}
          >Connecting to Server</LoadingScreen>
          break;
+      case 'SingleplayerScreen':
+         //todo - Put request for word/match breakdown
+         content = <SingleplayerScreen matchBreakdown = {matchBreakdown}/>
    }
    return content;
 };
@@ -177,6 +181,7 @@ const App = () => {
    return (
       <>
          <AlertInterface/>
+         <PromptInterface/>
          <div id = 'fadeCover' className = {fadeStatus.value} onAnimationEnd = {fadeCallback}/>
          <section id = 'slideOne' className = {slides.slideOne.classState} onTransitionEnd = {() => {selfDeleteEvent('slideOne')}}>
             {slides.slideOne.contentState}
