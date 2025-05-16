@@ -1,10 +1,11 @@
+/* Container box for the alerts at the top left */
 #alertContainer {
    position: fixed;
    top: 0;
    left: 0;
 }
 
-
+/* An individual alert box styling */
 .alertBox {
    width: 20vw;
 
@@ -30,24 +31,59 @@
    animation-play-state: paused;
 }
 
+/* Styling for the alert box header */
+.alertBox > div {
+   font-family: "Verdana", Courier, monospace;
+   font-size: 0.8vw;
+   font-weight: 600;
+   color: rgb(50, 50, 50);
+   line-height: 1vw !important;
+
+   padding-left: 0.3vw;
+
+   float: left;
+   display: block;
+   user-select: none;
+}
+/* Styling for the alert box message/content */
+.alertBox > p {
+   font-family: "Verdana", Courier, monospace;
+   font-size: 0.7vw;
+   font-weight: 500;
+   color: rgb(50, 50, 50);
+
+   text-indent: 0.6vw;
+   line-height: 1vw;
+
+   height: 100%;
+   width: fit-content;
+   margin-top: 0;
+   margin-bottom: 0;
+}
+
+/* Definitions for all the different colors schemes for the different alert boxes */
+/* Red */
 .alertBox.redAlert {
    background-color: rgb(254, 114, 114);
 }
 .alertBox.redAlert > svg > path {
    fill: rgb(235, 68, 68);
 }
+/* Blue */
 .alertBox.blueAlert {
    background-color: rgb(114, 163, 254);
 }
 .alertBox.blueAlert > svg > path {
    fill: rgb(68, 121, 235);
 }
+/* Green */
 .alertBox.greenAlert {
    background-color: rgb(123, 202, 95);
 }
 .alertBox.greenAlert > svg > path {
    fill: rgb(88, 164, 60);
 }
+/* White */
 .alertBox.whiteAlert {
    background-color: rgb(213, 213, 213);
    border: 0.1vw solid rgb(146, 146, 146);
@@ -56,15 +92,14 @@
    fill: rgb(154, 154, 154);
 }
 
-.alertBox > svg {
+/* The small style icon at the beginning of the alert box */
+.alertIcon {
+   float: left;
    height: 1vw;
    width: 1vw;
 }
 
-.alertIcon {
-   float: left;
-}
-
+/* The small button that appears when the alert has too much text and needs to be expanded to show everything. This button triggers that expanding */
 .expandSVG {
    background-color: rgba(0, 0, 0, 0);
    border-radius: 0.1vw;
@@ -86,6 +121,7 @@
    rotate: 180deg;
 }
 
+/* Styling for when the alert box is expanded to fit extra content */
 .alertExpanded {
    height: fit-content;
    animation-play-state: paused !important;
@@ -93,7 +129,6 @@
 .alertRetracted {
    height: 1vw;
 }
-
 .messageExpanded {
    overflow: unset;
    max-width: 20vw;
@@ -103,37 +138,7 @@
    max-width: 16vw;
 }
 
-
-.alertBox > div {
-   font-family: "Verdana", Courier, monospace;
-   font-size: 0.8vw;
-   font-weight: 600;
-   color: rgb(50, 50, 50);
-   line-height: 1vw !important;
-
-   padding-left: 0.3vw;
-
-   float: left;
-   display: block;
-   user-select: none;
-}
-
-.alertBox > p {
-   font-family: "Verdana", Courier, monospace;
-   font-size: 0.7vw;
-   font-weight: 500;
-   color: rgb(50, 50, 50);
-
-   text-indent: 0.6vw;
-   line-height: 1vw;
-
-   height: 100%;
-   width: fit-content;
-   margin-top: 0;
-   margin-bottom: 0;
-}
-
-
+/* Animation definition for the slide animation that every alert uses */
 @keyframes alertAnimation {
    0% {
       translate: -200% 0;

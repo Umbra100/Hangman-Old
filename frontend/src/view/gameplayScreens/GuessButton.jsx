@@ -4,7 +4,7 @@ import * as styles from '../../styling/Gameplay.module.css';
  * A button used to submit what the user guesses
  * @param {Object} props 
  * @param {Function} [props.onClick] Fires when the user clicks the guess button
- * @returns 
+ * @returns {JSX.Component}
  */
 const GuessButton = ({ id, onClick }) => {
    return (

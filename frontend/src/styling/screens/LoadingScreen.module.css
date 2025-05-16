@@ -18,6 +18,9 @@
 
    transition: color 0.2s;
 }
+.spaceChar {
+   width: 1.8vw;
+}
 .titleLetter:hover {
    color: rgb(62, 62, 62);
 }

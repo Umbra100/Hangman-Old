@@ -1,3 +1,4 @@
+/* Background */
 #promptBackground {
    position: fixed;
    width: 100%;
@@ -18,6 +19,7 @@
    z-index: -1;
 }
 
+/* Container for the prompts. This is the white box behind the content */
 #promptContainer {
    position: fixed;
    width: 50%;
@@ -38,6 +40,7 @@
    top: -50%;
 }
 
+/* The main prompt text or header of the prompt */
 #promptContainer > span {
    font-size: 3.5vw;
    text-align: center;
@@ -50,6 +53,7 @@
    margin-top: 1.5vw;
 }
 
+/* The underline below the header */
 #promptContainer > div {
    width: 90%;
    height: 0.3vw;
@@ -60,6 +64,7 @@
    border-radius: 4vw;
 }
 
+/* Buttons at the bottom of the prompt */
 #promptContainer > button {
    width: 40%;
    height: 5vw;
@@ -96,5 +101,3 @@
 #promptContainer > button.white {
    background-color: rgb(241, 241, 241);
 }
-/* #promptContainer > button:nth-child(2) {
-} */

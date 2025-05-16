@@ -11,6 +11,7 @@ import * as styles from '../../styling/Gameplay.module.css'
  */
 const HintDisplay = ({ labelID, listID, hints, hintsShown}) => {
    var hintsHTML = [];
+   //Converts the hints into html and sets their visibility according to hintsShown
    for (let index = 0; index < hints.length; index++){
       let visibilityClass = (index <= hintsShown - 1)
          ? styles.itemShown

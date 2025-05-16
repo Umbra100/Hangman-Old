@@ -8,11 +8,12 @@ import { useState } from 'react';
  * @param {String} [props.id] The id that is assigned to the button element
  * @param {Booleans} [props.isTransparent] Whether the button appears with a little transparency
  * @param {Function} [props.onClick] What to execute when the button is pressed
- * @returns 
+ * @returns {JSX.Component}
  */
 const HintButton = ({ id, hintsLeft, isTransparent = false, onClick = () => {}}) => {
    const [readoutClass, setReadoutClass] = useState(styles.readoutHidden);
    
+   //Event handlers for hints button
    const onButtonHover = () => {
       setReadoutClass(styles.readoutShown);
    } 

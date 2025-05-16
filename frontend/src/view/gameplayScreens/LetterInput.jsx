@@ -14,6 +14,7 @@ const LetterInput = ({ id, className, onLetterSubmit = () => {}, onChange = () =
    const inputRef = useRef(null);
    const wheelEventReady = useRef(true);
 
+   //Fires when any key is pressed at all during the game
    const onKeyPress = (event) => {
       const allowedChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
       if (allowedChars.indexOf(event.key.toUpperCase()) !== -1){
@@ -29,6 +30,7 @@ const LetterInput = ({ id, className, onLetterSubmit = () => {}, onChange = () =
       }
    }
 
+   //Event handler that fires when the user scrolls while hovered over the letter box
    const onWheel = (event) => {
       inputRef.current.focus();
       if (wheelEventReady.current){
@@ -57,10 +59,11 @@ const LetterInput = ({ id, className, onLetterSubmit = () => {}, onChange = () =
       }
    }
 
+   //When component loads, add the event listeners
    useEffect(() => {
       document.addEventListener('keypress', onKeyPress);
 
-      inputRef.current.addEventListener('beforeunload', () => {
+      inputRef.current.addEventListener('pagehide', () => {
          document.removeEventListener('keypress', onKeyPress);
       });
    }, []);

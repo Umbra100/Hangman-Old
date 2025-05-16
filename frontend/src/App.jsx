@@ -1,4 +1,4 @@
-import { useState, createContext, useEffect, useContext } from "react"
+import { useState, createContext, useEffect } from "react"
 import UsernameScreen from "./view/UsernameScreen"
 import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
@@ -11,8 +11,6 @@ import { sendPOSTRequest } from "./controller/Utilites"
 
 import AlertInterface from "./view/generic/AlertInterface"
 import PromptInterface from "./view/generic/PromptInterface"
-//todo - delete this
-import { PromptContext, Prompt } from "./view/generic/PromptInterface"
 
 import matchBreakdown from './model/samplePackets/matchBreakdown.json'
 
@@ -171,6 +169,7 @@ const App = () => {
    //    });
    // }}/>;
 
+   //Creates the state objects for the transitions to use
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
    slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
    slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false));
@@ -179,8 +178,6 @@ const App = () => {
    useEffect(() => {
       window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
    }, [])
-
-   const promptHandler = useContext(PromptContext);
 
    return (
       <>
@@ -196,13 +193,6 @@ const App = () => {
          <section id = 'slideThree' className = {slides.slideThree.classState} onTransitionEnd = {() => {selfDeleteEvent('slideThree')}}>
             {slides.slideThree.contentState}
          </section>
-         <button style = {{width: '10vw', height: '10vw', position: 'absolute'}} onClick = {() => {
-            var prompt = new Prompt("Are you sure you want to do this?")
-               .setButtonTexts('Yes', 'No, Go Back')
-               .onAccept(() => {console.log('accept!')})
-               .onReject(() => {console.log('reject!')});
-            promptHandler.showPrompt(prompt);
-         }}>test</button>
       </>
    )
 }
