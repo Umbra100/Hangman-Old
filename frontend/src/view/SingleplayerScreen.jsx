@@ -4,6 +4,8 @@ import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
 
 import { TransitionContext } from '../App';
+import { PromptContext, Prompt } from './generic/PromptInterface';
+import { LetterInputContext } from './gameplayScreens/LetterInput';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import WordDisplay from './gameplayScreens/WordDisplay';
@@ -37,8 +39,10 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
    const [hangmanStage, setHangmanStage] = useState(matchBreakdown.matchSettings.numberOfChances);
    const [winStatus, setWinStatus] = useState('none');
 
-   //Transition object to use for screen transitions
+   //Context sources for transitions, prompts, and input listener handling
    const transitions = useContext(TransitionContext);
+   const promptHandler = useContext(PromptContext);
+   const letterInputComponent = useContext(LetterInputContext);
 
    //Handler functions for the user input and game logic
    const onHintButtonClicked = () => {
@@ -166,7 +170,16 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
          <LetterInput id = {styles.letterInput} onChange = {onLetterInputChange} onLetterSubmit = {onLetterSubmit}/>
          <GuessButton id = {styles.leftGuessButton} onClick = {onLetterSubmit}/>
          <GuessButton id = {styles.rightGuessButton} onClick = {onLetterSubmit}/>
-         <BackButton isTransparent id = {styles.backButton}/>
+         <BackButton isTransparent id = {styles.backButton} onClick = {() => {
+            const prompt = new Prompt('Are you sure you want to leave the game?')
+               .setButtonTexts('Yes', 'No, Go Back')
+               .setButtonColors('blue', 'red')
+               .onAccept(async () => {
+                  letterInputComponent.removeListeners();
+                  await transitions.fade('GameSettingScreen-Single');
+               });
+            promptHandler.showPrompt(prompt);
+         }}/>
          <HintButton isTransparent hintsLeft = {matchBreakdown.matchSettings.numberOfHints - hintsUsed} onClick = {onHintButtonClicked}/>
          <HintDisplay hints = {matchBreakdown.matchInfo.hints} hintsShown = {hintsUsed} listID = {styles.hintDisplay} labelID = {styles.hintLabel}/>
       </>
