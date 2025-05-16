@@ -1,4 +1,4 @@
-import { useState, createContext, useEffect } from "react"
+import { useState, createContext, useEffect, useContext } from "react"
 import UsernameScreen from "./view/UsernameScreen"
 import TitleScreen from './view/TitleScreen'
 import GameSettingsScreen from './view/GameSettingsScreen'
@@ -11,6 +11,8 @@ import { sendPOSTRequest } from "./controller/Utilites"
 
 import AlertInterface from "./view/generic/AlertInterface"
 import PromptInterface from "./view/generic/PromptInterface"
+//todo - delete this
+import { PromptContext, Prompt } from "./view/generic/PromptInterface"
 
 import matchBreakdown from './model/samplePackets/matchBreakdown.json'
 
@@ -178,6 +180,8 @@ const App = () => {
       window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
    }, [])
 
+   const promptHandler = useContext(PromptContext);
+
    return (
       <>
          <AlertInterface/>
@@ -192,6 +196,10 @@ const App = () => {
          <section id = 'slideThree' className = {slides.slideThree.classState} onTransitionEnd = {() => {selfDeleteEvent('slideThree')}}>
             {slides.slideThree.contentState}
          </section>
+         <button style = {{width: '10vw', height: '10vw', position: 'absolute'}} onClick = {() => {
+            var prompt = new Prompt("This is a test", "Accept", "Reject");
+            promptHandler.showPrompt(prompt);
+         }}>test</button>
       </>
    )
 }
