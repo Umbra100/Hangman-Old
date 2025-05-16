@@ -17,8 +17,15 @@ class AlertHandler {
    setRemoveAlertFunction = (removeAlertFunction) => {
       this.#removeAlertFunction = removeAlertFunction;
    }
-   removeAlert = () => this.#removeAlertFunction()
+   removeAlert = (id) => this.#removeAlertFunction(id)
 
+   /**
+    * Creates a new alert for the user
+    * @param {String} header The attention grabbing text at the beginning of the alert
+    * @param {String} body The main message of the alert
+    * @param {'blue' | 'red' | 'green' | 'white'} color The color scheme of the alert
+    * @returns {Void}
+    */
    alert = (header, body, color) => this.#createAlertFunction(header, body, color)
    error = (body) => this.alert('Error!', body, 'red')
    info = (body) => this.alert('Info!', body, 'blue');
@@ -31,13 +38,33 @@ const alertHandler = new AlertHandler(() => {});
 //The main interface that contains all the alerts
 const AlertInterface = memo(() => {
    var [alerts, setAlerts] = useState([]);
+   var [alertIds, setAlertIds] = useState([]);
 
    //Handlers for creating the alert html and list management
-   const createAlert = (header, body, color) => setAlerts([
-      ...alerts,
-      <AlertBox header = {header} body = {body} color = {color} key = {crypto.randomUUID()}/>
-   ]);
-   const removeAlert = () => setAlerts(alerts.slice(1));
+   const createAlert = (header, body, color) => {
+      var id = crypto.randomUUID();
+      setAlerts([
+         ...alerts,
+         <AlertBox header = {header} body = {body} color = {color} key = {id} uuid = {id}/>
+      ]);
+
+      setAlertIds([
+         ...alertIds,
+         id
+      ]);
+   }
+   const removeAlert = (id) => {
+      var index = alertIds.indexOf(id);
+
+      var alertsCopy = Array.from(alerts);
+      var alertIdsCopy = Array.from(alertIds);
+
+      alertsCopy.splice(index, 1);
+      alertIdsCopy.splice(index, 1);
+
+      setAlerts(alertsCopy);
+      setAlertIds(alertIdsCopy);
+   }
 
    alertHandler.setCreateAlertFunction(createAlert);
    alertHandler.setRemoveAlertFunction(removeAlert);

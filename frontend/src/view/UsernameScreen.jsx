@@ -17,6 +17,7 @@ import { sendPOSTRequest } from '../controller/Utilites';
  */
 const UsernameScreen = () => {
    const transitions = useContext(TransitionContext);
+   const alertHandler = useContext(AlertContext);
    const clientUser = useContext(SenderContext);
    const url = useContext(URLContext);
 
@@ -24,6 +25,11 @@ const UsernameScreen = () => {
    const handleTextArea = (event) => setTextInput(event.target.value);
 
    const handleButton = async () => {
+      if (textInput.trim() == ''){
+         alertHandler.alert('Hey!', 'Please enter a username to continue.', 'blue');
+         return;
+      }
+
       const packet = new DefineUserAction()
          .setUsername(textInput)
          .setBrowserID(clientUser.browserID);
@@ -41,8 +47,6 @@ const UsernameScreen = () => {
       clientUser.setUsername(textInput);
       transitions.slideRight('TitleScreen');
    }
-
-   const alertHandler = useContext(AlertContext);
 
    return (
       <>

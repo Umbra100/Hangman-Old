@@ -106,10 +106,12 @@
    height: 35vw;
    position: absolute;
    top: -1vh;
+   z-index: 0;
 }
 .backgroundGraphic > path {
    opacity: 1;
    transition: opacity 0.4s;
+   z-index: 0;
 }
 .backgroundGraphic > path:hover {
    opacity: 0.5;
