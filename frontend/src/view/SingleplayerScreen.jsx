@@ -4,6 +4,8 @@ import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
 
 import { TransitionContext } from '../App';
+import { PromptContext, Prompt } from './generic/PromptInterface';
+import { LetterInputContext } from './gameplayScreens/LetterInput';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import WordDisplay from './gameplayScreens/WordDisplay';
@@ -27,16 +29,22 @@ import HintDisplay from './gameplayScreens/HintDisplay';
 const SingleplayerScreen = memo(({ matchBreakdown }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
    
+   //References and state variables for the game
    const matchStarted = useRef(false);
    const letterInput = useRef('');
    const lettersGuessedRef = useRef([]);
+
    const [lettersGuessed, setLettersGuessed] = useState([]);
    const [hintsUsed, setHintsUsed] = useState(0);
    const [hangmanStage, setHangmanStage] = useState(matchBreakdown.matchSettings.numberOfChances);
    const [winStatus, setWinStatus] = useState('none');
 
+   //Context sources for transitions, prompts, and input listener handling
    const transitions = useContext(TransitionContext);
+   const promptHandler = useContext(PromptContext);
+   const letterInputComponent = useContext(LetterInputContext);
 
+   //Handler functions for the user input and game logic
    const onHintButtonClicked = () => {
       if (!matchStarted.current) return;
       if (hintsUsed < matchBreakdown.matchSettings.numberOfHints) setHintsUsed(hintsUsed + 1);
@@ -58,6 +66,7 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
       }
    }
 
+   //Checks the current game logic and updates a win status variable
    const updateWinStatus = () => {
       if (getIncorrectGuesses().length == matchBreakdown.matchSettings.numberOfChances){
          setWinStatus('loss');
@@ -76,6 +85,7 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
       }
    }
 
+   //Iterates through the current guesses and picks out the ones that were correct
    const getCorrectGuesses = () => {
       var correctGuesses = [];
 
@@ -86,6 +96,7 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
       }
       return correctGuesses;
    }
+   //Iterates through the current guesses and picks out the ones that were incorrect
    const getIncorrectGuesses = () => {
       var incorrectGuesses = [];
 
@@ -98,6 +109,8 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
       return incorrectGuesses;
    }
 
+   //Called when the component loads.
+   //*Tests the start game delay
    const onLoadEvent = async () => {
       await new Promise((resolve, reject) => {
          setTimeout(resolve, 3000);
@@ -106,10 +119,12 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
       matchStarted.current = true;
    }
 
+   //Calls the onload event
    useEffect(() => {
       onLoadEvent();
    }, []);
 
+   //When the win status variable changes, call the correlated event handler
    useEffect(() => {
       if (winStatus == 'win'){
          onWin();
@@ -155,7 +170,16 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
          <LetterInput id = {styles.letterInput} onChange = {onLetterInputChange} onLetterSubmit = {onLetterSubmit}/>
          <GuessButton id = {styles.leftGuessButton} onClick = {onLetterSubmit}/>
          <GuessButton id = {styles.rightGuessButton} onClick = {onLetterSubmit}/>
-         <BackButton isTransparent id = {styles.backButton}/>
+         <BackButton isTransparent id = {styles.backButton} onClick = {() => {
+            const prompt = new Prompt('Are you sure you want to leave the game?')
+               .setButtonTexts('Yes', 'No, Go Back')
+               .setButtonColors('blue', 'red')
+               .onAccept(async () => {
+                  letterInputComponent.removeListeners();
+                  await transitions.fade('GameSettingScreen-Single');
+               });
+            promptHandler.showPrompt(prompt);
+         }}/>
          <HintButton isTransparent hintsLeft = {matchBreakdown.matchSettings.numberOfHints - hintsUsed} onClick = {onHintButtonClicked}/>
          <HintDisplay hints = {matchBreakdown.matchInfo.hints} hintsShown = {hintsUsed} listID = {styles.hintDisplay} labelID = {styles.hintLabel}/>
       </>

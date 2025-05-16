@@ -1,7 +1,9 @@
+/* Sets the background color of the page */
 body {
    background-color: white;
 }
 
+/* Hangman position and size */
 #hangman {
    position: absolute;
    top: 30%;
@@ -10,27 +12,35 @@ body {
 
    width: 32vw;
    height: 32vw;
+
+   z-index: 2;
 }
 
+/* The position of the incorrect letter guesses display */
 #guessedLetters {
    position: absolute;
    left: 59%;
    top: 7.5%;
+   z-index: 3;
 }
 
+/* The position of the correct letter guesses display */
 #wordDisplay {
    position: absolute;
    left: 50%;
    top: 60%;
    translate: -50% 0;
+   z-index: 2;
 }
 
+/* Position for the letter input box */
 #letterInput {
    left: 50%;
    top: 83%;
    translate: -50% -50%;
 }
 
+/* Positioning for both guess buttons */
 #leftGuessButton {
    left: 42%;
    top: 83%;
@@ -42,21 +52,24 @@ body {
    translate: -50% -50%;
 }
 
+/* Positioning for the hint display and label */
 #hintDisplay {
    top: 14vw;
    left: 7vw;
    max-width: 28vw;
-   /* border: 2px solid #000; */
+   z-index: 1;
 }
 #hintLabel {
    top: 11vw;
    left: 7.5vw;
 }
 
+/* Back button z-index */
 #backButton {
    z-index: 4;
 }
 
+/* Styling for the background graphic */
 .backgroundGraphic {
    width: 35vw;
    height: 35vw;

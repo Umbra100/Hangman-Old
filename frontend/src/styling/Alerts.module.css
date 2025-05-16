@@ -1,10 +1,15 @@
+/* Container box for the alerts at the top left */
 #alertContainer {
    position: fixed;
+   width: fit-content;
+   height: fit-content;
+   min-width: 1px;
    top: 0;
    left: 0;
+   z-index: 10;
 }
 
-
+/* An individual alert box styling */
 .alertBox {
    width: 20vw;
 
@@ -23,87 +28,14 @@
    animation-duration: 7s;
    animation-fill-mode: forwards;
    opacity: 0.7;
-   z-index: 4;
+   z-index: 10;
 }
 .alertBox:hover {
    opacity: 1;
    animation-play-state: paused;
 }
 
-.alertBox.redAlert {
-   background-color: rgb(254, 114, 114);
-}
-.alertBox.redAlert > svg > path {
-   fill: rgb(235, 68, 68);
-}
-.alertBox.blueAlert {
-   background-color: rgb(114, 163, 254);
-}
-.alertBox.blueAlert > svg > path {
-   fill: rgb(68, 121, 235);
-}
-.alertBox.greenAlert {
-   background-color: rgb(123, 202, 95);
-}
-.alertBox.greenAlert > svg > path {
-   fill: rgb(88, 164, 60);
-}
-.alertBox.whiteAlert {
-   background-color: rgb(213, 213, 213);
-   border: 0.1vw solid rgb(146, 146, 146);
-}
-.alertBox.whiteAlert > svg > path {
-   fill: rgb(154, 154, 154);
-}
-
-.alertBox > svg {
-   height: 1vw;
-   width: 1vw;
-}
-
-.alertIcon {
-   float: left;
-}
-
-.expandSVG {
-   background-color: rgba(0, 0, 0, 0);
-   border-radius: 0.1vw;
-
-   position: relative;
-   top: -92%;
-
-   float: right;
-   transition: background-color 0.3s, rotate 0.2s;
-   cursor: pointer;
-}
-.expandSVG:hover {
-   background-color: rgba(0, 0, 0, 0.116);
-}
-.svgRetracted {
-   rotate: 0deg;
-}
-.svgExpanded {
-   rotate: 180deg;
-}
-
-.alertExpanded {
-   height: fit-content;
-   animation-play-state: paused !important;
-}
-.alertRetracted {
-   height: 1vw;
-}
-
-.messageExpanded {
-   overflow: unset;
-   max-width: 20vw;
-}
-.messageRetracted {
-   overflow: hidden;
-   max-width: 16vw;
-}
-
-
+/* Styling for the alert box header */
 .alertBox > div {
    font-family: "Verdana", Courier, monospace;
    font-size: 0.8vw;
@@ -117,7 +49,7 @@
    display: block;
    user-select: none;
 }
-
+/* Styling for the alert box message/content */
 .alertBox > p {
    font-family: "Verdana", Courier, monospace;
    font-size: 0.7vw;
@@ -133,12 +65,98 @@
    margin-bottom: 0;
 }
 
+/* Definitions for all the different colors schemes for the different alert boxes */
+/* Red */
+.alertBox.redAlert {
+   background-color: rgb(254, 114, 114);
+}
+.alertBox.redAlert > svg > path {
+   fill: rgb(235, 68, 68);
+}
+/* Blue */
+.alertBox.blueAlert {
+   background-color: rgb(114, 163, 254);
+}
+.alertBox.blueAlert > svg > path {
+   fill: rgb(68, 121, 235);
+}
+/* Green */
+.alertBox.greenAlert {
+   background-color: rgb(123, 202, 95);
+}
+.alertBox.greenAlert > svg > path {
+   fill: rgb(88, 164, 60);
+}
+/* White */
+.alertBox.whiteAlert {
+   background-color: rgb(213, 213, 213);
+   border: 0.1vw solid rgb(146, 146, 146);
+}
+.alertBox.whiteAlert > svg > path {
+   fill: rgb(154, 154, 154);
+}
 
+/* The small style icon at the beginning of the alert box */
+.alertBox > svg {
+   height: 1vw;
+   width: 1vw;
+}
+.alertIcon {
+   float: left;
+}
+
+/* The small button that appears when the alert has too much text and needs to be expanded to show everything. This button triggers that expanding */
+.expandSVG {
+   background-color: rgba(0, 0, 0, 0);
+   border-radius: 0.1vw;
+
+   position: relative;
+   top: -92%;
+
+   float: right;
+   transition: background-color 0.3s, rotate 0.2s;
+}
+.expandSVG:hover {
+   background-color: rgba(0, 0, 0, 0.116);
+}
+.expandSVGHidden {
+   opacity: 0;
+   cursor: default;
+}
+.expandSVGShown {
+   opacity: 1;
+   cursor: pointer;
+}
+.svgRetracted {
+   rotate: 0deg;
+}
+.svgExpanded {
+   rotate: 180deg;
+}
+
+/* Styling for when the alert box is expanded to fit extra content */
+.alertExpanded {
+   height: fit-content;
+   animation-play-state: paused !important;
+}
+.alertRetracted {
+   height: 1vw;
+}
+.messageExpanded {
+   overflow: unset;
+   max-width: 20vw;
+}
+.messageRetracted {
+   overflow: hidden;
+   max-width: 16vw;
+}
+
+/* Animation definition for the slide animation that every alert uses */
 @keyframes alertAnimation {
    0% {
       translate: -200% 0;
    }
-   10% {
+   5% {
       translate: 0 0;
    }
    95% {

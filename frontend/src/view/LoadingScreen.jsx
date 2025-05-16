@@ -21,7 +21,13 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
          var letters = [];
          for (let index = 0; index < text.length; index++){
             letters.push(
-               <span className = {styles.titleLetter} key = {index}>{text[index]}</span>
+               <span className = {styles.titleLetter + ' ' + (
+                  text[index] == ' '
+                     ? styles.spaceChar
+                     : ''
+               )} key = {index}>
+                  {text[index]}
+               </span>
             )
          }
          return letters;

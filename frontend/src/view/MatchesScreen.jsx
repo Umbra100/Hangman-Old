@@ -8,11 +8,13 @@ import { TransitionContext } from '../App';
 
 import { capitalizeString } from '../controller/Utilites';
 
-
+/**Screen used to display the current multiplayer matches. Both ongoing and available */
 const MatchesScreen = () => {
    const [ listings, setListings ] = useState([]);
    const transitions = useContext(TransitionContext);
 
+   //Sets the listings data on component load
+   //todo - Connect with server
    useEffect(() => {
       setListings(data.listings);
    }, [])
@@ -45,10 +47,10 @@ const MatchesScreen = () => {
 }
 
 /**
- * 
+ * Creates an individual match listing li element. Displays all important info related to the match.
  * @param {Object} props
- * @param {MatchListing} props.listing
- * @returns 
+ * @param {MatchListing} props.listing The match information for this individual listing
+ * @returns {JSX.Component}
  */
 const MatchListingElement = ({ listing }) => {
    var indicatorClass = styles.statusIndicator + ' ';
@@ -57,7 +59,7 @@ const MatchListingElement = ({ listing }) => {
    var buttonContent;
    var usernameContent;
    
-
+   //Assigns the color scheme according to the match status
    if (listing.matchInfo.status !== 'waiting'){
       indicatorClass += styles.redStatus;
       settingClass += styles.redStatus;

@@ -1,3 +1,4 @@
+/* The individual incorrect guessed letter styling*/
 .guessedLetter {
    font-size: 2vw;
    text-align: center;
@@ -21,6 +22,7 @@
    opacity: 0.9;
 }
 
+/* The word display that shows how many letters the user got right. As well as win status */
 .wordDisplay > div > span > div {
    transition: margin-top 0.2s;
 }
@@ -39,6 +41,7 @@
    color: rgb(241, 225, 75);
 }
 
+/* Styling for the individual letters of the wordDisplay (when they are guessed correctly */
 .letterGuessedDisplay {
    scale: 1;
    color: rgb(60, 61, 63);
@@ -51,6 +54,7 @@
    margin-top: -0.8vw;
 }
 
+/* Styling for the individual letters of the wordDisplay (when they are guessed incorrectly */
 .letterNotGuessedDisplay {
    color: rgba(0, 0, 0, 0);
 }
@@ -59,6 +63,7 @@
    scale: unset;
 }
 
+/* The input box that the user uses to put in letters */
 .letterInput {
    font-size: 5.75vw;
    text-align: center;
@@ -85,6 +90,7 @@
    border-color: rgb(74, 126, 198);
 }
 
+/* The individual guess buttons on either side of the letterInput */
 .guessButton {
    background-color: rgb(127, 180, 254);
    border: 0.2vw solid rgb(89, 150, 234);
@@ -105,6 +111,7 @@
    opacity: 1;
 }
 
+/* The hint button at the top left of the screen. Uses styling from the back button */
 .hintButton {
    font-family: "Arial", Courier, monospace;
    font-weight: 500;
@@ -126,14 +133,12 @@
    cursor: pointer;
    transition: background-color 0.15s, opacity 0.3s;
 }
-
 .hintButton:hover {
    background-color: rgb(172, 193, 255);
 }
 .hintButton:active {
    background-color: rgb(152, 178, 255);
 }
-
 .hintButtonTransparent {
    opacity: 0.4;
    transition: opacity 0.3s;
@@ -142,6 +147,7 @@
    opacity: 1;
 }
 
+/* A status indicator that appear when the user hovers over the hint button. Shows how many hints the user has left */
 .hintReadout {
    font-family: "Verdana", Courier, monospace;
    font-weight: 500;
@@ -168,7 +174,7 @@
    opacity: 0.8;
 }
 
-
+/* A container that holds all the hints when they are displayed */
 .hintsContainer {
    width: fit-content;
    height: fit-content;
@@ -177,6 +183,7 @@
    list-style: none;
 }
 
+/* The label above the hints items. More like a header */
 .hintLabel {
    font-family: "Verdana", Courier, monospace;
    font-weight: 600;
@@ -197,6 +204,7 @@
    opacity: 1;
 }
 
+/* The individual hint items */
 .hintItem {
    margin-bottom: 3vw;
    transition: opacity 0.2s, margin-top 0.25s, scale 0.2s;
@@ -213,6 +221,7 @@
    margin-top: 0vw;
 }
 
+/* The hint item text and content */
 .hintItem > div, span {
    font-family: "Verdana", Courier, monospace;
    font-weight: 500;
@@ -231,6 +240,7 @@
    color: rgb(84, 74, 100);
 }
 
+/* Animation definition for when an incorrect guess appears on the letter display */
 @keyframes guessedLetterAppear {
    0% {
       opacity: 0;

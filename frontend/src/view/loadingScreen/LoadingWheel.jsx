@@ -1,3 +1,12 @@
+/*
+
+Credit to @barisdogansutcu on uiverse.io for the base code for the loading wheel
+This is a modified version but uses his design as the base element.
+
+URL: https://uiverse.io/barisdogansutcu/light-rat-32
+
+*/
+
 import * as styles from '../../styling/screens/LoadingScreen.module.css'
 
 /**
