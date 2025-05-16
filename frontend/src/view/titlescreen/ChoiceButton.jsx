@@ -55,3 +55,4 @@ const ChoiceButton = ({buttonVersion, onClick, onHostClick, onJoinClick}) => {
 }
 
 export default ChoiceButton;
+

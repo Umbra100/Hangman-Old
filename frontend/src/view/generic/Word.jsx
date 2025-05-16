@@ -46,3 +46,4 @@ const Word = ({children: word, id, classBreakdown = null}) => {
 }
 
 export default Word
+

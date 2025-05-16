@@ -25,3 +25,4 @@ const GuessedLetters = ({ letters, id = ''}) => {
 }
 
 export default GuessedLetters;
+

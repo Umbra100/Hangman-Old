@@ -88,3 +88,4 @@ const GameSettingsScreen = ({gameType}) => {
 }
 
 export default GameSettingsScreen;
+

@@ -91,3 +91,4 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
 }
 
 export default LoadingScreen;
+

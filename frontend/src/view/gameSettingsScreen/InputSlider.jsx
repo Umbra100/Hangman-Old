@@ -100,3 +100,4 @@ const InputSlider = (props) => {
    )
 }
 export default InputSlider;
+

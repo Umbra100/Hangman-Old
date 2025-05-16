@@ -103,3 +103,4 @@ export const HangmanStand = ({fillColor, strokeColor, strokeWidth, transform}) =
 }
 
 export default Hangman
+

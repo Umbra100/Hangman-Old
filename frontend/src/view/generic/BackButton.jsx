@@ -17,3 +17,4 @@ const BackButton = ({onClick, isTransparent = false, id}) => (
 )
 
 export default BackButton;
+

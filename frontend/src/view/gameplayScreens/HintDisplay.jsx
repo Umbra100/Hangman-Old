@@ -39,3 +39,4 @@ const HintDisplay = ({ labelID, listID, hints, hintsShown}) => {
 }
 
 export default HintDisplay;
+

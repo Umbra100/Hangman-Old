@@ -40,3 +40,4 @@ const HintButton = ({ id, hintsLeft, isTransparent = false, onClick = () => {}})
 }
 
 export default HintButton;
+

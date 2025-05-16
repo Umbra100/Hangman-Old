@@ -38,3 +38,4 @@ const WordDisplay = ({children: word, id, letterGuessed = [], winStatus = 'none'
 }
 
 export default WordDisplay;
+
