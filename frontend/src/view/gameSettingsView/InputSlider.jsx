@@ -1,4 +1,4 @@
-import * as styles from '../../styling/screens/GameSettingsScreen.module.css'
+import * as styles from '../../styling/views/GameSettingsView.module.css'
 import { useState } from 'react';
 
 /**The slider segment class used for designating options for the sliders */

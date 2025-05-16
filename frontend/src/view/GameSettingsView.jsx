@@ -1,4 +1,4 @@
-import * as styles from '../styling/screens/GameSettingsScreen.module.css'
+import * as styles from '../styling/views/GameSettingsView.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { TransitionContext } from '../App';
 import { useState, useContext } from 'react';
@@ -16,7 +16,7 @@ import BackButton from './generic/BackButton';
  * @param {Object} props.transitions The transitions object for the screen to utilize
  * @returns {JSX.Component}
  */
-const GameSettingsScreen = ({gameType}) => {
+const GameSettingsView = ({gameType}) => {
    const transitions = useContext(TransitionContext);
    const [hangmanStage, setHangmanStage] = useState(6);
 
@@ -25,7 +25,7 @@ const GameSettingsScreen = ({gameType}) => {
       //todo - Build match object with settings and what not
       if (gameType == 'singleplayer'){
          //todo - Add word request as beforeAction
-         transitions.fade('SingleplayerScreen');
+         transitions.fade('SingleplayerView');
       } else {
          //todo - Add multiplayer transition
       }
@@ -82,10 +82,10 @@ const GameSettingsScreen = ({gameType}) => {
                   : 'Create'
             )}</button>
          </form>
-         <BackButton onClick = {() => {transitions.slideLeft('TitleScreen')}}/>
+         <BackButton onClick = {() => {transitions.slideLeft('TitleView')}}/>
       </>
    )
 }
 
-export default GameSettingsScreen;
+export default GameSettingsView;
 

@@ -1,4 +1,4 @@
-import * as styles from '../styling/screens/LoadingScreen.module.css'
+import * as styles from '../styling/views/LoadingView.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { useState, useEffect } from 'react';
 
@@ -14,7 +14,7 @@ var repetitionBreaker = false;
  * @param {Function} props.onCompletion The event function to execute when the task is complete. This is where a transition of screen change would be put.
  * @returns {JSX.Component}
  */
-const LoadingScreen = ({children: text, task, onCompletion}) => {
+const LoadingView = ({children: text, task, onCompletion}) => {
    //Creates state trackers for the letters of the heading word
    const [letterElements, setLetterElements] = useState(
       (() => {
@@ -90,5 +90,5 @@ const LoadingScreen = ({children: text, task, onCompletion}) => {
    )
 }
 
-export default LoadingScreen;
+export default LoadingView;
 

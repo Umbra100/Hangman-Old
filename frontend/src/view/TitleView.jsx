@@ -1,4 +1,4 @@
-import * as styles from '../styling/screens/TitleScreen.module.css'
+import * as styles from '../styling/views/TitleView.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { TransitionContext } from '../App';
 import { useContext } from 'react';
@@ -14,7 +14,7 @@ import ChoiceButton from './titleScreen/ChoiceButton';
  * @param {Object} props.transitions The transitions object for the screen to utilize
  * @returns {JSX.Component}
  */
-const TitleScreen = () => {
+const TitleView = () => {
    const transitions = useContext(TransitionContext);
    return (
       (
@@ -37,17 +37,17 @@ const TitleScreen = () => {
                <Word>Hangman</Word>
             </div>
             
-            <BackButton onClick = {() => transitions.slideLeft('UsernameScreen')} isTransparent/>
+            <BackButton onClick = {() => transitions.slideLeft('UsernameView')} isTransparent/>
             
-            <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingScreen-Single')}>Single</ChoiceButton>
+            <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingView-Single')}>Single</ChoiceButton>
             <ChoiceButton 
                buttonVersion = 'dual'
-               onHostClick = {() => transitions.slideRight('GameSettingScreen-Join')}
-               onJoinClick = {() => transitions.slideRight('LoadingScreen-Connect')}
+               onHostClick = {() => transitions.slideRight('GameSettingView-Join')}
+               onJoinClick = {() => transitions.slideRight('LoadingView-Connect')}
             >Dual</ChoiceButton>
          </>
       )
    )
 }
 
-export default TitleScreen
+export default TitleView

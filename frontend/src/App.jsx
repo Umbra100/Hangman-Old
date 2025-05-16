@@ -1,10 +1,10 @@
 import { useState, useEffect, createContext } from "react"
-import UsernameScreen from "./view/UsernameScreen"
-import TitleScreen from './view/TitleScreen'
-import GameSettingsScreen from './view/GameSettingsScreen'
-import LoadingScreen from "./view/LoadingScreen"
-import MatchesScreen from "./view/MatchesScreen"
-import SingleplayerScreen from "./view/SingleplayerScreen"
+import UsernameView from "./view/UsernameView"
+import TitleView from './view/TitleView'
+import GameSettingsView from './view/GameSettingsView'
+import LoadingView from "./view/LoadingView"
+import MatchesView from "./view/MatchesView"
+import SingleplayerView from "./view/SingleplayerView"
 
 import User from "./model/User"
 import { sendPOSTRequest } from "./controller/Utilites"
@@ -120,31 +120,31 @@ const getScreenRender = (componentName) => {
    switch(componentName){
       case 'None':
          break;
-      case 'UsernameScreen':
-         content = <UsernameScreen/>;
+      case 'UsernameView':
+         content = <UsernameView/>;
          break;
-      case 'TitleScreen':
-         content = <TitleScreen/>
+      case 'TitleView':
+         content = <TitleView/>
          break;
-      case 'GameSettingScreen-Single':
-         content = <GameSettingsScreen gameType = 'singleplayer'/>
+      case 'GameSettingView-Single':
+         content = <GameSettingsView gameType = 'singleplayer'/>
          break;
-      case 'GameSettingScreen-Join'://
-         content = <GameSettingsScreen gameType = 'multiplayer'/>
+      case 'GameSettingView-Join'://
+         content = <GameSettingsView gameType = 'multiplayer'/>
          break;
       case 'MatchListings':
-         content = <MatchesScreen/>
+         content = <MatchesView/>
          break;
-      case 'LoadingScreen-Connect':
-         content = <LoadingScreen 
+      case 'LoadingView-Connect':
+         content = <LoadingView 
             //todo - Put Websocket connect function here
             onCompletion = {() => transitions.slideRight('MatchListings')}
             task = {new Promise((resolve, reject) => setTimeout(resolve, 3000))}
-         >Connecting to Server</LoadingScreen>
+         >Connecting to Server</LoadingView>
          break;
-      case 'SingleplayerScreen':
+      case 'SingleplayerView':
          //todo - Put request for word/match breakdown
-         content = <SingleplayerScreen matchBreakdown = {matchBreakdown}/>
+         content = <SingleplayerView matchBreakdown = {matchBreakdown}/>
    }
    return content;
 };
@@ -162,8 +162,8 @@ const App = () => {
       }
    }
 
-   const StartingScreen = () => getScreenRender('UsernameScreen');
-   // const StartingScreen = () => <SingleplayerScreen matchBreakdown = {matchBreakdown} beforeStartAction = {() => {
+   const StartingScreen = () => getScreenRender('UsernameView');
+   // const StartingScreen = () => <SingleplayerView matchBreakdown = {matchBreakdown} beforeStartAction = {() => {
    //    return new Promise((resolve, reject) => {
    //       setTimeout(resolve, 3000);
    //    });
@@ -176,7 +176,7 @@ const App = () => {
    fadeStatus = new FadeState(useState('forceHidden'));
 
    useEffect(() => {
-      window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
+      // window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
    }, [])
 
    return (

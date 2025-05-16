@@ -7,7 +7,7 @@ URL: https://uiverse.io/barisdogansutcu/light-rat-32
 
 */
 
-import * as styles from '../../styling/screens/LoadingScreen.module.css'
+import * as styles from '../../styling/views/LoadingView.module.css'
 
 /**
  * A loading wheel that's used in the loading screen.

@@ -1,4 +1,4 @@
-import * as styles from '../styling/screens/MatchesScreen.module.css'
+import * as styles from '../styling/views/MatchesView.module.css'
 import { useState, useEffect, useContext } from "react";
 import data from '../model/samplePackets/matchListings.json'
 
@@ -9,7 +9,7 @@ import { TransitionContext } from '../App';
 import { capitalizeString } from '../controller/Utilites';
 
 /**Screen used to display the current multiplayer matches. Both ongoing and available */
-const MatchesScreen = () => {
+const MatchesView = () => {
    const [ listings, setListings ] = useState([]);
    const transitions = useContext(TransitionContext);
 
@@ -41,7 +41,7 @@ const MatchesScreen = () => {
             {...listings.map(listing => <MatchListingElement listing = {listing} key = {listing.matchID}/>)}
          </ul>
          <span id = {styles.matchesFooter}>- - - - - - - - - - - -  Nothing More To See  - - - - - - - - - - - -</span>
-         <BackButton onClick = {() => transitions.slideLeft('TitleScreen')} isTransparent/>
+         <BackButton onClick = {() => transitions.slideLeft('TitleView')} isTransparent/>
       </>
    )
 }
@@ -107,5 +107,5 @@ const MatchListingElement = ({ listing }) => {
    )
 }
 
-export default MatchesScreen;
+export default MatchesView;
 

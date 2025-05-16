@@ -1,4 +1,4 @@
-import * as styles from '../styling/screens/UsernameScreen.module.css'
+import * as styles from '../styling/views/UsernameView.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { TransitionContext, SenderContext, URLContext } from '../App';
 import { AlertContext } from './generic/AlertInterface';
@@ -15,7 +15,7 @@ import { sendPOSTRequest } from '../controller/Utilites';
  * @param {Object} props.transitions The transitions object for the screen to utilize
  * @returns {JSX.Component}
  */
-const UsernameScreen = () => {
+const UsernameView = () => {
    const transitions = useContext(TransitionContext);
    const alertHandler = useContext(AlertContext);
    const clientUser = useContext(SenderContext);
@@ -45,7 +45,7 @@ const UsernameScreen = () => {
       // }
 
       clientUser.setUsername(textInput);
-      transitions.slideRight('TitleScreen');
+      transitions.slideRight('TitleView');
    }
 
    return (
@@ -70,4 +70,4 @@ const UsernameScreen = () => {
    )
 }
 
-export default UsernameScreen;
+export default UsernameView;

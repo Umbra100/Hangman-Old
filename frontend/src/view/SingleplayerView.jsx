@@ -1,4 +1,4 @@
-import * as styles from '../styling/screens/SingleplayerScreen.module.css'
+import * as styles from '../styling/views/SingleplayerView.module.css'
 import { useState, useEffect, useRef, useContext, memo } from 'react';
 import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
@@ -26,7 +26,7 @@ import HintDisplay from './gameplayScreens/HintDisplay';
  * Only accepts breakdowns that have the type 'singleplayer'
  * @returns {JSX.Component}
  */
-const SingleplayerScreen = memo(({ matchBreakdown }) => {
+const SingleplayerView = memo(({ matchBreakdown }) => {
    if (matchBreakdown.type !== 'singleplayer') throw new EvalError('Invalid type value, \'singleplayer\' expected.');
    
    //References and state variables for the game
@@ -176,7 +176,7 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
                .setButtonColors('blue', 'red')
                .onAccept(async () => {
                   letterInputComponent.removeListeners();
-                  await transitions.fade('GameSettingScreen-Single');
+                  await transitions.fade('GameSettingView-Single');
                });
             promptHandler.showPrompt(prompt);
          }}/>
@@ -186,4 +186,4 @@ const SingleplayerScreen = memo(({ matchBreakdown }) => {
    )
 })
 
-export default SingleplayerScreen;
+export default SingleplayerView;

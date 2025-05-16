@@ -1,4 +1,4 @@
-import * as styles from '../../styling/screens/TitleScreen.module.css'
+import * as styles from '../../styling/views/TitleView.module.css';
 import { useState } from 'react';
 
 /**
@@ -55,4 +55,5 @@ const ChoiceButton = ({buttonVersion, onClick, onHostClick, onJoinClick}) => {
 }
 
 export default ChoiceButton;
+
 
