@@ -14,7 +14,7 @@ export class Prompt {
       /**@type {'red' | 'blue' | 'green' | 'white'} The color of the accept button*/
       this.acceptColor = 'blue';
       /**@type {'red' | 'blue' | 'green' | 'white'} The color of the reject button*/
-      this.rejectText = 'red';
+      this.rejectColor = 'red';
    }
    setButtonTexts = (acceptText, rejectText) => {
       this.acceptText = acceptText;
@@ -29,11 +29,11 @@ export class Prompt {
    getAcceptHandler = () => this.#onAcceptHandler
    getRejectHandler = () => this.#onRejectHandler
 
-   onAccept = (func = () => {}) => {
+   onAccept = (func = (() => {})) => {
       this.#onAcceptHandler = func;
       return this;
    }
-   onReject = (func = () => {}) => {
+   onReject = (func = (() => {})) => {
       this.#onRejectHandler = func;
       return this;
    }
@@ -58,8 +58,14 @@ class PromptHandler {
       this.#stateSetters.setAcceptColor(prompt.acceptColor);
       this.#stateSetters.setRejectColor(prompt.rejectColor);
 
-      this.#stateSetters.setOnAcceptHandler(prompt.getAcceptHandler());
-      this.#stateSetters.setOnRejectHandler(prompt.getRejectHandler());
+
+      this.#stateSetters.onAcceptHandler.current.func = prompt.getAcceptHandler() ?? (() => {});
+      this.#stateSetters.onRejectHandler.current.func = prompt.getRejectHandler() ?? (() => {});
+   }
+
+   exitPrompt = () => {
+      this.#stateSetters.setBackgroundVisibility(styles.backgroundHidden);
+      this.#stateSetters.setPromptVisibility(styles.promptHidden);
    }
 }
 var promptHandler = new PromptHandler({});
@@ -75,8 +81,10 @@ const PromptInterface = () => {
    const [acceptColor, setAcceptColor] = useState('blue');
    const [rejectColor, setRejectColor] = useState('red');
 
-   const [onAcceptHandler, setOnAcceptHandler] = useState({func: () => {}});
-   const [onRejectHandler, setOnRejectHandler] = useState({func: () => {}});
+   const onAcceptHandler = useRef({func: () => {}});
+   const onRejectHandler = useRef({func: () => {}});
+
+   const exitPromptHandler = useRef({func: () => {}});
 
    const stateSetters = useRef({
       setBackgroundVisibility,
@@ -86,27 +94,36 @@ const PromptInterface = () => {
       setRejectText,
       setAcceptColor,
       setRejectColor,
-      setOnAcceptHandler,
-      setOnRejectHandler
+      onAcceptHandler,
+      onRejectHandler
    });
 
    promptHandler.assignStateSetters(stateSetters.current);
 
    const internalAcceptHandler = async () => {
-      await onAcceptHandler.func();
+      promptHandler.exitPrompt();
+      await new Promise((resolve, reject) => {
+         exitPromptHandler.current.func = () => resolve();
+      });
+      await onAcceptHandler.current?.func();
    }
 
    const internalRejectHandler = async () => {
-      await onRejectHandler.func();
+      promptHandler.exitPrompt();
+      await new Promise((resolve, reject) => {
+         exitPromptHandler.current.func = () => resolve();
+      });
+      await onRejectHandler.current?.func();
    }
 
    return (
       <>
          <div id = {styles.promptBackground} className = {backgroundVisibility}/>
-         <div id = {styles.promptContainer} className = {promptVisibility}>
+         <div id = {styles.promptContainer} className = {promptVisibility} onTransitionEnd = {exitPromptHandler.current.func}>
             <span>{promptText}</span><br/>
-            <button onClick = {internalAcceptHandler} className = {acceptColor}>{acceptText}</button>
-            <button onClick = {internalRejectHandler} className = {rejectColor}>{rejectText}</button>
+            <div/>
+            <button onClick = {internalAcceptHandler} className = {styles[acceptColor]}>{acceptText}</button>
+            <button onClick = {internalRejectHandler} className = {styles[rejectColor]}>{rejectText}</button>
          </div>
       </>
    )

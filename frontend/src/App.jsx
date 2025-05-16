@@ -197,7 +197,10 @@ const App = () => {
             {slides.slideThree.contentState}
          </section>
          <button style = {{width: '10vw', height: '10vw', position: 'absolute'}} onClick = {() => {
-            var prompt = new Prompt("This is a test", "Accept", "Reject");
+            var prompt = new Prompt("Are you sure you want to do this?")
+               .setButtonTexts('Yes', 'No, Go Back')
+               .onAccept(() => {console.log('accept!')})
+               .onReject(() => {console.log('reject!')});
             promptHandler.showPrompt(prompt);
          }}>test</button>
       </>

@@ -21,7 +21,7 @@
 #promptContainer {
    position: fixed;
    width: 50%;
-   height: 35%;
+   height: fit-content;
    left: 50%;
    translate: -50% -50%;
 
@@ -29,18 +29,17 @@
    background-color: white;
 
    transition: top 0.4s;
+   z-index: 15;
 }
 .promptShown {
    top: 50%;
-   z-index: 15;
 }
 .promptHidden {
-   top: -100%;
-   z-index: -1;
+   top: -50%;
 }
 
 #promptContainer > span {
-   font-size: 3vw;
+   font-size: 3.5vw;
    text-align: center;
    color: rgb(60, 61, 63);
    font-family: "Courier New", Courier, monospace;
@@ -48,14 +47,54 @@
    text-align: center;
 
    width:100%;
-   margin-top: 1vw;
+   margin-top: 1.5vw;
+}
+
+#promptContainer > div {
+   width: 90%;
+   height: 0.3vw;
+   
+   margin: 1vw auto;
+
+   background-color: rgb(144, 171, 251);
+   border-radius: 4vw;
 }
 
 #promptContainer > button {
    width: 40%;
-   height: 30%;
+   height: 5vw;
 
-   margin: 7% 5%;
+   margin: 5% 5% 5% 5%;
+
+   font-family: "Verdana", Courier, monospace;
+   font-size: 2vw;
+   font-weight: 500;
+   color: rgb(57, 57, 57);
+
+   border: 0.05vw solid rgb(57, 57, 57);
+   border-radius: 0.25vw;
+   
+   cursor: pointer;
+   opacity: 1;
+   transition: opacity 0.2s;
 }
-#promptContainer > button:nth-child(2) {
+#promptContainer > button:hover {
+   opacity: 0.9;
 }
+#promptContainer > button:active {
+   opacity: 1;
+}
+#promptContainer > button.blue {
+   background-color: rgb(123, 184, 255);
+}
+#promptContainer > button.green {
+   background-color: rgb(107, 223, 112);
+}
+#promptContainer > button.red {
+   background-color: rgb(252, 114, 114);
+}
+#promptContainer > button.white {
+   background-color: rgb(241, 241, 241);
+}
+/* #promptContainer > button:nth-child(2) {
+} */
