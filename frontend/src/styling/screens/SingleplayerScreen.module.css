@@ -12,6 +12,8 @@ body {
 
    width: 32vw;
    height: 32vw;
+
+   z-index: 2;
 }
 
 /* The position of the incorrect letter guesses display */
@@ -19,6 +21,7 @@ body {
    position: absolute;
    left: 59%;
    top: 7.5%;
+   z-index: 3;
 }
 
 /* The position of the correct letter guesses display */
@@ -27,6 +30,7 @@ body {
    left: 50%;
    top: 60%;
    translate: -50% 0;
+   z-index: 2;
 }
 
 /* Position for the letter input box */
@@ -53,6 +57,7 @@ body {
    top: 14vw;
    left: 7vw;
    max-width: 28vw;
+   z-index: 1;
 }
 #hintLabel {
    top: 11vw;
