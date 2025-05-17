@@ -3,7 +3,7 @@ import ColorScheme from '../model/ColorScheme';
 import { TransitionContext } from '../App';
 import { useState, useContext } from 'react';
 
-import InputSlider, { SliderSegment } from './gameSettingsScreen/InputSlider';
+import InputSlider, { SliderSegment } from './gameSettingsView/InputSlider';
 import Hangman, { HangmanStand } from './generic/Hangman';
 import Word from './generic/Word';
 import BackButton from './generic/BackButton';

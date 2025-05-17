@@ -6,7 +6,7 @@ import { useContext } from 'react';
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import Word from "./generic/Word";
 import BackButton from './generic/BackButton';
-import ChoiceButton from './titleScreen/ChoiceButton';
+import ChoiceButton from './titleView/ChoiceButton';
 
 /**
  * The main screen that prompts the user to choose between singleplayer and multiplayer modes

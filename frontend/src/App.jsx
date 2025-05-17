@@ -5,6 +5,7 @@ import GameSettingsView from './view/GameSettingsView'
 import LoadingView from "./view/LoadingView"
 import MatchesView from "./view/MatchesView"
 import SingleplayerView from "./view/SingleplayerView"
+import EndingView from "./view/EndingView"
 
 import User from "./model/User"
 import { sendPOSTRequest } from "./controller/Utilites"
@@ -155,16 +156,12 @@ const App = () => {
       }
    }
 
-   const StartingScreen = () => getScreenRender('UsernameView');
-   // const StartingScreen = () => <SingleplayerView matchBreakdown = {matchBreakdown} beforeStartAction = {() => {
-   //    return new Promise((resolve, reject) => {
-   //       setTimeout(resolve, 3000);
-   //    });
-   // }}/>;
+   // const StartingScreen = () => getScreenRender('UsernameView');
+   const StartingView = () => <EndingView/>
 
    //Creates the state objects for the transitions to use
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
-   slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
+   slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingView/>), useState(false));
    slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false));
    fadeStatus = new FadeState(useState('forceHidden'));
 

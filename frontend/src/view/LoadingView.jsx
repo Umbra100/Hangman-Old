@@ -2,7 +2,7 @@ import * as styles from '../styling/views/LoadingView.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { useState, useEffect } from 'react';
 
-import LoadingWheel from './loadingScreen/LoadingWheel';
+import LoadingWheel from './loadingView/LoadingWheel';
 
 var repetitionBreaker = false;
 

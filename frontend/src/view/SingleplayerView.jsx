@@ -5,16 +5,16 @@ import MatchBreakdown from '../model/MatchBreakdown'
 
 import { TransitionContext } from '../App';
 import { PromptContext, Prompt } from './generic/PromptInterface';
-import { LetterInputContext } from './gameplayScreens/LetterInput';
+import { LetterInputContext } from './gameplayViews/LetterInput';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
-import WordDisplay from './gameplayScreens/WordDisplay';
-import GuessedLetters from './gameplayScreens/GuessedLetters';
-import LetterInput from './gameplayScreens/LetterInput';
-import GuessButton from './gameplayScreens/GuessButton';
+import WordDisplay from './gameplayViews/WordDisplay';
+import GuessedLetters from './gameplayViews/GuessedLetters';
+import LetterInput from './gameplayViews/LetterInput';
+import GuessButton from './gameplayViews/GuessButton';
 import BackButton from './generic/BackButton';
-import HintButton from './gameplayScreens/HintButton';
-import HintDisplay from './gameplayScreens/HintDisplay';
+import HintButton from './gameplayViews/HintButton';
+import HintDisplay from './gameplayViews/HintDisplay';
 
 //todo:
 //    - Add transition to win/loss screen

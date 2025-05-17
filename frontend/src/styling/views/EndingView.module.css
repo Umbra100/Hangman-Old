@@ -1,0 +1,65 @@
+.centeredRow {
+   height: fit-content;
+   max-width: 100%;
+   position: absolute;
+
+   left: 50%;
+   translate: -50% 0;
+
+   overflow: hidden;
+}
+
+.leftRow {
+   height: fit-content;
+   position: absolute;
+
+   overflow: hidden;
+}
+
+.rightRow {
+   height: fit-content;
+   position: absolute;
+
+   overflow: hidden;
+}
+.rightRow > .triangle {
+   float: right !important;
+}
+
+.triangle {
+   width: 2.5vw;
+   height: fit-content;
+   float: left;
+
+   transform-origin: 50% 50%;
+   animation-name: breath;
+   animation-duration: 4s;
+   animation-iteration-count: infinite;
+}
+.blue0 > path {
+   fill: rgb(138, 186, 238);
+}
+.blue1 > path {
+   fill: rgb(96, 153, 213);
+}
+.blue2 > path {
+   fill: rgb(69, 141, 218);
+}
+.blue3 > path {
+   fill: rgb(57, 126, 200);
+}
+.blue4 > path {
+   fill: rgb(37, 103, 174);
+}
+
+@keyframes breath {
+   0% {
+      scale: 1
+   }
+   50% {
+      scale: 1.5
+   }
+   100% {
+      scale: 1
+   }
+}
