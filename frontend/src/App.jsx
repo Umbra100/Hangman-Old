@@ -38,22 +38,15 @@ class SlideState {
    classState
    contentState
    deletionState
-   #setClassState
-   #setContentState
-   #setDeletionState
    constructor(name, classState, contentState, deletionState){
       this.name = name;
       this.classState = classState[0];
       this.contentState = contentState[0];
       this.deletionState = deletionState[0]
-      this.#setClassState = classState[1];
-      this.#setContentState = contentState[1];
-      this.#setDeletionState = deletionState[1];
+      this.setClassState = classState[1];
+      this.setContentState = contentState[1];
+      this.setDeletionState = deletionState[1];
    }
-
-   setClassState = (arg) => this.#setClassState(arg)
-   setContentState = (arg) => this.#setContentState(arg)
-   setDeletionState = (arg) => this.#setDeletionState(arg)
 }
 
 class FadeState {

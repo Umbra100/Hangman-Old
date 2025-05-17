@@ -6,19 +6,19 @@ import Word from "../generic/Word";
  * @param {Object} props
  * @param {String} props.children
  * @param {String} props.id The is assigned to the div container of the word display
- * @param {String[]} [props.letterGuessed] The letters that were already guessed by the user
+ * @param {String[]} [props.lettersGuessed] The letters that were already guessed by the user
  * Will account for wrong guesses by referencing the word provided in innerHTML
  * @param {'none' | 'win' | 'loss'} [props.winStatus] The win status to display the word in
  * @returns 
  */
-const WordDisplay = ({children: word, id, letterGuessed = [], winStatus = 'none'}) => {
+const WordDisplay = ({children: word, id, lettersGuessed = [], winStatus = 'none'}) => {
    var letterClassBreakdown = [];
 
-   for (let index = 0; index < letterGuessed.length; index++) letterGuessed[index] = letterGuessed[index].toUpperCase();
+   for (let index = 0; index < lettersGuessed.length; index++) lettersGuessed[index] = lettersGuessed[index].toUpperCase();
 
    for (let letter of word){
       if (winStatus == 'none'){
-         if (letterGuessed.indexOf(letter.toUpperCase()) !== -1){
+         if (lettersGuessed.indexOf(letter.toUpperCase()) !== -1){
             letterClassBreakdown.push(styles.letterGuessedDisplay);
          } else {
             letterClassBreakdown.push(styles.letterNotGuessedDisplay);
