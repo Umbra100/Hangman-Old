@@ -1,3 +1,28 @@
+#title {
+   font-size: 8vw;
+   text-align: center;
+   color: rgb(60, 61, 63);
+   font-family: "Courier New", Courier, monospace;
+   font-weight: bold;
+
+   position: absolute;
+   top: 40%;
+   left: 50%;
+   translate: -50% -50%;
+
+   background-color: rgba(255, 255, 255, 0.561);
+   border-radius: 0.8vw;
+   padding: 2vw 2vw 2vw 3.1vw;
+
+   z-index: 5;
+   user-select: none;
+   transition: scale 0.4s, background-color 0.4s;
+}
+#title:hover {
+   background-color: rgba(255, 255, 255, 0.785);
+   scale: 1.1;
+}
+
 .centeredRow {
    height: fit-content;
    max-width: 100%;
@@ -36,20 +61,53 @@
    animation-duration: 4s;
    animation-iteration-count: infinite;
 }
-.blue0 > path {
+
+.blue1 > path {
    fill: rgb(138, 186, 238);
 }
-.blue1 > path {
+.blue2 > path {
    fill: rgb(96, 153, 213);
 }
-.blue2 > path {
+.blue3 > path {
    fill: rgb(69, 141, 218);
 }
-.blue3 > path {
+.blue4 > path {
    fill: rgb(57, 126, 200);
 }
-.blue4 > path {
+.blue5 > path {
    fill: rgb(37, 103, 174);
+}
+
+.red1 > path {
+   fill: rgb(238, 138, 138);
+}
+.red2 > path {
+   fill: rgb(213, 96, 96);
+}
+.red3 > path {
+   fill: rgb(218, 69, 69);
+}
+.red4 > path {
+   fill: rgb(200, 57, 57);
+}
+.red5 > path {
+   fill: rgb(174, 37, 37);
+}
+
+.yellow1 > path {
+   fill: rgb(253, 255, 107);
+}
+.yellow2 > path {
+   fill: rgb(253, 255, 107);
+}
+.yellow3 > path {
+   fill: rgb(238, 241, 74);
+}
+.yellow4 > path {
+   fill: rgb(226, 229, 49);
+}
+.yellow5 > path {
+   fill: rgb(216, 219, 29);
 }
 
 @keyframes breath {

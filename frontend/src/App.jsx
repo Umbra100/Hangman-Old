@@ -157,7 +157,7 @@ const App = () => {
    }
 
    // const StartingScreen = () => getScreenRender('UsernameView');
-   const StartingView = () => <EndingView/>
+   const StartingView = () => <EndingView winStatus=  'tie'/>
 
    //Creates the state objects for the transitions to use
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
