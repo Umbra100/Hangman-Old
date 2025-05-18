@@ -1,5 +1,4 @@
 import * as styles from '../styling/views/EndingView.module.css'
-import CardButton from './generic/CardButton';
 
 const colorAssignments = {
    blue: () => {
@@ -204,21 +203,28 @@ const EndingView = ({ winStatus, isSingleplayer = false }) => {
    }
 
    var buttons = [
-      <button id = {styles.mainMenuButton}>Main Menu</button>
+      <button id = {styles.mainMenuButton} className = {styles.button}>Main Menu</button>
    ]
-   if (!isSingleplayer) buttons.push(<CardButton/>);
+   if (!isSingleplayer) buttons.push(
+      <button id = {styles.rematchButton} className = {styles.button}>
+         <span>Rematch</span>
+         <span>1/2</span>
+      </button>
+   );
 
    return (
       <>
-         <div id = {styles.title}>{titleText}</div>
-         {...buttons}
-         <div id = 'centerTriangleStructure'>
+         <div id = {styles.title} key = {0}>{titleText}</div>
+         <div id = {styles.buttonContainer} key = {1}>
+            {...buttons}
+         </div>
+         <div id = 'centerTriangleStructure' key = {2}>
             {...centeredRows}
          </div>
-         <div id = 'leftTriangleStructure'>
+         <div id = 'leftTriangleStructure' key = {3}>
             {...leftRows}
          </div>
-         <div id = 'rightTriangleStructure'>
+         <div id = 'rightTriangleStructure' key = {4}>
             {...rightRows}
          </div>
       </>
