@@ -1,4 +1,5 @@
 import * as styles from '../styling/views/EndingView.module.css'
+import { useRef, useState, memo } from 'react';
 
 const colorAssignments = {
    blue: () => {
@@ -11,6 +12,8 @@ const colorAssignments = {
       return ['yellow1', 'yellow2', 'yellow3', 'yellow4', 'yellow5'][Math.floor(Math.random() * 5)];
    }
 }
+
+var setRematchPlayerCountState = () => {};
 
 /**
  * Creates an individual triangle for the graphic
@@ -147,13 +150,54 @@ const BottomRightRow = (props) => (
 )
 
 /**
+ * Creates the rematch button
+ * @param {Object} props 
+ * @param {Function} props.onConfirmed Event handler for when the user confirms a rematch
+ * @returns 
+ */
+const RematchButton = ({ onConfirmed = (() => {}) }) => {
+   const [ playerCount, setPlayerCount ] = useState(0);
+   const [ animationEnabled, setAnimationEnabled ] = useState(true);
+   const buttonRef = useRef(null);
+
+   setRematchPlayerCountState = setPlayerCount;
+
+   const onTransitionEnd = (event) => {
+      if (event.pseudoElement == '::before'){
+         const leftCSSValue = getComputedStyle(event.target, '::before').left;
+         if (leftCSSValue == '0px'){
+            setAnimationEnabled(false);
+            setPlayerCount(1);
+            onConfirmed();
+         }
+      }
+   }
+
+   return (
+      <button 
+         id = {styles.rematchButton} 
+         className = {styles.button + ' ' + (animationEnabled
+            ? styles.animationEnabled
+            : styles.animationDisabled
+         )} 
+         key = {1} 
+         ref = {buttonRef}
+         onTransitionEnd = {onTransitionEnd}
+      >
+         <span>Rematch</span>
+         <span>{playerCount}/2</span>
+      </button>
+   )
+}
+
+/**
  * The ending view that shows whether the user won, lost or tied
  * @param {Object} props
  * @param {'win' | 'loss' | 'tie'} props.winStatus The winning status of the match
  * @param {Boolean} props.isSingleplayer Whether the match was a singleplayer game or a multiplayer match
  * @returns 
  */
-const EndingView = ({ winStatus, isSingleplayer = false }) => {
+const EndingView = memo(({ winStatus, isSingleplayer = false }) => {
    var centeredRows = [];
    var leftRows = [];
    var rightRows = [];
@@ -203,13 +247,10 @@ const EndingView = ({ winStatus, isSingleplayer = false }) => {
    }
 
    var buttons = [
-      <button id = {styles.mainMenuButton} className = {styles.button}>Main Menu</button>
+      <button id = {styles.mainMenuButton} className = {styles.button} key = {0}>Main Menu</button>
    ]
    if (!isSingleplayer) buttons.push(
-      <button id = {styles.rematchButton} className = {styles.button}>
-         <span>Rematch</span>
-         <span>1/2</span>
-      </button>
+      <RematchButton key = {1}/>
    );
 
    return (
@@ -229,6 +270,6 @@ const EndingView = ({ winStatus, isSingleplayer = false }) => {
          </div>
       </>
    )
-}
+})
 
 export default EndingView;
