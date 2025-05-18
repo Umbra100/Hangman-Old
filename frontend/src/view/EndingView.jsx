@@ -202,9 +202,14 @@ const EndingView = ({ winStatus, isSingleplayer = false }) => {
       )
    }
 
+   var buttons = [
+      <button id = {styles.mainMenuButton}>Main Menu</button>
+   ]
+
    return (
       <>
          <div id = {styles.title}>{titleText}</div>
+         {...buttons}
          <div id = 'centerTriangleStructure'>
             {...centeredRows}
          </div>
