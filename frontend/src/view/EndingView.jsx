@@ -1,4 +1,5 @@
 import * as styles from '../styling/views/EndingView.module.css'
+import CardButton from './generic/CardButton';
 
 const colorAssignments = {
    blue: () => {
@@ -205,6 +206,7 @@ const EndingView = ({ winStatus, isSingleplayer = false }) => {
    var buttons = [
       <button id = {styles.mainMenuButton}>Main Menu</button>
    ]
+   if (!isSingleplayer) buttons.push(<CardButton/>);
 
    return (
       <>
