@@ -26,7 +26,7 @@ const UsernameView = () => {
 
    const handleButton = async () => {
       if (textInput.trim() == ''){
-         alertHandler.alert('Hey!', 'Please enter a username to continue.', 'blue');
+         alertHandler.alert('Hey!', 'Please enter a username to continue.', 'white');
          return;
       }
 

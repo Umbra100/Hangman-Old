@@ -89,8 +89,8 @@
 }
 /* White */
 .alertBox.whiteAlert {
-   background-color: rgb(213, 213, 213);
-   border: 0.1vw solid rgb(146, 146, 146);
+   background-color: rgb(243, 243, 243);
+   border: 0.1vw solid rgb(195, 195, 195);
 }
 .alertBox.whiteAlert > svg > path {
    fill: rgb(154, 154, 154);

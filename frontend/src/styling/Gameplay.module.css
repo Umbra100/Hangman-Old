@@ -88,6 +88,7 @@
 .letterInput:focus {
    border-radius: 0.8vw;
    border-color: rgb(74, 126, 198);
+   outline: none;
 }
 
 /* The individual guess buttons on either side of the letterInput */
@@ -103,6 +104,7 @@
    opacity: 0.6;
    cursor: pointer;
    transition: opacity 0.2s;
+   user-select: none;
 }
 .guessButton:hover {
    opacity: 0.8;

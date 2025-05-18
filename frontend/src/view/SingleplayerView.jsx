@@ -6,6 +6,7 @@ import { wait } from '../controller/Utilites';
 
 import { TransitionContext } from '../App';
 import { PromptContext, Prompt } from './generic/PromptInterface';
+import { AlertContext } from './generic/AlertInterface';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import WordDisplay from './gameplayViews/WordDisplay';
@@ -42,6 +43,7 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
    //Context sources for transitions, prompts, and input listener handling
    const transitions = useContext(TransitionContext);
    const promptHandler = useContext(PromptContext);
+   const alertHandler = useContext(AlertContext);
 
    //Handler functions for the user input and game logic
    const onHintButtonClicked = () => {
@@ -62,6 +64,8 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
 
                setLettersGuessed(copy);
             }
+         } else {
+            alertHandler.notice('You already guessed that letter.');
          }
       }
    }

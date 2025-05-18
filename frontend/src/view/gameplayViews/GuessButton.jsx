@@ -8,7 +8,16 @@ import * as styles from '../../styling/Gameplay.module.css';
  */
 const GuessButton = ({ id, ref, onClick }) => {
    return (
-      <button className = {styles.guessButton} id = {id} ref = {ref} onClick = {onClick}/>
+      <button 
+         className = {styles.guessButton} 
+         id = {id} 
+         ref = {ref} 
+         onClick = {onClick}
+         onKeyDown = {(event) => {
+            event.target.blur();
+            event.preventDefault();
+         }}
+      />
    )
 }
 
