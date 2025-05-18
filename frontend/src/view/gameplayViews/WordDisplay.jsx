@@ -19,7 +19,7 @@ const WordDisplay = ({children: word, id, lettersGuessed = [], winStatus = 'none
    for (let letter of word){
       if (winStatus == 'none'){
          if (lettersGuessed.indexOf(letter.toUpperCase()) !== -1){
-            letterClassBreakdown.push(styles.letterGuessedDisplay);
+            letterClassBreakdown.push(styles.letterGuessedDisplay);      
          } else {
             letterClassBreakdown.push(styles.letterNotGuessedDisplay);
          }

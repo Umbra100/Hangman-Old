@@ -6,9 +6,9 @@ import * as styles from '../../styling/Gameplay.module.css';
  * @param {Function} [props.onClick] Fires when the user clicks the guess button
  * @returns {JSX.Component}
  */
-const GuessButton = ({ id, onClick }) => {
+const GuessButton = ({ id, ref, onClick }) => {
    return (
-      <button className = {styles.guessButton} id = {id} onClick = {onClick}/>
+      <button className = {styles.guessButton} id = {id} ref = {ref} onClick = {onClick}/>
    )
 }
 

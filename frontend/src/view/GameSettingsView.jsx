@@ -8,6 +8,8 @@ import Hangman, { HangmanStand } from './generic/Hangman';
 import Word from './generic/Word';
 import BackButton from './generic/BackButton';
 
+import matchBreakdown from '../model/samplePackets/matchBreakdown.json'
+
 /**
  * The settings screen to choose how you want to play
  * Offers the ability to change difficulty, number of chances and number of hints
@@ -16,7 +18,7 @@ import BackButton from './generic/BackButton';
  * @param {Object} props.transitions The transitions object for the screen to utilize
  * @returns {JSX.Component}
  */
-const GameSettingsView = ({gameType}) => {
+const GameSettingsView = ({ gameType }) => {
    const transitions = useContext(TransitionContext);
    const [hangmanStage, setHangmanStage] = useState(6);
 
@@ -25,7 +27,7 @@ const GameSettingsView = ({gameType}) => {
       //todo - Build match object with settings and what not
       if (gameType == 'singleplayer'){
          //todo - Add word request as beforeAction
-         transitions.fade('SingleplayerView');
+         transitions.fade('SingleplayerView', {matchBreakdown});
       } else {
          //todo - Add multiplayer transition
       }

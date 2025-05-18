@@ -1,5 +1,6 @@
 import * as styles from '../styling/views/EndingView.module.css'
-import { useRef, useState, memo } from 'react';
+import { useState, useContext, memo } from 'react';
+import { TransitionContext } from '../App';
 
 const colorAssignments = {
    blue: () => {
@@ -12,8 +13,6 @@ const colorAssignments = {
       return ['yellow1', 'yellow2', 'yellow3', 'yellow4', 'yellow5'][Math.floor(Math.random() * 5)];
    }
 }
-
-var setRematchPlayerCountState = () => {};
 
 /**
  * Creates an individual triangle for the graphic
@@ -59,7 +58,7 @@ const GenerateTriangles = ({ amount, flipped, scale, color }) => {
             key = {count} 
             flipped = {flipped} 
             scale = {scale}
-            animationDelay = {`${Math.round(Math.random() * 800) / 100}s`}
+            animationDelay = {`${(Math.round(Math.random() * 1200) / 100) - 4}s`}
          />
       )
    }
@@ -155,18 +154,16 @@ const BottomRightRow = (props) => (
  * @param {Function} props.onConfirmed Event handler for when the user confirms a rematch
  * @returns 
  */
-const RematchButton = ({ onConfirmed = (() => {}) }) => {
-   const [ playerCount, setPlayerCount ] = useState(0);
+const RematchButton = ({ onConfirmed = (() => {}), isSecondPlayerConfirmed = false}) => {
+   const [ playerCount, setPlayerCount ] = useState(isSecondPlayerConfirmed ? 1 : 0);
    const [ animationEnabled, setAnimationEnabled ] = useState(true);
-   const buttonRef = useRef(null);
-
-   setRematchPlayerCountState = setPlayerCount;
 
    const onTransitionEnd = (event) => {
       if (event.pseudoElement == '::before'){
          const leftCSSValue = getComputedStyle(event.target, '::before').left;
          if (leftCSSValue == '0px'){
             setAnimationEnabled(false);
+            setPlayerCount(playerCount + 1);
             setPlayerCount(1);
             onConfirmed();
          }
@@ -181,7 +178,6 @@ const RematchButton = ({ onConfirmed = (() => {}) }) => {
             : styles.animationDisabled
          )} 
          key = {1} 
-         ref = {buttonRef}
          onTransitionEnd = {onTransitionEnd}
       >
          <span>Rematch</span>
@@ -198,6 +194,8 @@ const RematchButton = ({ onConfirmed = (() => {}) }) => {
  * @returns 
  */
 const EndingView = memo(({ winStatus, isSingleplayer = false }) => {
+   const transitions = useContext(TransitionContext);
+
    var centeredRows = [];
    var leftRows = [];
    var rightRows = [];
@@ -246,8 +244,12 @@ const EndingView = memo(({ winStatus, isSingleplayer = false }) => {
       )
    }
 
+   const onMainMenuButtonClick = async () => {
+      await transitions.fade('TitleView');
+   }
+
    var buttons = [
-      <button id = {styles.mainMenuButton} className = {styles.button} key = {0}>Main Menu</button>
+      <button id = {styles.mainMenuButton} className = {styles.button} key = {0} onClick = {onMainMenuButtonClick}>Main Menu</button>
    ]
    if (!isSingleplayer) buttons.push(
       <RematchButton key = {1}/>

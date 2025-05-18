@@ -15,6 +15,7 @@ var repetitionBreaker = false;
  * @returns {JSX.Component}
  */
 const LoadingView = ({children: text, task, onCompletion}) => {
+   
    //Creates state trackers for the letters of the heading word
    const [letterElements, setLetterElements] = useState(
       (() => {
@@ -40,7 +41,7 @@ const LoadingView = ({children: text, task, onCompletion}) => {
       if (!repetitionBreaker){
          repetitionBreaker = true;
          const loadingTask = async () => {
-            await task;
+            await task();
             onCompletion();
             repetitionBreaker = false;
          };

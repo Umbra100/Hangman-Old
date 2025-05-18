@@ -62,21 +62,21 @@ class FadeState {
 //Context object holding all the transition functions for the app
 const transitions = {
    //Transitions to a slide screen by creating a slide animation that moves right
-   slideRight: (to) => {
+   slideRight: (to, specialAttributes = {}) => {
       slides[slideOrder[0]].setContentState(getScreenRender('None'));
       slides[slideOrder[0]].setClassState('slideRight');
 
       slides[slideOrder[1]].setClassState('slideLeft');
       slides[slideOrder[1]].setDeletionState(true);
       
-      slides[slideOrder[2]].setContentState(getScreenRender(to));
+      slides[slideOrder[2]].setContentState(getScreenRender(to, specialAttributes));
       slides[slideOrder[2]].setClassState('slideMiddle');
 
       slideOrder.push(slideOrder.shift());
    },
    //Transitions to a slide screen by creating a slide animation that moves left
-   slideLeft: (to) => {
-      slides[slideOrder[0]].setContentState(getScreenRender(to));
+   slideLeft: (to, specialAttributes = {}) => {
+      slides[slideOrder[0]].setContentState(getScreenRender(to, specialAttributes));
       slides[slideOrder[0]].setClassState('slideMiddle');
 
       slides[slideOrder[1]].setClassState('slideRight');
@@ -87,7 +87,8 @@ const transitions = {
       slideOrder.unshift(slideOrder.pop());
    },
 
-   fade: async (to, beforeRender = () => {}) => {
+   fade: async (to, specialAttributes = {}, beforeRender = (() => {})) => {
+
       fadeStatus.setValue('coverShown');
       await new Promise((resolve,reject) => {
          fadeCallback = () => {
@@ -95,50 +96,51 @@ const transitions = {
          }
       });
       await beforeRender();
-      slides[slideOrder[1]].setContentState(getScreenRender(to));
+      slides[slideOrder[1]].setContentState(getScreenRender(to, specialAttributes));
       
       fadeStatus.setValue('coverHidden');
       await new Promise((resolve, reject) => {
          fadeCallback = () => {
             resolve();
          }
-      })
-      console.log('Fade over!');
+      });
    }
 };
 var fadeCallback = () => {}
 
 //Creates the screen JSX component based on a string given. This is ued for the transitions
-const getScreenRender = (componentName) => {
+const getScreenRender = (componentName, attributes = {}) => {
    var content = '';
+   var children = '';
+   if (attributes.children !== undefined){
+      children = attributes.children;
+      delete attributes.children;
+   }
+   
    switch(componentName){
       case 'None':
          break;
       case 'UsernameView':
-         content = <UsernameView/>;
+         content = <UsernameView {...attributes}>{children}</UsernameView>;
          break;
       case 'TitleView':
-         content = <TitleView/>
+         content = <TitleView {...attributes}>{children}</TitleView>
          break;
-      case 'GameSettingView-Single':
-         content = <GameSettingsView gameType = 'singleplayer'/>
-         break;
-      case 'GameSettingView-Join'://
-         content = <GameSettingsView gameType = 'multiplayer'/>
+      case 'GameSettingView':
+         content = <GameSettingsView {...attributes}>{children}</GameSettingsView>
          break;
       case 'MatchListings':
-         content = <MatchesView/>
+         content = <MatchesView {...attributes}>{children}</MatchesView>
          break;
-      case 'LoadingView-Connect':
-         content = <LoadingView 
-            //todo - Put Websocket connect function here
-            onCompletion = {() => transitions.slideRight('MatchListings')}
-            task = {new Promise((resolve, reject) => setTimeout(resolve, 3000))}
-         >Connecting to Server</LoadingView>
+      case 'LoadingView':
+         content = <LoadingView {...attributes}>{children}</LoadingView>
          break;
       case 'SingleplayerView':
          //todo - Put request for word/match breakdown
-         content = <SingleplayerView matchBreakdown = {matchBreakdown}/>
+         content = <SingleplayerView {...attributes}>{children}</SingleplayerView>
+         break;
+      case 'EndingView':
+         content = <EndingView {...attributes}>{children}</EndingView>
    }
    return content;
 };
@@ -156,8 +158,7 @@ const App = () => {
       }
    }
 
-   // const StartingScreen = () => getScreenRender('UsernameView');
-   const StartingView = () => <EndingView winStatus=  'loss'/>
+   const StartingView = () => getScreenRender('UsernameView');
 
    //Creates the state objects for the transitions to use
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));

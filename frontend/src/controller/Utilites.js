@@ -33,30 +33,16 @@ export const absorbObjectProperties = (targetObject, sourceObject) => {
  */
 export const capitalizeString = (str) => (str.charAt(0).toUpperCase() + str.slice(1));
 
-// /**
-//  * 
-//  * @param {String} str 
-//  * @param {Number} charLimit 
-//  */
-// export const breakStringOnCharacterLimit = (str, charLimit) => {
-//    var words = str.split(' ');
-//    var resultArray = [[], []];
-//    var totalLength = 0;
-//    var breakingIndex = 0;
-
-//    for (let index = 0; index < words.length; index++){
-//       totalLength += words[index].length + 1;
-//       if (totalLength > charLimit + 1){
-//          breakingIndex = index;
-//          break;
-//       } else {
-//          resultArray[0].push(words[index]);
-//       }
-//    }
-
-//    resultArray[1] = words.slice(breakingIndex);
-//    return resultArray;
-// }
+/**
+ * An asynchronous function used for delays and waiting
+ * @param {Number} ms How long to wait for in milliseconds
+ * @returns 
+ */
+export const wait = async (ms) => {
+   return new Promise((resolve, reject) => {
+      setTimeout(resolve, ms);
+   })
+}
 
 /**
  * Sends a post request to a given URL

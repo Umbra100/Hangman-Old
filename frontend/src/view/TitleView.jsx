@@ -2,6 +2,7 @@ import * as styles from '../styling/views/TitleView.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { TransitionContext } from '../App';
 import { useContext } from 'react';
+import { wait } from '../controller/Utilites';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import Word from "./generic/Word";
@@ -39,11 +40,20 @@ const TitleView = () => {
             
             <BackButton onClick = {() => transitions.slideLeft('UsernameView')} isTransparent/>
             
-            <ChoiceButton buttonVersion = 'single' onClick = {() => transitions.slideRight('GameSettingView-Single')}>Single</ChoiceButton>
+            <ChoiceButton buttonVersion = 'single' onClick = {
+               () => transitions.slideRight('GameSettingView', {gameType: 'singleplayer'})
+            }>Single</ChoiceButton>
             <ChoiceButton 
                buttonVersion = 'dual'
-               onHostClick = {() => transitions.slideRight('GameSettingView-Join')}
-               onJoinClick = {() => transitions.slideRight('LoadingView-Connect')}
+               onHostClick = {() => transitions.slideRight('GameSettingView', {gameType: 'multiplayer'})}
+               onJoinClick = {() => {
+                  //todo - Put Websocket connect function here
+                  transitions.slideRight('LoadingView', {
+                     onCompletion: () => transitions.slideRight('MatchListings'),
+                     task: async () => wait(3000),
+                     children: 'Connecting to Server'
+                  });
+               }}
             >Dual</ChoiceButton>
          </>
       )

@@ -2,10 +2,10 @@ import * as styles from '../styling/views/SingleplayerView.module.css'
 import { useState, useEffect, useRef, useContext, memo } from 'react';
 import ColorScheme from '../model/ColorScheme';
 import MatchBreakdown from '../model/MatchBreakdown'
+import { wait } from '../controller/Utilites';
 
 import { TransitionContext } from '../App';
 import { PromptContext, Prompt } from './generic/PromptInterface';
-import { LetterInputContext } from './gameplayViews/LetterInput';
 
 import Hangman, { HangmanStand } from "./generic/Hangman";
 import WordDisplay from './gameplayViews/WordDisplay';
@@ -32,7 +32,7 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
    //References and state variables for the game
    const matchStarted = useRef(false);
    const letterInput = useRef('');
-   const lettersGuessedRef = useRef([]);
+   const leftButtonRef = useRef(null);
 
    const [lettersGuessed, setLettersGuessed] = useState([]);
    const [hintsUsed, setHintsUsed] = useState(0);
@@ -42,7 +42,6 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
    //Context sources for transitions, prompts, and input listener handling
    const transitions = useContext(TransitionContext);
    const promptHandler = useContext(PromptContext);
-   const letterInputComponent = useContext(LetterInputContext);
 
    //Handler functions for the user input and game logic
    const onHintButtonClicked = () => {
@@ -56,11 +55,12 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
       if (!matchStarted.current) return;
 
       if (letterInput.current !== ''){
-         if (lettersGuessedRef.current.indexOf(letterInput.current) == -1){
+         if (lettersGuessed.indexOf(letterInput.current) == -1){
             if (getIncorrectGuesses().length < matchBreakdown.matchSettings.numberOfChances){
-               lettersGuessedRef.current = [...lettersGuessedRef.current, letterInput.current];
-               setLettersGuessed(lettersGuessedRef.current);
-               updateWinStatus();
+               let copy = [...lettersGuessed];
+               copy.push(letterInput.current);
+
+               setLettersGuessed(copy);
             }
          }
       }
@@ -68,6 +68,7 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
 
    //Checks the current game logic and updates a win status variable
    const updateWinStatus = () => {
+      
       if (getIncorrectGuesses().length == matchBreakdown.matchSettings.numberOfChances){
          setWinStatus('loss');
       } else {
@@ -88,19 +89,18 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
    //Iterates through the current guesses and picks out the ones that were correct
    const getCorrectGuesses = () => {
       var correctGuesses = [];
-
-      for (const letter of lettersGuessedRef.current){
+      for (const letter of lettersGuessed){
          if (matchBreakdown.matchInfo.word.toUpperCase().indexOf(letter) !== -1){
             correctGuesses.push(letter);
          }
       }
+      
       return correctGuesses;
    }
    //Iterates through the current guesses and picks out the ones that were incorrect
    const getIncorrectGuesses = () => {
       var incorrectGuesses = [];
-
-      for (const letter of lettersGuessedRef.current){
+      for (const letter of lettersGuessed){
          if (matchBreakdown.matchInfo.word.toUpperCase().indexOf(letter) == -1){
             incorrectGuesses.push(letter);
          }
@@ -112,9 +112,7 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
    //Called when the component loads.
    //*Tests the start game delay
    const onLoadEvent = async () => {
-      await new Promise((resolve, reject) => {
-         setTimeout(resolve, 3000);
-      });
+      await wait(3000);
       setHangmanStage(0);
       matchStarted.current = true;
    }
@@ -132,14 +130,17 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
          onLoss();
       }
    }, [winStatus]);
+   //When the guess letters state is updated, update win status
+   useEffect(updateWinStatus, [lettersGuessed]);
 
-   //todo - Add event logic here
-   const onWin = () => {
-
+   const onWin = async () => {
+      await wait(1000);
+      await transitions.fade('EndingView', { winStatus, isSingleplayer: true });
    }
 
-   const onLoss = () => {
-
+   const onLoss = async () => {
+      await wait(1000);
+      await transitions.fade('EndingView', { winStatus, isSingleplayer: true });
    }
 
    return (
@@ -165,18 +166,17 @@ const SingleplayerView = memo(({ matchBreakdown }) => {
             } key = {0} animation = 'bob'/>
             <HangmanStand key = {1} transform = 'translate(0, -35)'/>
          </svg>
-         <GuessedLetters id = {styles.guessedLetters} letters = {getIncorrectGuesses(lettersGuessed)}/>
-         <WordDisplay id = {styles.wordDisplay} letterGuessed = {getCorrectGuesses(lettersGuessed)} winStatus = {winStatus}>{matchBreakdown.matchInfo.word}</WordDisplay>
-         <LetterInput id = {styles.letterInput} onChange = {onLetterInputChange} onLetterSubmit = {onLetterSubmit}/>
-         <GuessButton id = {styles.leftGuessButton} onClick = {onLetterSubmit}/>
+         <GuessedLetters id = {styles.guessedLetters} letters = {getIncorrectGuesses()}/>
+         <WordDisplay id = {styles.wordDisplay} lettersGuessed = {getCorrectGuesses()} winStatus = {winStatus}>{matchBreakdown.matchInfo.word}</WordDisplay>
+         <LetterInput id = {styles.letterInput} onChange = {onLetterInputChange} onLetterSubmit = {() => {leftButtonRef.current.click()}}/>
+         <GuessButton id = {styles.leftGuessButton} ref = {leftButtonRef} onClick = {onLetterSubmit}/>
          <GuessButton id = {styles.rightGuessButton} onClick = {onLetterSubmit}/>
          <BackButton isTransparent id = {styles.backButton} onClick = {() => {
             const prompt = new Prompt('Are you sure you want to leave the game?')
                .setButtonTexts('Yes', 'No, Go Back')
                .setButtonColors('blue', 'red')
                .onAccept(async () => {
-                  letterInputComponent.removeListeners();
-                  await transitions.fade('GameSettingView-Single');
+                  await transitions.fade('GameSettingView', { gameType: 'singleplayer' });
                });
             promptHandler.showPrompt(prompt);
          }}/>

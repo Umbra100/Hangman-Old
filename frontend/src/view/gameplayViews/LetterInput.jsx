@@ -1,10 +1,5 @@
 import * as styles from '../../styling/Gameplay.module.css'
-import { useEffect, useRef, createContext } from 'react'
-
-var removeListenersHandler = () => {}
-const letterInputAccess = {
-   removeListeners: () => removeListenersHandler()
-};
+import { useEffect, useRef } from 'react'
 
 /**
  * The letter input field for the user's guesses
@@ -64,15 +59,14 @@ const LetterInput = ({ id, className, onLetterSubmit = () => {}, onChange = () =
       }
    }
 
+   //Removes any active listeners
+   const cleanUp = () => document.removeEventListener('keypress', onKeyPress);
+
    //When component loads, add the event listeners
    useEffect(() => {
       document.addEventListener('keypress', onKeyPress);
 
-      inputRef.current.addEventListener('pagehide', () => {
-         document.removeEventListener('keypress', onKeyPress);
-      });
-
-      removeListenersHandler = () => document.removeEventListener('keypress', onKeyPress);
+      return cleanUp;
    }, []);
 
    return (
@@ -89,5 +83,4 @@ const LetterInput = ({ id, className, onLetterSubmit = () => {}, onChange = () =
 }
 
 export default LetterInput
-export const LetterInputContext = createContext(letterInputAccess);
 
