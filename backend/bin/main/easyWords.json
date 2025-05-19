@@ -1,0 +1,322 @@
+[
+  {
+    "word": "lava",
+    "hints": [
+      "Hot molten rock",
+      "Comes from volcanoes",
+      "Can destroy everything in its path"
+    ]
+  },
+  {
+    "word": "frog",
+    "hints": [
+      "Amphibian that hops",
+      "Lives near water",
+      "Catches insects with its tongue"
+    ]
+  },
+  {
+    "word": "moon",
+    "hints": [
+      "Orbits Earth",
+      "Visible at night",
+      "Affects ocean tides"
+    ]
+  },
+  {
+    "word": "king",
+    "hints": [
+      "Male ruler",
+      "Wears a crown",
+      "Often lives in a palace"
+    ]
+  },
+  {
+    "word": "ship",
+    "hints": [
+      "Travels across oceans",
+      "Carries cargo or people",
+      "Can have sails or engines"
+    ]
+  },
+  {
+    "word": "rain",
+    "hints": [
+      "Falls from clouds",
+      "Makes things wet",
+      "Needed for plants to grow"
+    ]
+  },
+  {
+    "word": "cake",
+    "hints": [
+      "Dessert often at birthdays",
+      "Can be layered",
+      "Usually sweet and baked"
+    ]
+  },
+  {
+    "word": "book",
+    "hints": [
+      "Has pages",
+      "Tells a story or gives info",
+      "Found in libraries"
+    ]
+  },
+  {
+    "word": "gold",
+    "hints": [
+      "Precious metal",
+      "Often made into jewelry",
+      "Yellow and shiny"
+    ]
+  },
+  {
+    "word": "fish",
+    "hints": [
+      "Lives in water",
+      "Has fins and gills",
+      "Can be caught with a rod"
+    ]
+  },
+  {
+    "word": "tent",
+    "hints": [
+      "Temporary shelter",
+      "Used for camping",
+      "Usually made of fabric"
+    ]
+  },
+  {
+    "word": "snow",
+    "hints": [
+      "Falls in winter",
+      "Made of ice crystals",
+      "White and cold"
+    ]
+  },
+  {
+    "word": "bear",
+    "hints": [
+      "Large furry animal",
+      "Can be dangerous",
+      "Lives in forests or mountains"
+    ]
+  },
+  {
+    "word": "star",
+    "hints": [
+      "Shines in the night sky",
+      "Sun is one",
+      "Often wished upon"
+    ]
+  },
+  {
+    "word": "nest",
+    "hints": [
+      "Home for birds",
+      "Usually in trees",
+      "Made of twigs and leaves"
+    ]
+  },
+  {
+    "word": "coin",
+    "hints": [
+      "Round metal currency",
+      "Used to pay",
+      "Has heads and tails"
+    ]
+  },
+  {
+    "word": "wolf",
+    "hints": [
+      "Wild canine",
+      "Howls at night",
+      "Travels in packs"
+    ]
+  },
+  {
+    "word": "drum",
+    "hints": [
+      "Musical instrument",
+      "Played by hitting",
+      "Often in a band"
+    ]
+  },
+  {
+    "word": "tree",
+    "hints": [
+      "Has roots and leaves",
+      "Provides shade",
+      "Can grow very tall"
+    ]
+  },
+  {
+    "word": "lamp",
+    "hints": [
+      "Provides light",
+      "Used indoors",
+      "Often found on desks"
+    ]
+  },
+  {
+    "word": "maze",
+    "hints": [
+      "Complex path puzzle",
+      "Can be on paper or in real life",
+      "Goal is to find a way out"
+    ]
+  },
+  {
+    "word": "clay",
+    "hints": [
+      "Moldable earth",
+      "Used in pottery",
+      "Becomes hard when fired"
+    ]
+  },
+  {
+    "word": "leaf",
+    "hints": [
+      "Part of a plant",
+      "Usually green",
+      "Changes color in fall"
+    ]
+  },
+  {
+    "word": "seed",
+    "hints": [
+      "Grows into a plant",
+      "Often buried in soil",
+      "Can be tiny or large"
+    ]
+  },
+  {
+    "word": "lion",
+    "hints": [
+      "Large cat",
+      "King of the jungle",
+      "Has a mane"
+    ]
+  },
+  {
+    "word": "rock",
+    "hints": [
+      "Solid natural material",
+      "Found on the ground",
+      "Can be heavy"
+    ]
+  },
+  {
+    "word": "tent",
+    "hints": [
+      "Used for camping",
+      "Made of fabric",
+      "Temporary shelter"
+    ]
+  },
+  {
+    "word": "tool",
+    "hints": [
+      "Used for building or fixing",
+      "Hammer is one",
+      "Found in a toolbox"
+    ]
+  },
+  {
+    "word": "milk",
+    "hints": [
+      "White liquid",
+      "Comes from cows",
+      "Used in cereal"
+    ]
+  },
+  {
+    "word": "fire",
+    "hints": [
+      "Produces heat and light",
+      "Needs oxygen to burn",
+      "Can be dangerous"
+    ]
+  },
+  {
+    "word": "game",
+    "hints": [
+      "Played for fun",
+      "Has rules",
+      "Can be board or video"
+    ]
+  },
+  {
+    "word": "star",
+    "hints": [
+      "Seen at night",
+      "Glows in the sky",
+      "Sun is one"
+    ]
+  },
+  {
+    "word": "toad",
+    "hints": [
+      "Similar to a frog",
+      "Rough skin",
+      "Lives near water"
+    ]
+  },
+  {
+    "word": "rope",
+    "hints": [
+      "Made of twisted fibers",
+      "Used to tie things",
+      "Can be thick or thin"
+    ]
+  },
+  {
+    "word": "dust",
+    "hints": [
+      "Tiny particles",
+      "Settles on surfaces",
+      "Can be cleaned with a cloth"
+    ]
+  },
+  {
+    "word": "nest",
+    "hints": [
+      "Home for birds",
+      "Made of twigs",
+      "Usually in trees"
+    ]
+  },
+  {
+    "word": "coin",
+    "hints": [
+      "Round currency",
+      "Has heads and tails",
+      "Made of metal"
+    ]
+  },
+  {
+    "word": "pear",
+    "hints": [
+      "Sweet fruit",
+      "Green or yellow",
+      "Similar to an apple"
+    ]
+  },
+  {
+    "word": "duck",
+    "hints": [
+      "Water bird",
+      "Says 'quack'",
+      "Can swim and fly"
+    ]
+  },
+  {
+    "word": "soap",
+    "hints": [
+      "Used to clean",
+      "Foams with water",
+      "Found in bathrooms"
+    ]
+  }
+]

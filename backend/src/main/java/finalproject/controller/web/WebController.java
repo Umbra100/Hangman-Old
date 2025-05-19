@@ -1,4 +1,4 @@
-package finalproject.controller;
+package finalproject.controller.web;
 
 import finalproject.model.packets.baseClasses.ActionPacket;
 import finalproject.model.packets.baseClasses.Packet;
@@ -10,6 +10,8 @@ import io.javalin.http.staticfiles.Location;
 
 import javax.swing.Action;
 
+import finalproject.controller.Controller;
+import finalproject.controller.UserController;
 import finalproject.controller.exchangeHandlers.*;
 
 public class WebController {
