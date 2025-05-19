@@ -38,10 +38,11 @@
    bottom: 4vw;
    left: 4vw;
 
+   transition: background-color 0.3s;
    background-color: rgb(97, 170, 255);
 }
 #single:hover {
-   background-color: rgb(114, 178, 252);
+   background-color: rgb(140, 194, 255);
 }
 #single:active {
    background-color: rgb(99, 172, 255);

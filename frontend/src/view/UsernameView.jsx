@@ -2,7 +2,7 @@ import * as styles from '../styling/views/UsernameView.module.css'
 import ColorScheme from '../model/ColorScheme';
 import { TransitionContext, SenderContext, URLContext } from '../App';
 import { AlertContext } from './generic/AlertInterface';
-import { useContext, useState } from 'react';
+import { useContext, useState, useRef } from 'react';
 
 import { DefineUserAction } from '../model/packets/ExtendedActionPackets';
 import { DefineUserResponse } from '../model/packets/ExtendedResponsePackets';
@@ -21,17 +21,17 @@ const UsernameView = () => {
    const clientUser = useContext(SenderContext);
    const url = useContext(URLContext);
 
-   const [ textInput, setTextInput ] = useState('');
-   const handleTextArea = (event) => setTextInput(event.target.value);
+   const textInput = useRef('');
+   const handleTextArea = (event) => {textInput.current = event.target.value};
 
    const handleButton = async () => {
-      if (textInput.trim() == ''){
+      if (textInput.current.trim() == ''){
          alertHandler.alert('Hey!', 'Please enter a username to continue.', 'white');
          return;
       }
 
       const packet = new DefineUserAction()
-         .setUsername(textInput)
+         .setUsername(textInput.current)
          .setBrowserID(clientUser.browserID);
       
       //todo - Add define user handling
@@ -44,7 +44,7 @@ const UsernameView = () => {
       //    clientUser.setUsername(userData.userInfo.username);
       // }
 
-      clientUser.setUsername(textInput);
+      clientUser.setUsername(textInput.current);
       transitions.slideRight('TitleView');
    }
 
