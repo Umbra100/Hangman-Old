@@ -1,4 +1,5 @@
 import { sendPOSTRequest } from "./Utilites";
+import AppConfig from "./AppConfig";
 
 class ServerController {
    #url
@@ -8,7 +9,11 @@ class ServerController {
 
    sendPacket = async (packet) => {
       //todo - Account for websocket await response
-      return await sendPOSTRequest(this.#url, packet);
+      if (AppConfig.IS_DEVELOPER_MODE_ENABLED){
+         
+      } else {
+         return await sendPOSTRequest(this.#url, packet);
+      }
    }
 }
 

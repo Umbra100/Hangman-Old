@@ -13,11 +13,12 @@ import AlertInterface from "./view/generic/AlertInterface"
 import PromptInterface from "./view/generic/PromptInterface"
 
 import ServerController from "./controller/ServerController"
+import AppConfig from "./controller/AppConfig"
 
 const clientUser = new User(null, null, crypto.randomUUID());
 export const SenderContext = createContext(clientUser);
 
-const mainURL = 'http://localhost:8888';
+const mainURL = AppConfig.SERVER_URL;
 export const URLContext = createContext(mainURL);
 
 const serverController = new ServerController(mainURL);
