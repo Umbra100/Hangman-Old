@@ -1,6 +1,6 @@
 package finalproject.model.packets.exchanges.multiplayer.joinMatch;
 
-import finalproject.model.MatchInfo;
+import finalproject.model.gameRelated.MatchInfo;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 public class JoinMatchResponse extends ResponsePacket {

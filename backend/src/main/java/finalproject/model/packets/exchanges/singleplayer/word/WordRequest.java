@@ -2,7 +2,7 @@ package finalproject.model.packets.exchanges.singleplayer.word;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import finalproject.model.User;
+import finalproject.model.gameRelated.User;
 import finalproject.model.packets.baseClasses.RequestPacket;
 
 public class WordRequest extends RequestPacket {

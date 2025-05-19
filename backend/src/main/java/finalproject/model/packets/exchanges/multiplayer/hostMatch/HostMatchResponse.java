@@ -1,6 +1,6 @@
 package finalproject.model.packets.exchanges.multiplayer.hostMatch;
 
-import finalproject.model.MatchInfo;
+import finalproject.model.gameRelated.MatchInfo;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;

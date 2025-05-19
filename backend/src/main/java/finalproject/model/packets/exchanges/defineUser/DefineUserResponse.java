@@ -1,6 +1,6 @@
 package finalproject.model.packets.exchanges.defineUser;
 
-import finalproject.model.User;
+import finalproject.model.gameRelated.User;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 public class DefineUserResponse extends ResponsePacket {

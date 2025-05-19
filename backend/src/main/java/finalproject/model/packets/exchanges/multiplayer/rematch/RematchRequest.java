@@ -1,6 +1,6 @@
 package finalproject.model.packets.exchanges.multiplayer.rematch;
 
-import finalproject.model.User;
+import finalproject.model.gameRelated.User;
 import finalproject.model.packets.baseClasses.RequestPacket;
 
 public class RematchRequest extends RequestPacket {
@@ -11,7 +11,7 @@ public class RematchRequest extends RequestPacket {
       this.wantsRematch = true;
    }
 
-   public boolean isWantsRematch() {
+   public boolean getWantsRematch() {
       return wantsRematch;
    }
    public void setWantsRematch(boolean wantsRematch) {

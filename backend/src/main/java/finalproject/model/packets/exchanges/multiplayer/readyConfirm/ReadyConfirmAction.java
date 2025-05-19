@@ -1,6 +1,6 @@
 package finalproject.model.packets.exchanges.multiplayer.readyConfirm;
 
-import finalproject.model.User;
+import finalproject.model.gameRelated.User;
 import finalproject.model.packets.baseClasses.ActionPacket;
 
 public class ReadyConfirmAction extends ActionPacket {

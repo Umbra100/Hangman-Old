@@ -1,7 +1,7 @@
 package finalproject.model.packets.exchanges.multiplayer.hostMatch;
 
-import finalproject.model.MatchSettings;
-import finalproject.model.User;
+import finalproject.model.gameRelated.MatchSettings;
+import finalproject.model.gameRelated.User;
 import finalproject.model.packets.baseClasses.ActionPacket;
 
 public class HostMatchAction extends ActionPacket {

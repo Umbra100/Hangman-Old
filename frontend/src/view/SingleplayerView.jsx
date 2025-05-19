@@ -1,7 +1,7 @@
 import * as styles from '../styling/views/SingleplayerView.module.css'
 import { useState, useEffect, useRef, useContext, memo } from 'react';
 import ColorScheme from '../model/ColorScheme';
-import MatchBreakdown from '../model/MatchBreakdown'
+import MatchBreakdown from '../model/gameRelated/MatchBreakdown'
 import { wait } from '../controller/Utilites';
 
 import { TransitionContext } from '../App';

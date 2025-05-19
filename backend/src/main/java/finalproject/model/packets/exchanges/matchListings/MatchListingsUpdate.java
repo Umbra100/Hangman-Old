@@ -4,8 +4,8 @@ import java.util.ArrayList;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-import finalproject.model.MatchInfo;
-import finalproject.model.MatchSettings;
+import finalproject.model.gameRelated.MatchInfo;
+import finalproject.model.gameRelated.MatchSettings;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 public class MatchListingsUpdate extends ResponsePacket {

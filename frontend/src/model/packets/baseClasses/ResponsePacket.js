@@ -1,35 +1,17 @@
-class ResponsePacket {
-   /**@type {String} The type of the packet*/
-   type = "response";
-   /**@type {String} The subject of the packet*/
-   subject
+import Packet from "./packet";
+class ResponsePacket extends Packet {
    /**@type {WSResponse} The websocket notation object of the packet*/
    wsResponse
 
-   constructor(){
+   /**
+    * Sets the base data for a response packet from the server
+    * @param {String} subject The subject of the response
+    */
+   constructor(subject){
+      super('response', subject);
       if (this.constructor == ResponsePacket) {
          throw new Error("Abstract classes can't be instantiated.");
       }
-   }
-
-   /**
-    * Sets the subject of the packet
-    * @param {String} subject The subject of the packet
-    * @returns {RequestPacket} Returns itself to build the object
-    */
-   setSubject(subject){
-      this.subject = subject;
-      return this;
-   }
-
-   /**
-    * Sets the websocket notation object of the packet
-    * @param {WSResponse} wsResponse The websocket notation object of the packet
-    * @returns {ResponsePacket} Returns itself to build the object
-    */
-   setWSResponse(wsResponse){
-      this.wsResponse = wsResponse;
-      return this;
    }
 }
 

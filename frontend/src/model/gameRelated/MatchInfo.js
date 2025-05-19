@@ -2,6 +2,8 @@ import User from "./User";
 
 class MatchInfo {
    constructor(){
+      /**@type {String} The UUID for the match */
+      this.matchID = "";
       /**@type {'waiting' | 'ongoing' | 'finished'} The status of the match. Either 'waiting', 'ongoing', or 'finished'*/
       this.status = "";
       /**@type {String} The word chosen for the match */
@@ -12,6 +14,16 @@ class MatchInfo {
       this.playerOne = null;
       /**@type {User} The second player of the match*/
       this.playerTwo = null;
+   }
+
+   /**
+    * Sets the match id of the match info
+    * @param {String} matchID The UUID for the match
+    * @returns {MatchInfo} The object builder
+    */
+   setMatchID(matchID){
+      this.matchID = matchID;
+      return this;
    }
 
    /**

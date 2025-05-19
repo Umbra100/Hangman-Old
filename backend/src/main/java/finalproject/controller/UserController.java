@@ -3,7 +3,7 @@ package finalproject.controller;
 import java.util.ArrayList;
 import java.util.UUID;
 
-import finalproject.model.User;
+import finalproject.model.gameRelated.User;
 
 public class UserController {
    private ArrayList<User> users;

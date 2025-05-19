@@ -10,9 +10,9 @@ import BackButton from './generic/BackButton';
 
 import { WordRequest } from '../model/packets/ExtendedRequestPackets'
 import { WordResponse } from '../model/packets/ExtendedResponsePackets';
-import MatchBreakdown from '../model/MatchBreakdown';
-import MatchInfo from '../model/MatchInfo';
-import MatchSettings from '../model/MatchSettings';
+import MatchBreakdown from '../model/gameRelated/MatchBreakdown';
+import MatchInfo from '../model/gameRelated/MatchInfo';
+import MatchSettings from '../model/gameRelated/MatchSettings';
 
 // import matchBreakdown from '../model/samplePackets/matchBreakdown.json'
 

@@ -1,7 +1,7 @@
 import ActionPacket from './baseClasses/ActionPacket';
-import User from '../User';
-import MatchSettings from '../MatchSettings';
-import MatchInfo from '../MatchInfo'
+import User from '../gameRelated/User';
+import MatchSettings from '../gameRelated/MatchSettings';
+import MatchInfo from '../gameRelated/MatchInfo'
 
 /**An action packet that will tell the server to give the client a userID for the sender object */
 export class DefineUserAction extends ActionPacket {
@@ -66,8 +66,6 @@ export class HostMatchAction extends ActionPacket {
 
 /**An action packet that will tell the server to let the client join a match */
 export class JoinMatchAction extends ActionPacket {
-   /**@type {String} The UUID of the match to join*/
-   matchID
    /**@type {MatchInfo} The info of the match to join */
    matchInfo
 
@@ -77,16 +75,6 @@ export class JoinMatchAction extends ActionPacket {
     */
    constructor(sender){
       super('join-match', sender);
-   }
-
-   /**
-    * Sets the id of the match for the request
-    * @param {String} matchID The UUID of the match to join
-    * @returns {JoinMatchAction} The object instance to build the packet
-    */
-   setMatchID  = (matchID) => {
-      this.matchID = matchID;
-      return this;
    }
 
    /**
@@ -100,6 +88,12 @@ export class JoinMatchAction extends ActionPacket {
    }
 }
 
+export class ReadyConfirmAction extends ActionPacket {
+   constructor(sender){
+      super('ready-confirm', sender);
+   }
+}
+
 
 
 /**An packet that sends an acknowledgement notice to the server that a match has ended */
@@ -110,5 +104,39 @@ export class EndAcknowledgementAction extends ActionPacket {
     */
    constructor(sender){
       super('end-acknowledgement', sender);
+   }
+}
+
+export class EndStreamAction extends Action {
+   /**@type {'matchListings' | 'matchUpdates' | 'all'} The data stream to cancel*/
+   targetStream
+
+   /**
+    * Creates a packet meant for cancelling a data stream from the server websocket
+    * @param {User} sender The sender of the packet
+    */
+   constructor(sender){
+      super('end-stream', sender)
+   }
+
+   /**
+    * Sets the target data stream of the packet
+    * @param {'matchListings' | 'matchUpdates' | 'all'} targetStream The data stream to cancel*
+    * @returns 
+    */
+   setTargetStream = (targetStream) => {
+      this.targetStream = targetStream;
+      return this;
+   }
+}
+
+
+export class DeleteUserAction extends ActionPacket {
+   /**
+    * Creates a packet meant for deleting the user data when they exit the game
+    * @param {User} sender The sender of the packet
+    */
+   constructor(sender){
+      super('delete-user', sender);
    }
 }

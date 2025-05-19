@@ -1,7 +1,7 @@
 package finalproject.model.packets.exchanges.multiplayer.joinMatch;
 
-import finalproject.model.MatchInfo;
-import finalproject.model.User;
+import finalproject.model.gameRelated.MatchInfo;
+import finalproject.model.gameRelated.User;
 import finalproject.model.packets.baseClasses.ActionPacket;
 
 public class JoinMatchAction extends ActionPacket {

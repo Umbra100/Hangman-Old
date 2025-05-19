@@ -1,4 +1,4 @@
-package finalproject.model;
+package finalproject.model.gameRelated;
 
 public class MatchBreakdown {
    private String matchType;

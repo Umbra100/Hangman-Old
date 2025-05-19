@@ -1,28 +1,22 @@
-class RequestPacket {
-   /**@type {String} The type of the packet*/
-   type = 'request';
-   /**@type {String} The subject of the packet*/
-   subject;
+import Packet from "./packet";
+
+class RequestPacket extends Packet{
    /**@type {User} The sender of the packet*/
    sender;
 
+   /**
+    * Creates the base data for a request packet
+    * @param {String} subject The subject of the request packet
+    * @param {User} sender The sender in which the packet was sent from
+    */
    constructor(subject, sender){
+      super('request', subject)
       if (this.constructor == RequestPacket) {
          throw new Error("Abstract classes can't be instantiated.");
       }
-      this.subject = subject;
       this.sender = sender;
    }
 
-   /**
-    * Sets the subject of the packet
-    * @param {String} subject The subject of the packet
-    * @returns {RequestPacket} Returns itself to build the object
-    */
-   setSubject(subject){
-      this.subject = subject;
-      return this;
-   }
    /**
     * Sets teh sender of the packet
     * @param {User} sender The sender of the packet

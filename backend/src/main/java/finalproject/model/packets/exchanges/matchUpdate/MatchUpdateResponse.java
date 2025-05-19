@@ -1,7 +1,7 @@
 package finalproject.model.packets.exchanges.matchUpdate;
 
-import finalproject.model.MatchInfo;
-import finalproject.model.PlayerStatus;
+import finalproject.model.gameRelated.MatchInfo;
+import finalproject.model.gameRelated.PlayerStatus;
 import finalproject.model.packets.baseClasses.ResponsePacket;
 
 public class MatchUpdateResponse extends ResponsePacket {

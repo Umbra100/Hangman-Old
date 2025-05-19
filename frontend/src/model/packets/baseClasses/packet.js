@@ -3,34 +3,37 @@ class Packet {
    type;
    /**@type {String} The subject of the packet*/
    subject
-   /**@type {User} The sender of the packet*/
-   sender
 
-   constructor(type, subject, sender){
+   /**
+    * Creates the base data for a given packet
+    * @param {String} type The type of the packet
+    * @param {String} subject The subject the packet relates to
+    */
+   constructor(type, subject){
       if (this.constructor == ActionPacket) {
          throw new Error("Abstract classes can't be instantiated.");
       }
       this.type = type;
       this.subject = subject;
-      this.sender = sender;
+   }
+
+   /**
+    * Sets the type of the packet
+    * @param {String} type The type of the packet
+    * @returns {Packet} Returns builder object
+    */
+   setType = (type) => {
+      this.type = type;
+      return this;
    }
 
    /**
     * Sets the subject of the packet
     * @param {String} subject The subject of the packet
-    * @returns {ActionPacket} Returns itself to build the object
+    * @returns {Packet} Returns builder object
     */
-   setSubject(subject){
+   setSubject = (subject) => {
       this.subject = subject;
-      return this;
-   }
-   /**
-    * Sets teh sender of the packet
-    * @param {User} sender The sender of the packet
-    * @returns {ActionPacket} Returns itself to build the object
-    */
-   setSender(sender){
-      this.sender = sender;
       return this;
    }
 }

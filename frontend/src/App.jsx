@@ -7,7 +7,7 @@ import MatchesView from "./view/MatchesView"
 import SingleplayerView from "./view/SingleplayerView"
 import EndingView from "./view/EndingView"
 
-import User from "./model/User"
+import User from "./model/gameRelated/User"
 
 import AlertInterface from "./view/generic/AlertInterface"
 import PromptInterface from "./view/generic/PromptInterface"

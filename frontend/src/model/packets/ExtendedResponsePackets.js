@@ -1,7 +1,8 @@
 import ResponsePacket from './baseClasses/ResponsePacket';
-import MatchInfo from '../MatchInfo';
-import MatchSettings from '../MatchSettings'
-import User from '../User';
+import MatchInfo from '../gameRelated/MatchInfo';
+import MatchSettings from '../gameRelated/MatchSettings'
+import User from '../gameRelated/User';
+import PlayerStatus from '../gameRelated/PlayerStatus';
 
 /**A wrapper class that contains the response from the server for the hangman word */
 export class WordResponse extends ResponsePacket {
@@ -31,6 +32,12 @@ export class JoinMatchResponse extends ResponsePacket {
       super();
       this.matchID = "";
       this.matchInfo = null;
+   }
+}
+
+export class ReadyConfirmResponse extends ResponsePacket {
+   constructor(){
+      super('ready-confirm');
    }
 }
 
@@ -94,8 +101,6 @@ export class MatchListing {
 
 /**A wrapper class that contains updated information of the ongoing match */
 export class MatchUpdateResponse extends ResponsePacket {
-   /**@type {String} The UUID for the match */
-   matchID
    /**@type {MatchInfo} The info for the match*/
    matchInfo
    /**@type {PlayerStatus} The status of player one*/
@@ -106,29 +111,29 @@ export class MatchUpdateResponse extends ResponsePacket {
    /**Creates an empty match update response. Requires the buildFromJSON method to get data from the JSON response string */
    constructor(){
       super();
-      this.matchID = "";
       this.matchInfo = null;
       this.playerOneStatus = null;
       this.playerTwoStatus = null;
    }
 }
 
-/**A wrapper class containing a players status and activity */
-export class PlayerStatus {
-   /**@type {User} The user this information is tied to*/
-   player
-   /**@type {String[]} The letters that were guessed by this user*/
-   lettersGuessed
-   /**@type {Integer} The amount of hints used by the user*/
-   hintsUsed
-   /**@type {Boolean} Whether the user has guess the word*/
-   guessedWord
+export class RematchResponse extends ResponsePacket {
+   /**@type {'requested' | 'rejected' | 'accepted'} The status of the rematch exchange*/
+   status
 
-   /**Creates a wrapper class containing a players status and activity */
+   /**Creates a rematch response with default properties */
    constructor(){
-      this.player = null;
-      this.lettersGuessed = [];
-      this.hintsUsed = 0;
-      this.guessedWord = false;
+      super('rematch');
+      this.status = 'requested'; 
+   }
+
+   /**
+    * Sets the status of the rematch exchange
+    * @param {'requested' | 'rejected' | 'accepted'} status The status of the rematch exchange
+    * @returns 
+    */
+   setStatus = (status) => {
+      this.status = status;
+      return this;
    }
 }

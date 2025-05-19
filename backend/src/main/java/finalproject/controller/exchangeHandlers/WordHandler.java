@@ -5,9 +5,8 @@ import io.javalin.http.Context;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import finalproject.model.WordData;
-
 import finalproject.controller.IOController;
+import finalproject.model.gameRelated.WordData;
 import finalproject.model.packets.exchanges.singleplayer.word.WordRequest;
 import finalproject.model.packets.exchanges.singleplayer.word.WordResponse;
 

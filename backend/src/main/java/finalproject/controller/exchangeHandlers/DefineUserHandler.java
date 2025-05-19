@@ -1,8 +1,7 @@
 package finalproject.controller.exchangeHandlers;
 
 import finalproject.controller.UserController;
-import finalproject.model.User;
-
+import finalproject.model.gameRelated.User;
 import finalproject.model.packets.exchanges.defineUser.DefineUserAction;
 import finalproject.model.packets.exchanges.defineUser.DefineUserResponse;
 import io.javalin.http.Context;
