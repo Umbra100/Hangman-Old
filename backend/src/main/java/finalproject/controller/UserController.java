@@ -31,7 +31,6 @@ public class UserController {
          addUser(user);
       }
 
-      System.out.println(users.toString());
       return user;
    }
 

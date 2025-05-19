@@ -1,6 +1,6 @@
 package finalproject.model.packets.baseClasses;
 
-public abstract class Packet {
+public class Packet {
    private String type;
    private String subject;
 
@@ -17,7 +17,7 @@ public abstract class Packet {
    public String getType() {
       return type;
    }
-   protected void setType(String type) {
+   public void setType(String type) {
       this.type = type;
    }
 

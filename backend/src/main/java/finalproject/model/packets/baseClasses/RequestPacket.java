@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import finalproject.model.User;
 
-public abstract class RequestPacket extends Packet {
+public class RequestPacket extends Packet {
    @JsonProperty("sender")
    private User sender;
 

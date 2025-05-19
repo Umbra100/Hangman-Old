@@ -2,7 +2,7 @@ package finalproject.model.packets.baseClasses;
 
 import finalproject.model.User;
 
-public abstract class ActionPacket extends Packet {
+public class ActionPacket extends Packet {
    private User sender;
 
    public ActionPacket(String subject, User sender){

@@ -1,25 +1,27 @@
 package finalproject.controller;
-import finalproject.controller.UserController.IDType;
+
+import finalproject.model.packets.baseClasses.ActionPacket;
+import finalproject.model.packets.baseClasses.Packet;
+import finalproject.model.packets.baseClasses.RequestPacket;
 
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 import io.javalin.http.staticfiles.Location;
 
-import finalproject.model.User;
-import finalproject.model.packets.*;
-import finalproject.model.packets.exchanges.defineUser.DefineUserAction;
-import finalproject.model.packets.exchanges.defineUser.DefineUserResponse;
+import finalproject.controller.exchangeHandlers.*;
 
-import java.util.UUID;
 public class WebController {
    Controller app;
    UserController userController;
-
    Javalin webApp;
+
+   DefineUserHandler defineUserHandler;
 
    public WebController(Controller app){
       this.app = app;
       this.userController = this.app.getUserController();
+
+      this.defineUserHandler = new DefineUserHandler(userController);
 
       System.out.println("Starting Javalin App...");
       this.webApp = Javalin.create(config -> {
@@ -36,28 +38,33 @@ public class WebController {
 
    private void createListeners(){
       webApp.post("/", (ctx) -> {
-
+         Packet packet = ctx.bodyAsClass(Packet.class);
+         if (packet.getType().equals("action")){
+            handleActionPacket(ctx, (ActionPacket) packet);
+         } else {
+            handleRequestPacket(ctx);
+         }
       });
-      
    }
 
-   private void closeUserEvent(Context ctx){
-      UUID browserID = UUID.fromString(ctx.body());
-      User targetUser = userController.getUser(browserID, IDType.BROWSER);
-      
-      userController.removeUser(targetUser);
+   private void handleActionPacket(Context ctx, ActionPacket packet){
+      System.out.println(packet);
+      // ActionPacket packet = ctx.bodyAsClass(ActionPacket.class);
+      // switch (packet.getSubject()){
+      //    case "define-user":
+      //       break;
+      //    default:
+      //       ctx.status(422);
+      //       break;
+      // }
    }
 
-   private void defineUserEvent(Context ctx){
-      DefineUserAction action = ctx.bodyAsClass(DefineUserAction.class);
-      if (action.getSubject().equals("define-user")){
-         User newUser = userController.createUser(action.getUsername(), action.getBrowserID());
-         DefineUserResponse response = new DefineUserResponse()
-            .setUserInfo(newUser);
-
-         ctx.json(response);
-      } else {
-         ctx.status(422);
+   private void handleRequestPacket(Context ctx){
+      RequestPacket packet = ctx.bodyAsClass(RequestPacket.class);
+      switch (packet.getSubject()){
+         default:
+            ctx.status(422);
+            break;
       }
    }
 }
