@@ -8,6 +8,8 @@ import io.javalin.Javalin;
 import io.javalin.http.Context;
 import io.javalin.http.staticfiles.Location;
 
+import javax.swing.Action;
+
 import finalproject.controller.exchangeHandlers.*;
 
 public class WebController {
@@ -40,23 +42,22 @@ public class WebController {
       webApp.post("/", (ctx) -> {
          Packet packet = ctx.bodyAsClass(Packet.class);
          if (packet.getType().equals("action")){
-            handleActionPacket(ctx, (ActionPacket) packet);
+            handleActionPacket(ctx, packet);
          } else {
             handleRequestPacket(ctx);
          }
       });
    }
 
-   private void handleActionPacket(Context ctx, ActionPacket packet){
-      System.out.println(packet);
-      // ActionPacket packet = ctx.bodyAsClass(ActionPacket.class);
-      // switch (packet.getSubject()){
-      //    case "define-user":
-      //       break;
-      //    default:
-      //       ctx.status(422);
-      //       break;
-      // }
+   private void handleActionPacket(Context ctx, Packet packet){
+      switch (packet.getSubject()){
+         case "define-user":
+            defineUserHandler.handleAction(ctx);
+            break;
+         default:
+            ctx.status(422);
+            break;
+      }
    }
 
    private void handleRequestPacket(Context ctx){

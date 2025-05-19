@@ -1,10 +1,16 @@
 package finalproject.model.packets.baseClasses;
 
 import finalproject.model.User;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class ActionPacket extends Packet {
    private User sender;
 
+   public ActionPacket(){
+      super("action", "");
+      this.sender = null;
+   }
    public ActionPacket(String subject, User sender){
       super("action", subject);
       this.sender = sender;

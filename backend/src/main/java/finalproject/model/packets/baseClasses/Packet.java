@@ -1,8 +1,16 @@
 package finalproject.model.packets.baseClasses;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Packet {
    private String type;
    private String subject;
+
+   public Packet(){
+      this.type = "";
+      this.subject = "";
+   }
 
    /**
     * Creates a base packet with a packet type and subject

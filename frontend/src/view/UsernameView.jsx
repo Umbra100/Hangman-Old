@@ -1,8 +1,8 @@
 import * as styles from '../styling/views/UsernameView.module.css'
 import ColorScheme from '../model/ColorScheme';
-import { TransitionContext, SenderContext, URLContext } from '../App';
+import { TransitionContext, SenderContext } from '../App';
 import { AlertContext } from './generic/AlertInterface';
-import { useContext, useState, useRef } from 'react';
+import { useContext, useRef } from 'react';
 
 import { DefineUserAction } from '../model/packets/ExtendedActionPackets';
 import { DefineUserResponse } from '../model/packets/ExtendedResponsePackets';
@@ -42,10 +42,6 @@ const UsernameView = () => {
          })
       
       //todo - Add define user handling
-      // /**@type {DefineUserResponse} */
-      // const userData = await sendPOSTRequest(url + '/define-user', packet)
-      //    .catch(() => console.log('Unable to define user credentials'));
-
       if (userData !== undefined){
          clientUser.setUserID(userData.userInfo.userID)
          clientUser.setUsername(userData.userInfo.username);

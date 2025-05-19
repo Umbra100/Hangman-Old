@@ -14,7 +14,8 @@ public class DefineUserHandler {
       this.userController = userController;
    }
 
-   public void handleAction(Context ctx, DefineUserAction packet){
+   public void handleAction(Context ctx){
+      DefineUserAction packet = ctx.bodyAsClass(DefineUserAction.class);
       User newUser = userController.createUser(packet.getUsername(), packet.getBrowserID());
       DefineUserResponse response = new DefineUserResponse()
          .setUserInfo(newUser);
@@ -22,25 +23,3 @@ public class DefineUserHandler {
       ctx.json(response);
    }
 }
-
-
-
-   // private void closeUserEvent(Context ctx){
-   //    UUID browserID = UUID.fromString(ctx.body());
-   //    User targetUser = userController.getUser(browserID, IDType.BROWSER);
-      
-   //    userController.removeUser(targetUser);
-   // }
-
-   // private void defineUserEvent(Context ctx){
-   //    DefineUserAction action = ctx.bodyAsClass(DefineUserAction.class);
-   //    if (action.getSubject().equals("define-user")){
-   //       User newUser = userController.createUser(action.getUsername(), action.getBrowserID());
-   //       DefineUserResponse response = new DefineUserResponse()
-   //          .setUserInfo(newUser);
-
-   //       ctx.json(response);
-   //    } else {
-   //       ctx.status(422);
-   //    }
-   // }

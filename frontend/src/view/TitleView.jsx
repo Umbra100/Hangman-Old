@@ -1,6 +1,6 @@
 import * as styles from '../styling/views/TitleView.module.css'
 import ColorScheme from '../model/ColorScheme';
-import { TransitionContext } from '../App';
+import { TransitionContext, SenderContext } from '../App';
 import { useContext } from 'react';
 import { wait } from '../controller/Utilites';
 
@@ -17,6 +17,9 @@ import ChoiceButton from './titleView/ChoiceButton';
  */
 const TitleView = () => {
    const transitions = useContext(TransitionContext);
+   const clientUser = useContext(SenderContext);
+
+   console.log(clientUser);
    return (
       (
          <>
