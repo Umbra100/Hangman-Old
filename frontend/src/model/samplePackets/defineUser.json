@@ -1,0 +1,9 @@
+{
+   "type": "response",
+   "subject": "define-user",
+   "userInfo": {
+      "username": "SampleUsername",
+      "userID": "d829a776-3ecf-4987-84a6-7ce7f7eaf0db",
+      "browserID": "6b938532-0ccf-46e0-b472-a05148c04aa0"
+   }
+}

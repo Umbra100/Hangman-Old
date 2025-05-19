@@ -18,8 +18,6 @@ import ChoiceButton from './titleView/ChoiceButton';
 const TitleView = () => {
    const transitions = useContext(TransitionContext);
    const clientUser = useContext(SenderContext);
-
-   console.log(clientUser);
    return (
       (
          <>

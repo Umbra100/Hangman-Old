@@ -48,25 +48,25 @@ const GameSettingsView = ({ gameType }) => {
             
 
          /**@type {WordResponse} */
-         // const wordData = await serverController.sendPacket(packet)
-         //    .catch((rej) => {
-         //       console.log(rej);
-         //       alertHandler.error("Could not connect to server.");
-         //    })
+         const wordData = await serverController.sendPacket(packet)
+            .catch((rej) => {
+               console.log(rej);
+               alertHandler.error("Could not connect to server.");
+            })
          
-         // const matchBreakdown = new MatchBreakdown()
-         //    .setType('singleplayer')
-         //    .setMatchInfo(new MatchInfo()
-         //       .setStatus('ongoing')
-         //       .setWord(wordData.word)
-         //       .setHints(wordData.hints)
-         //       .setPlayerOne(sender)
-         //       .setPlayerTwo(null))
-         //    .setMatchSettings(new MatchSettings()
-         //       .setMaxPlayers(2)
-         //       .setDifficulty(difficultyInput.current)
-         //       .setNumberOfChances(chancesInput.current)
-         //       .setNumberOfHints(hintsInput.current));
+         const matchBreakdown = new MatchBreakdown()
+            .setType('singleplayer')
+            .setMatchInfo(new MatchInfo()
+               .setStatus('ongoing')
+               .setWord(wordData.word)
+               .setHints(wordData.hints)
+               .setPlayerOne(sender)
+               .setPlayerTwo(null))
+            .setMatchSettings(new MatchSettings()
+               .setMaxPlayers(2)
+               .setDifficulty(difficultyInput.current)
+               .setNumberOfChances(chancesInput.current)
+               .setNumberOfHints(hintsInput.current));
          
          transitions.fade('SingleplayerView', {matchBreakdown});
       } else {

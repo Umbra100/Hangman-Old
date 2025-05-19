@@ -39,7 +39,7 @@ export class WordRequest extends RequestPacket {
 
 }
 
-export class RematchRequest extends RematchRequest {
+export class RematchRequest extends RequestPacket {
    /**@type {Boolean} Whether the user wants a rematch or not*/
    wantsRematch
 

@@ -107,7 +107,7 @@ export class EndAcknowledgementAction extends ActionPacket {
    }
 }
 
-export class EndStreamAction extends Action {
+export class EndStreamAction extends ActionPacket {
    /**@type {'matchListings' | 'matchUpdates' | 'all'} The data stream to cancel*/
    targetStream
 

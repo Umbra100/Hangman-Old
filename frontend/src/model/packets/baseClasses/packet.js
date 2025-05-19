@@ -10,9 +10,6 @@ class Packet {
     * @param {String} subject The subject the packet relates to
     */
    constructor(type, subject){
-      if (this.constructor == ActionPacket) {
-         throw new Error("Abstract classes can't be instantiated.");
-      }
       this.type = type;
       this.subject = subject;
    }

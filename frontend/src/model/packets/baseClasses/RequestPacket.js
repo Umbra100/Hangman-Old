@@ -1,4 +1,4 @@
-import Packet from "./packet";
+import Packet from "./Packet";
 
 class RequestPacket extends Packet{
    /**@type {User} The sender of the packet*/

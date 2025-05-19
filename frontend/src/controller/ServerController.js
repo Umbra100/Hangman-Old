@@ -1,7 +1,12 @@
 import { sendPOSTRequest } from "./Utilites";
 import AppConfig from "./AppConfig";
+
 import Packet from "../model/packets/baseClasses/packet";
+import ActionPacket from "../model/packets/baseClasses/ActionPacket";
 import ResponsePacket from "../model/packets/baseClasses/ResponsePacket";
+import RequestPacket from "../model/packets/baseClasses/ResponsePacket";
+
+import SamplePackets from "../model/samplePackets/SamplePackets";
 
 class ServerController {
    #url
@@ -23,9 +28,37 @@ class ServerController {
    sendPacket = async (packet) => {
       //todo - Account for websocket await response
       if (AppConfig.IS_DEVELOPER_MODE_ENABLED){
-         
+         if (packet.type == 'action'){
+            return this.#handleActionPacketSampling(packet);
+         } else {
+            return this.#handleRequestPacketSampling(packet);
+         }
       } else {
          return await sendPOSTRequest(this.#url, packet);
+      }
+   }
+
+   /**
+    * Handles actions packets by responding with a sample packet
+    * @param {ActionPacket} packet The packet to handle
+    * @returns {ResponsePacket}
+    */
+   #handleActionPacketSampling = (packet) => {
+      switch (packet.subject){
+         case 'define-user':
+            return SamplePackets.defineUser;
+      }
+   }
+
+   /**
+    * Handles request packets by responding with a sample packet
+    * @param {RequestPacket} packet The packet to handle
+    * @returns {ResponsePacket}
+    */
+   #handleRequestPacketSampling = (packet) => {
+      switch (packet.subject){
+         case 'receive-word':
+            return SamplePackets.receiveWord;
       }
    }
 }

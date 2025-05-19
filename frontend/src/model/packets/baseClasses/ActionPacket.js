@@ -1,5 +1,5 @@
 import User from "../../gameRelated/User";
-import Packet from "./packet";
+import Packet from "./Packet";
 
 class ActionPacket extends Packet {
    /**@type {User} The sender of the packet*/

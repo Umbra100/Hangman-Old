@@ -1,4 +1,4 @@
-import Packet from "./packet";
+import Packet from "./Packet";
 class ResponsePacket extends Packet {
    /**@type {WSResponse} The websocket notation object of the packet*/
    wsResponse
