@@ -7,11 +7,14 @@ import User from '../User';
 export class WordResponse extends ResponsePacket {
    /**@type {String} The word that was given by the server*/
    word
+   /**@type {String[]} The hints associated with the word*/
+   hints
 
    /**Creates an empty word response. Requires the buildFromJSON method to get data from the JSON response string */
    constructor(){
       super();
       this.word = "";
+      this.hints = [];
    }
 }
 

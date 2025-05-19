@@ -1,14 +1,20 @@
 import * as styles from '../styling/views/GameSettingsView.module.css'
 import ColorScheme from '../model/ColorScheme';
-import { TransitionContext } from '../App';
-import { useState, useContext } from 'react';
+import { TransitionContext, ServerControllerContext, SenderContext } from '../App';
+import { useState, useContext, useRef } from 'react';
 
 import InputSlider, { SliderSegment } from './gameSettingsView/InputSlider';
 import Hangman, { HangmanStand } from './generic/Hangman';
 import Word from './generic/Word';
 import BackButton from './generic/BackButton';
 
-import matchBreakdown from '../model/samplePackets/matchBreakdown.json'
+import { WordRequest } from '../model/packets/ExtendedRequestPackets'
+import { WordResponse } from '../model/packets/ExtendedResponsePackets';
+import MatchBreakdown from '../model/MatchBreakdown';
+import MatchInfo from '../model/MatchInfo';
+import MatchSettings from '../model/MatchSettings';
+
+// import matchBreakdown from '../model/samplePackets/matchBreakdown.json'
 
 /**
  * The settings screen to choose how you want to play
@@ -20,13 +26,48 @@ import matchBreakdown from '../model/samplePackets/matchBreakdown.json'
  */
 const GameSettingsView = ({ gameType }) => {
    const transitions = useContext(TransitionContext);
+   const serverController = useContext(ServerControllerContext);
+   const sender = useContext(SenderContext);
+
    const [hangmanStage, setHangmanStage] = useState(6);
 
-   const onStartButtonClick = (event) => {
+   const difficultyInput = useRef('medium');
+   const hintsInput = useRef(2);
+   const chancesInput = useRef(6);
+
+   const onStartButtonClick = async (event) => {
       event.preventDefault();
       //todo - Build match object with settings and what not
       if (gameType == 'singleplayer'){
          //todo - Add word request as beforeAction
+
+         const packet = new WordRequest(sender)
+            .setDifficulty(difficultyInput.current);
+         
+            console.log(hintsInput.current);
+            
+
+         /**@type {WordResponse} */
+         // const wordData = await serverController.sendPacket(packet)
+         //    .catch((rej) => {
+         //       console.log(rej);
+         //       alertHandler.error("Could not connect to server.");
+         //    })
+         
+         // const matchBreakdown = new MatchBreakdown()
+         //    .setType('singleplayer')
+         //    .setMatchInfo(new MatchInfo()
+         //       .setStatus('ongoing')
+         //       .setWord(wordData.word)
+         //       .setHints(wordData.hints)
+         //       .setPlayerOne(sender)
+         //       .setPlayerTwo(null))
+         //    .setMatchSettings(new MatchSettings()
+         //       .setMaxPlayers(2)
+         //       .setDifficulty(difficultyInput.current)
+         //       .setNumberOfChances(chancesInput.current)
+         //       .setNumberOfHints(hintsInput.current));
+         
          transitions.fade('SingleplayerView', {matchBreakdown});
       } else {
          //todo - Add multiplayer transition
@@ -66,17 +107,17 @@ const GameSettingsView = ({ gameType }) => {
                   new SliderSegment('E', 'easy'),
                   new SliderSegment('M', 'medium'),
                   new SliderSegment('H', 'hard')
-               ]}/>
+               ]} onChange = {(difficulty) => {difficultyInput.current = difficulty;}} returnType = 'customValue'/>
                <InputSlider className = {styles.settingSlider} id = 'hints' labelText = 'Hints' segments = {[
                   new SliderSegment('0', 0),
                   new SliderSegment('1', 1),
                   new SliderSegment('2', 2),
                   new SliderSegment('3', 3)
-               ]}/>
+               ]} onChance = {(hints) => {console.log(hints);}} returnType = 'customValue'/>
                <InputSlider className = {styles.settingSlider} id = 'chances' labelText = 'Chances' segments = {[
                   new SliderSegment('6', 6),
                   new SliderSegment('9', 9)
-               ]} onChange = {setHangmanStage} returnType = 'customValue'/>
+               ]} onChange = {(chances) => {chancesInput.current = chances; setHangmanStage(chances);}} returnType = 'customValue'/>
             </div>
             <button id = {styles.startButton} onClick = {onStartButtonClick}>{(
                gameType == 'singleplayer'

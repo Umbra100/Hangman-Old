@@ -50,7 +50,7 @@ class MatchInfo {
     * @returns {MatchInfo} Itself for the builder
     */
    setPlayerOne(user){
-      this.user = user;
+      this.playerOne = user;
       return this;
    }
 
@@ -60,7 +60,7 @@ class MatchInfo {
     * @returns {MatchInfo} Itself for the builder
     */
    setPlayerTwo(user){
-      this.user = user;
+      this.playerTwo = user;
       return this;
    }
 }

@@ -39,7 +39,7 @@ const UsernameView = () => {
          .catch((rej) => {
             console.log(rej);
             alertHandler.error("Could not connect to server.");
-         })
+         });
       
       //todo - Add define user handling
       if (userData !== undefined){

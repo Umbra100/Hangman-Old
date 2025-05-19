@@ -1,14 +1,10 @@
 package finalproject.controller.web;
 
-import finalproject.model.packets.baseClasses.ActionPacket;
 import finalproject.model.packets.baseClasses.Packet;
-import finalproject.model.packets.baseClasses.RequestPacket;
 
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 import io.javalin.http.staticfiles.Location;
-
-import javax.swing.Action;
 
 import finalproject.controller.Controller;
 import finalproject.controller.UserController;
@@ -20,12 +16,14 @@ public class WebController {
    Javalin webApp;
 
    DefineUserHandler defineUserHandler;
+   WordHandler wordHandler;
 
    public WebController(Controller app){
       this.app = app;
       this.userController = this.app.getUserController();
 
       this.defineUserHandler = new DefineUserHandler(userController);
+      this.wordHandler = new WordHandler();
 
       System.out.println("Starting Javalin App...");
       this.webApp = Javalin.create(config -> {
@@ -46,7 +44,7 @@ public class WebController {
          if (packet.getType().equals("action")){
             handleActionPacket(ctx, packet);
          } else {
-            handleRequestPacket(ctx);
+            handleRequestPacket(ctx, packet);
          }
       });
    }
@@ -62,9 +60,11 @@ public class WebController {
       }
    }
 
-   private void handleRequestPacket(Context ctx){
-      RequestPacket packet = ctx.bodyAsClass(RequestPacket.class);
+   private void handleRequestPacket(Context ctx, Packet packet){
       switch (packet.getSubject()){
+         case "receive-word":
+            wordHandler.handleRequestPacket(ctx);
+            break;
          default:
             ctx.status(422);
             break;

@@ -7,6 +7,11 @@ import finalproject.model.packets.baseClasses.RequestPacket;
 
 public class WordRequest extends RequestPacket {
    private String difficulty;
+
+   public WordRequest(){
+      super("receive-word", null);
+      this.difficulty = "";
+   }
    public WordRequest(User sender){
       super("receive-word", sender);
       this.difficulty = "";

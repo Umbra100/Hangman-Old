@@ -7,6 +7,12 @@ public class User {
    private UUID userID;
    private UUID browserID;
 
+   public User(){
+      this.username = "";
+      this.userID = null;
+      this.browserID = null;
+   }
+
    public User(String username, UUID userID, UUID browserID){
       this.username = username;
       this.userID = userID;

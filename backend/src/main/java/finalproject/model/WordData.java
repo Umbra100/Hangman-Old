@@ -29,4 +29,16 @@ public class WordData{
    public void setHints(String[] hints) {
       this.hints = hints;
    }
+
+   @Override
+   public String toString() {
+      String result = "";
+      result += "{ \"word\":\"" + word + "\", \"hints\": [";
+      for (String hint : hints){
+         result += "\"" + hint + "\",";
+      }
+      result += "]}";
+
+      return result;
+   }
 }

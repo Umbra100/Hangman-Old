@@ -13,7 +13,6 @@ public class Controller {
    }
 
    public void start(){
-      
    }
 
    public UserController getUserController(){
