@@ -1,0 +1,79 @@
+* {
+   color: rgb(31, 31, 31);
+}
+
+/* The styling for the main heading */
+#usernameLabel {
+   font-family: "Courier New", Courier, monospace;
+   font-weight: bold;
+   font-size: 3vw;
+   text-align: center;
+
+   width: 100%;
+   
+   margin: auto;
+   display: block;
+}
+
+/* Styling for the text area that the user inputs into */
+#usernameInput {
+   font: "Verdana", Courier, monospace;
+   font-size: 1.6vw;
+
+   border: 0.1vw solid rgb(138, 138, 138);
+   border-radius: 0.2vw;
+
+   width: 50%;
+
+   resize: none;
+   margin: auto;
+   display: block;
+}
+
+/* Styling for the play button */
+#playButton {
+   font: "Verdana", Courier, monospace;
+   font-size: 2vw;
+
+   background-color: rgb(239, 239, 239);
+   border: 0.1vw solid rgb(31, 31, 31);
+   border-radius: 0.2vw;
+
+   display: block;
+   width: 9vw;
+   height: 8vh;
+
+   margin: auto;
+   cursor: pointer;
+   transition: background-color 0.2s;
+}
+#playButton:hover {
+   background-color: rgb(232, 232, 232);
+}
+
+/* Styling for the container that holds the header, username input and play button */
+#mainContainer {
+   width: 100%;
+   top: 40%;
+   position: absolute;
+   
+   transform: translateY(-50%);
+}
+
+/* Styling for the background graphics */
+.backgroundGraphic {
+   width: 35vw;
+   height: 35vw;
+   position: absolute;
+   top: -1vh;
+}
+.backgroundGraphic > path {
+   opacity: 1;
+   transition: 0.4s;
+}
+.backgroundGraphic > path:hover {
+   opacity: 0.5;
+   bottom: 5vw;
+   right: 4vw;
+}
+

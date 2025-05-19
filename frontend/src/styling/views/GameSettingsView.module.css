@@ -1,0 +1,206 @@
+/* Positioning for the hangman graphic */
+#hangman {
+   position: absolute;
+   top: 5vw;
+   right: 4vw;
+
+   width: 32vw;
+   height: 34vw;
+
+   z-index: 3;
+   transition: scale 0.2s;
+}
+#hangman > g {
+   transform-origin: 27.5% 20%;
+}
+#hangman:hover {
+   scale: 1.1;
+}
+
+/* Positioning for the title text */
+#title {
+   position: absolute;
+   top: 25vh;
+   left: 10vw;
+   scale: 1.2;
+   z-index: 4;
+}
+#title > span {
+   float: left;
+}
+
+/* Styling for the screen label in the top right corner */
+#screenLabel {
+   font-family: Verdana, Geneva, Tahoma, sans-serif;
+   font-size: 1.5vw;
+   color: rgb(117, 117, 117);
+   opacity: 0.3;
+
+   position: absolute;
+   top: 0.5vh;
+   right: 1vw;
+
+   user-select: none;
+   z-index: 3;
+   transition: opacity 0.3s;
+}
+#screenLabel:hover {
+   opacity: 1;
+}
+
+/* Styling for the input slider and its track */
+.inputSlider {
+   width: 100%;
+   height: 0.9vh;
+
+   background-color: rgb(232, 232, 232);
+   border: 0.05vw solid rgb(133, 133, 133);
+   border-radius: 5vw;
+
+   float: right;
+   appearance: none;
+}
+/* Styling for the input sliders' thumb (selecting circle) */
+.inputSlider::-webkit-slider-thumb {
+   width: 1.1vw;
+   height: 1.1vw;
+
+   background-color: rgb(56, 56, 56);
+   border-radius: 10vw;
+
+   transition: background-color 0.2s, box-shadow 0.3s;
+   cursor: pointer;
+   appearance: none;
+}
+/* Adds the selecting animations */
+.inputSlider::-webkit-slider-thumb:hover {
+   background-color: rgb(87, 87, 87);
+   box-shadow: 0 0 0 0.8vw rgba(87, 87, 87, .1)
+}
+.inputSlider:active::-webkit-slider-thumb {
+   box-shadow: 0 0 0 1vw rgba(87, 87, 87, .2)
+}
+/* Styling for the segments below the slider */
+.sliderSegment {
+   font-family: 'Courier New', Courier, monospace;
+   font-weight: 600;
+   font-size: 2vw;
+   color: rgb(56, 56, 56);
+   text-align: center;
+
+   margin: auto;
+}
+/* Styling for the separators between the segments below the input slider */
+.sliderSeparator {
+   width: 0.1vw;
+   height: 2vh;
+   display: block;
+
+   background-color: rgb(107, 107, 107);
+   border-radius: 1vw;
+}
+/* Position constraints for the slider segments */
+.segmentTable {
+   width: 100%;
+}
+.segmentTable > tbody {
+   width: 100%
+}
+.segmentTable > tbody > tr {
+   width: 100%;
+   user-select: none;
+}
+/* Styling for the label text to the right of the input slider */
+.sliderLabelText {
+   font-family: "Courier New", Courier, monospace;
+   font-weight: 600;
+   font-size: 2vw;
+   color: rgb(56, 56, 56);
+
+   position: relative;
+   left: calc(100% + 1vw);
+   top: 2.9vh;
+   float: left;
+}
+/* Positioning for the container that holds the multiple sliders in the screen */
+#settingsSliders {
+   position: relative;
+   width: 40vw;
+   bottom: 3vh;
+   left: 2.4vw;
+   z-index: 4;
+}
+/* Adds positioning and an animation to the individual setting sliders */
+.settingSlider {
+   margin-bottom: 3vh;
+   transition: scale 0.3s;
+}
+.settingSlider:hover {
+   scale: 1.1;
+}
+
+/* Styling for the start button below the hangman */
+#startButton {
+   font: Verdana, Courier, monospace;
+   font-size: 2.6vw;
+
+   padding-right: 1.2vw;
+   padding-left: 1.2vw;
+
+   position: absolute;
+   width: fit-content;
+   height: 5vw;
+   bottom: 19vh;
+   right: 22.63vw;
+
+   background-color: rgb(158, 189, 255);
+   border: 0.1vw solid rgb(56, 56, 56);
+   border-radius: 0.2vw;
+
+   cursor: pointer;
+   user-select: none;
+   z-index: 4;
+   transition: 
+      background-color 0.2s, 
+      scale 0.2s,
+      border-radius 0.2s
+   ;
+}
+#startButton:hover {
+   background-color: rgb(194, 213, 254);
+   scale: 1.2;
+   border-radius: 0.3vw;;
+}
+
+/* Positioning for the container of all interactive elements */
+#settingsForm {
+   position: absolute;
+   width: 100%;
+   bottom: 0;
+   left: 0;
+}
+
+/* Positioning for the background graphics */
+.backgroundGraphic {
+   width: 35vw;
+   height: 35vw;
+   position: absolute;
+}
+.backgroundGraphic > path {
+   opacity: 1;
+   transition: opacity 0.4s;
+}
+.backgroundGraphic > path:hover {
+   opacity: 0.5;
+}
+/* Positioning for the top left and bottom right background graphics */
+#bgTop {
+   left: 0;
+   top: -1vh;
+}
+#bgBottom {
+   right: 0;
+   bottom: 0vh;
+   z-index: 1;
+}
+

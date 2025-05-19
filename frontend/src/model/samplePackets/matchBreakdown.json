@@ -1,0 +1,24 @@
+{
+   "type": "singleplayer",
+   "matchInfo": {
+      "status": "waiting",
+      "word": "protest",
+      "hints": [
+         "To act against something",
+         "When a leader makes a bad decision, people often _____",
+         "\"I went to _____ against my mother for making me go to school\""
+      ],
+      "playerOne": {
+         "username": "Umbra",
+         "userID": "2a6ceb85-04ab-4b20-b405-0da414de2b32",
+         "browserID": "ae8937cf-50f3-4d24-88d4-861fe8ddd862"
+      },
+      "playerTwo": null
+   },
+   "matchSettings": {
+      "maxPlayers": 2,
+      "difficulty": "H",
+      "numberOfChances": 9,
+      "numberOfHints": 2
+   }
+}

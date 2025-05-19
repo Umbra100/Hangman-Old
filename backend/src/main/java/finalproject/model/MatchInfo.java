@@ -1,6 +1,9 @@
 package finalproject.model;
 
+import java.util.UUID;
+
 public class MatchInfo {
+   private UUID matchID;
    private String status;
    private String word;
    private String[] hints;
@@ -8,10 +11,19 @@ public class MatchInfo {
    private User playerTwo;
 
    public MatchInfo(){
+      this.matchID = null;
       this.status = "";
       this.word = "";
       this.playerOne = null;
       this.playerTwo = null;
+   }
+
+   public UUID getMatchID() {
+      return matchID;
+   }
+   public MatchInfo setMatchID(UUID matchID) {
+      this.matchID = matchID;
+      return this;
    }
 
    public String getStatus() {

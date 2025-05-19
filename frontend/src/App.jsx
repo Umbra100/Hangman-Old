@@ -1,18 +1,27 @@
-import { useState, createContext, useEffect } from "react"
-import UsernameScreen from "./view/UsernameScreen"
-import TitleScreen from './view/TitleScreen'
-import GameSettingsScreen from './view/GameSettingsScreen'
-import LoadingScreen from "./view/LoadingScreen"
-import MatchesScreen from "./view/MatchesScreen"
+import { useState, useEffect, createContext } from "react"
+import UsernameView from "./view/UsernameView"
+import TitleView from './view/TitleView'
+import GameSettingsView from './view/GameSettingsView'
+import LoadingView from "./view/LoadingView"
+import MatchesView from "./view/MatchesView"
+import SingleplayerView from "./view/SingleplayerView"
+import EndingView from "./view/EndingView"
 
 import User from "./model/User"
-import { sendPOSTRequest } from "./controller/Utilites"
+
+import AlertInterface from "./view/generic/AlertInterface"
+import PromptInterface from "./view/generic/PromptInterface"
+
+import ServerController from "./controller/ServerController"
 
 const clientUser = new User(null, null, crypto.randomUUID());
 export const SenderContext = createContext(clientUser);
 
 const mainURL = 'http://localhost:8888';
 export const URLContext = createContext(mainURL);
+
+const serverController = new ServerController(mainURL);
+export const ServerControllerContext = createContext(serverController);
 
 /**
  * @typedef {Object} SlidesTracker
@@ -24,6 +33,7 @@ export const URLContext = createContext(mainURL);
  */
 var slides = {slideOne: null, slideTwo: null, slideThree: null};
 var slideOrder = ['slideOne', 'slideTwo', 'slideThree'];
+var fadeStatus = null;
 
 //A class object to keep track of the changing section slide properties for transitions
 class SlideState {
@@ -31,42 +41,44 @@ class SlideState {
    classState
    contentState
    deletionState
-   #setClassState
-   #setContentState
-   #setDeletionState
    constructor(name, classState, contentState, deletionState){
       this.name = name;
       this.classState = classState[0];
       this.contentState = contentState[0];
       this.deletionState = deletionState[0]
-      this.#setClassState = classState[1];
-      this.#setContentState = contentState[1];
-      this.#setDeletionState = deletionState[1];
+      this.setClassState = classState[1];
+      this.setContentState = contentState[1];
+      this.setDeletionState = deletionState[1];
    }
+}
 
-   setClassState = (arg) => this.#setClassState(arg)
-   setContentState = (arg) => this.#setContentState(arg)
-   setDeletionState = (arg) => this.#setDeletionState(arg)
+class FadeState {
+   constructor(state){
+      /**@type {String} */
+      this.value = state[0];
+      /**@type {Function} */
+      this.setValue = state[1];
+   }
 }
 
 //Context object holding all the transition functions for the app
 const transitions = {
    //Transitions to a slide screen by creating a slide animation that moves right
-   slideRight: (to) => {
+   slideRight: (to, specialAttributes = {}) => {
       slides[slideOrder[0]].setContentState(getScreenRender('None'));
       slides[slideOrder[0]].setClassState('slideRight');
 
       slides[slideOrder[1]].setClassState('slideLeft');
       slides[slideOrder[1]].setDeletionState(true);
       
-      slides[slideOrder[2]].setContentState(getScreenRender(to));
+      slides[slideOrder[2]].setContentState(getScreenRender(to, specialAttributes));
       slides[slideOrder[2]].setClassState('slideMiddle');
 
       slideOrder.push(slideOrder.shift());
    },
    //Transitions to a slide screen by creating a slide animation that moves left
-   slideLeft: (to) => {
-      slides[slideOrder[0]].setContentState(getScreenRender(to));
+   slideLeft: (to, specialAttributes = {}) => {
+      slides[slideOrder[0]].setContentState(getScreenRender(to, specialAttributes));
       slides[slideOrder[0]].setClassState('slideMiddle');
 
       slides[slideOrder[1]].setClassState('slideRight');
@@ -75,38 +87,62 @@ const transitions = {
       slides[slideOrder[2]].setClassState('slideLeft');
       
       slideOrder.unshift(slideOrder.pop());
+   },
+
+   fade: async (to, specialAttributes = {}, beforeRender = (() => {})) => {
+
+      fadeStatus.setValue('coverShown');
+      await new Promise((resolve,reject) => {
+         fadeCallback = () => {
+            resolve();
+         }
+      });
+      await beforeRender();
+      slides[slideOrder[1]].setContentState(getScreenRender(to, specialAttributes));
+      
+      fadeStatus.setValue('coverHidden');
+      await new Promise((resolve, reject) => {
+         fadeCallback = () => {
+            resolve();
+         }
+      });
    }
 };
-export const TransitionContext = createContext(transitions);
+var fadeCallback = () => {}
 
 //Creates the screen JSX component based on a string given. This is ued for the transitions
-const getScreenRender = (componentName) => {
+const getScreenRender = (componentName, attributes = {}) => {
    var content = '';
+   var children = '';
+   if (attributes.children !== undefined){
+      children = attributes.children;
+      delete attributes.children;
+   }
+   
    switch(componentName){
       case 'None':
          break;
-      case 'UsernameScreen':
-         content = <UsernameScreen/>;
+      case 'UsernameView':
+         content = <UsernameView {...attributes}>{children}</UsernameView>;
          break;
-      case 'TitleScreen':
-         content = <TitleScreen/>
+      case 'TitleView':
+         content = <TitleView {...attributes}>{children}</TitleView>
          break;
-      case 'GameSettingScreen-Single':
-         content = <GameSettingsScreen gameType = 'singleplayer'/>
-         break;
-      case 'GameSettingScreen-Host'://
-         content = <GameSettingsScreen gameType = 'multiplayer'/>
+      case 'GameSettingView':
+         content = <GameSettingsView {...attributes}>{children}</GameSettingsView>
          break;
       case 'MatchListings':
-         content = <MatchesScreen/>
+         content = <MatchesView {...attributes}>{children}</MatchesView>
          break;
-      case 'LoadingScreen-Connect':
-         content = <LoadingScreen 
-            //todo - Put Websocket connect function here
-            onCompletion = {() => transitions.slideRight('MatchListings')}
-            task = {new Promise((resolve, reject) => setTimeout(resolve, 3000))}
-         >Connecting to Server</LoadingScreen>
+      case 'LoadingView':
+         content = <LoadingView {...attributes}>{children}</LoadingView>
          break;
+      case 'SingleplayerView':
+         //todo - Put request for word/match breakdown
+         content = <SingleplayerView {...attributes}>{children}</SingleplayerView>
+         break;
+      case 'EndingView':
+         content = <EndingView {...attributes}>{children}</EndingView>
    }
    return content;
 };
@@ -124,20 +160,23 @@ const App = () => {
       }
    }
 
-   const StartingScreen = () => getScreenRender('UsernameScreen');
-   // const StartingScreen = () => <MatchesScreen/>;
-   // const StartingScreen = () => <LoadingScreen onCompletion = {() => {}}>Loading</LoadingScreen>
+   const StartingView = () => getScreenRender('UsernameView');
 
+   //Creates the state objects for the transitions to use
    slides.slideOne = new SlideState('slideOne', useState('slideLeft'), useState(<></>), useState(false));
-   slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingScreen/>), useState(false));
-   slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false))
+   slides.slideTwo = new SlideState('slideTwo', useState('slideMiddle'), useState(<StartingView/>), useState(false));
+   slides.slideThree = new SlideState('slideThree', useState('slideRight'), useState(<></>), useState(false));
+   fadeStatus = new FadeState(useState('forceHidden'));
 
    useEffect(() => {
-      window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
+      // window.addEventListener('unload', async () => sendPOSTRequest(mainURL + '/close', clientUser.browserID));
    }, [])
 
    return (
       <>
+         <AlertInterface/>
+         <PromptInterface/>
+         <div id = 'fadeCover' className = {fadeStatus.value} onAnimationEnd = {fadeCallback}/>
          <section id = 'slideOne' className = {slides.slideOne.classState} onTransitionEnd = {() => {selfDeleteEvent('slideOne')}}>
             {slides.slideOne.contentState}
          </section>
@@ -152,3 +191,4 @@ const App = () => {
 }
 
 export default App;
+export const TransitionContext = createContext(transitions);

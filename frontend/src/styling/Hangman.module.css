@@ -1,11 +1,32 @@
-/* This file is dedicated solely to the animation of thd hangman */
-.hangman-animation {
+/* Animation assignments */
+.swing {
    animation-name: swing;
    animation-duration: 2s;
    animation-iteration-count: infinite;
-   transform-origin: 27.5% 20%;
+}
+.bob {
+   animation-name: bob;
+   animation-duration: 2s;
+   animation-iteration-count: infinite;
 }
 
+/* Transition properties for the hangman body parts */
+.swing > path {
+   transition: opacity 0.2s;
+}
+.bob > path {
+   transition: opacity 0.2s;
+}
+
+/* Visibility designations */
+.shown {
+   opacity: 1;
+}
+.hidden {
+   opacity: 0;
+}
+
+/* Animation definitions for the hangman */
 @keyframes swing {
    0% {
       rotate: -10deg;
@@ -17,3 +38,16 @@
       rotate: -10deg;
    }
 }
+
+@keyframes bob {
+   0% {
+      translate: 0 0;
+   }
+   50% {
+      translate: 0 5%;
+   }
+   100% {
+      translate: 0 0;
+   }
+}
+
