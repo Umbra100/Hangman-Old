@@ -27,10 +27,13 @@ class AlertHandler {
     * @returns {Void}
     */
    alert = (header, body, color) => this.#createAlertFunction(header, body, color)
-   error = (body) => this.alert('Error!', body, 'red')
    info = (body) => this.alert('Info!', body, 'blue');
    affirm = (body) => this.alert('Affirm!', body, 'green')
    notice = (body) => this.alert('Notice!', body, 'white')
+   error = (body) => {
+      if (body instanceof Error) this.alert('Error!', body.stack, 'red');
+      else this.alert('Error!', body, 'red')
+   }
 }
 
 const alertHandler = new AlertHandler(() => {});

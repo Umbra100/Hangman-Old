@@ -19,6 +19,7 @@ const AlertBox = ({ header, body, color, uuid }) => {
    const [expandSVGClass, setExpandSVGClass] = useState(styles.svgRetracted);
    const [expandSVGVisibility, setExpandSVGVisibility] = useState(styles.expandSVGHidden);
 
+
    //If the error message needs multiple lines, add the expand button
    const overflowCheck = () => {
       if (overflowRef.current.clientWidth >= (window.innerWidth * 0.1536)){
@@ -62,11 +63,6 @@ const AlertBox = ({ header, body, color, uuid }) => {
 
    const alertHandler = useContext(AlertContext);
 
-   var bodyHTML = [];
-   for (let textSegment of body.split('\n')){
-      bodyHTML.push(textSegment, <br/>);
-   }
-   bodyHTML.pop();
    return (
       <div className = {styles.alertBox + ' ' + styles[colorClass] + ' ' + alertBoxExpandClass} 
          onAnimationEnd = {() => {
@@ -78,7 +74,7 @@ const AlertBox = ({ header, body, color, uuid }) => {
             <path d = 'M 50 0 L 100 50 L 50 100 L 0 50 Z'/>
          </svg>
          <div>{header}</div>
-         <p ref = {overflowRef} className = {messageExpandClass}>{...bodyHTML}</p>
+         <p ref = {overflowRef} className = {messageExpandClass}>{body}</p>
          <svg viewBox = '0 0 100 100' onClick = {expandClickEvent} className = {styles.expandSVG + ' ' + expandSVGClass + ' ' + expandSVGVisibility}>{expandSVGContent}</svg>
       </div>
    )

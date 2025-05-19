@@ -6,7 +6,7 @@ import { useContext, useState, useRef } from 'react';
 
 import { DefineUserAction } from '../model/packets/ExtendedActionPackets';
 import { DefineUserResponse } from '../model/packets/ExtendedResponsePackets';
-import { sendPOSTRequest } from '../controller/Utilites';
+import { ServerControllerContext } from '../App';
 
 /**
  * The screen that shows a Username input for the game.
@@ -19,7 +19,7 @@ const UsernameView = () => {
    const transitions = useContext(TransitionContext);
    const alertHandler = useContext(AlertContext);
    const clientUser = useContext(SenderContext);
-   const url = useContext(URLContext);
+   const serverController = useContext(ServerControllerContext);
 
    const textInput = useRef('');
    const handleTextArea = (event) => {textInput.current = event.target.value};
@@ -34,18 +34,23 @@ const UsernameView = () => {
          .setUsername(textInput.current)
          .setBrowserID(clientUser.browserID);
       
+      /**@type {DefineUserResponse} */
+      const userData = await serverController.sendPacket(packet)
+         .catch((rej) => {
+            console.log(rej);
+            alertHandler.error("Could not connect to server.");
+         })
+      
       //todo - Add define user handling
       // /**@type {DefineUserResponse} */
       // const userData = await sendPOSTRequest(url + '/define-user', packet)
       //    .catch(() => console.log('Unable to define user credentials'));
 
-      // if (userData !== undefined){
-      //    clientUser.setUserID(userData.userInfo.userID)
-      //    clientUser.setUsername(userData.userInfo.username);
-      // }
-
-      clientUser.setUsername(textInput.current);
-      transitions.slideRight('TitleView');
+      if (userData !== undefined){
+         clientUser.setUserID(userData.userInfo.userID)
+         clientUser.setUsername(userData.userInfo.username);
+         transitions.slideRight('TitleView');
+      }
    }
 
    return (

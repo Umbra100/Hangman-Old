@@ -47,8 +47,9 @@ export const wait = async (ms) => {
 /**
  * Sends a post request to a given URL
  * @param {String} url The URL to send the post request to
- * @param {String} data The data to post. Can either be a string or an object. If it is an object, it will attempt to stringify it.
+ * @param {String | Object} data The data to post. Can either be a string or an object. If it is an object, it will attempt to stringify it.
  * @returns {Object} The data received from the post request in an object
+ * @throws {Error} Error when sending the post request
  */
 export const sendPOSTRequest = async (url, data) => {
    return await fetch(url, {
@@ -61,18 +62,19 @@ export const sendPOSTRequest = async (url, data) => {
          : data
    })
       .then(res => res.json())
-      .catch(rej => console.error(rej.message))
+      .catch(rej => {throw new Error(rej.message)})
 }
 
 /**
  * Sends a get request to a given url
  * @param {String} url The URL to send the get request to
  * @returns {Object} The data returned from the get request in an object
+ * @throws {Error} Error when sending the get request
  */
 export const sendGETRequest = async (url) => {
    return await fetch(url, {
       method: 'GET'
    })
       .then(res => res.json())
-      .catch(rej => console.error(rej.message))
+      .catch(rej => {throw new Error(rej.message)})
 }

@@ -8,18 +8,20 @@ import SingleplayerView from "./view/SingleplayerView"
 import EndingView from "./view/EndingView"
 
 import User from "./model/User"
-import { sendPOSTRequest } from "./controller/Utilites"
 
 import AlertInterface from "./view/generic/AlertInterface"
 import PromptInterface from "./view/generic/PromptInterface"
 
-import matchBreakdown from './model/samplePackets/matchBreakdown.json'
+import ServerController from "./controller/ServerController"
 
 const clientUser = new User(null, null, crypto.randomUUID());
 export const SenderContext = createContext(clientUser);
 
 const mainURL = 'http://localhost:8888';
 export const URLContext = createContext(mainURL);
+
+const serverController = new ServerController(mainURL);
+export const ServerControllerContext = createContext(serverController);
 
 /**
  * @typedef {Object} SlidesTracker
