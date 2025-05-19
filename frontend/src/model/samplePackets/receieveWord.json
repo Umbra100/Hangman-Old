@@ -6,5 +6,9 @@
       "To act against something",
       "When a leader makes a bad decision, people often _____",
       "\"I went to _____ against my mother for making me go to school\""
-   ]
+   ],
+   "wsResponse": {
+      "waitForResponse": false,
+      "subject": null
+   }
 }

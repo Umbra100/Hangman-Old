@@ -1,0 +1,8 @@
+{
+   "type": "response",
+   "subject": "ready-confirm",
+   "wsResponse": {
+      "waitForResponse": true,
+      "subject": "match-update"
+   }
+}

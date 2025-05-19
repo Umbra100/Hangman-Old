@@ -1,0 +1,24 @@
+{
+   "type": "response",
+   "subject": "host-match",
+   "matchInfo": {
+      "matchID": "81fd164a-f625-4bc0-9cac-9a59267bb6fd",
+      "status": "waiting",
+      "word": "banana",
+      "hints": [
+         "This is a type of fruit",
+         "It grows from a tree",
+         "The color of this fruit is yellow"
+      ],
+      "playerOne": {
+         "username": "Billy",
+         "userID": "db286efe-f533-4c09-9b8c-ba1b5f5b1c77",
+         "browserID": "f7a40a6a-1cd0-41f4-8897-fbf2d601cc9a"
+      },
+      "playerTwo": null
+   },
+   "wsResponse": {
+      "waitForResponse": true,
+      "subject": "ready-confirm"
+   }
+}
