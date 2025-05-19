@@ -2,25 +2,12 @@ package finalproject.model.packets.baseClasses;
 
 import finalproject.model.User;
 
-public abstract class ActionPacket {
-   private String type = "action";
-   private String subject;
+public abstract class ActionPacket extends Packet {
    private User sender;
 
    public ActionPacket(String subject, User sender){
-      this.subject = subject;
+      super("action", subject);
       this.sender = sender;
-   }
-
-   public String getType(){
-      return this.type;
-   }
-
-   public String getSubject() {
-      return subject;
-   }
-   public void setSubject(String subject) {
-      this.subject = subject;
    }
 
    protected User getBaseSender() {

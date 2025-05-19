@@ -7,6 +7,8 @@ import io.javalin.http.staticfiles.Location;
 
 import finalproject.model.User;
 import finalproject.model.packets.*;
+import finalproject.model.packets.exchanges.defineUser.DefineUserAction;
+import finalproject.model.packets.exchanges.defineUser.DefineUserResponse;
 
 import java.util.UUID;
 public class WebController {
@@ -33,8 +35,10 @@ public class WebController {
    }
 
    private void createListeners(){
-      webApp.post("/close", ctx -> closeUserEvent(ctx));
-      webApp.post("/define-user", ctx -> defineUserEvent(ctx));
+      webApp.post("/", (ctx) -> {
+
+      });
+      
    }
 
    private void closeUserEvent(Context ctx){

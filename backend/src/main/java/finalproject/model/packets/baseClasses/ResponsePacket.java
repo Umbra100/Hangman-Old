@@ -2,31 +2,17 @@ package finalproject.model.packets.baseClasses;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public abstract class ResponsePacket {
-   private String type = "response";
-   private String subject;
-   
+public abstract class ResponsePacket extends Packet {
    @JsonProperty("wsResponse")
    private WSResponse wsResponse;
 
    public ResponsePacket(String subject){
-      this.subject = subject;
+      super("response", subject);
       this.wsResponse = new WSResponse();
    }
    public ResponsePacket(String subject, WSResponse wsResponse){
-      this.subject = subject;
+      super("response", subject);
       this.wsResponse = wsResponse;
-   }
-
-   public String getType() {
-      return type;
-   }
-
-   public String getSubject() {
-      return subject;
-   }
-   public void setSubject(String subject) {
-      this.subject = subject;
    }
 
    protected WSResponse getBaseWsResponse() {

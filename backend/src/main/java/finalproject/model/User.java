@@ -2,8 +2,6 @@ package finalproject.model;
 
 import java.util.UUID;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-
 public class User {
    private String username;
    private UUID userID;
