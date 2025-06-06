@@ -5,6 +5,7 @@ import finalproject.model.packets.baseClasses.Packet;
 import io.javalin.Javalin;
 import io.javalin.http.Context;
 import io.javalin.http.staticfiles.Location;
+import io.javalin.community.ssl.SslPlugin;
 
 import finalproject.controller.Controller;
 import finalproject.controller.UserController;
@@ -25,8 +26,18 @@ public class WebController {
       this.defineUserHandler = new DefineUserHandler(userController);
       this.wordHandler = new WordHandler();
 
+      SslPlugin ssl = new SslPlugin(config -> {
+         config.insecure = false;
+         config.secure = true;
+         config.securePort = 8888;
+         //todo - research sni stuff
+         config.sniHostCheck = false;
+         config.pemFromClasspath("cert.pem", "key.pem", "hangman!!!12345");
+      });
+
       System.out.println("Starting Javalin App...");
       this.webApp = Javalin.create(config -> {
+         config.registerPlugin(ssl);
          config.staticFiles.add(staticFiles -> {
             staticFiles.location = Location.CLASSPATH;
             staticFiles.directory = "public/";

@@ -24,6 +24,7 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 
     implementation("io.javalin:javalin:6.6.0")
+    implementation("io.javalin.community.ssl:ssl-plugin:6.6.0")
     implementation("org.slf4j:slf4j-simple:2.0.16")
 
     implementation("com.fasterxml.jackson.core:jackson-databind:2.19.0")
@@ -42,10 +43,10 @@ sourceSets {
 
 shadowJar {
     relocate 'io.javalin:javalin:6.6.0', 'shadow.io.javalin'
-   //  relocate 'org.slf4j:slf4j-simple:2.0.17', 'shadow.org.slf4j'
     relocate 'com.fasterxml.jackson.core:jackson-databind:2.13.2', 'shadow.com.fasterxml.jackson.core'
 
     archiveFileName = 'FinalProject.jar'
+    mergeServiceFiles()
 }
 
 // Apply a specific Java toolchain to ease working on different environments.

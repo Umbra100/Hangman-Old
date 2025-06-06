@@ -1,6 +1,5 @@
 import * as styles from '../styling/views/MatchesView.module.css'
 import { useState, useEffect, useContext } from "react";
-import data from '../model/samplePackets/matchListings.json'
 
 import BackButton from './generic/BackButton';
 import { MatchListing } from "../model/packets/ExtendedResponsePackets";

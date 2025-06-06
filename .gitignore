@@ -13,3 +13,9 @@ frontend/.DS_Store
 
 backend/src/main/resources/public/*
 backend/bin/main/public/*
+
+#Ignore unnecessary elements in the react backend project
+backend/src/main/resources/cert.pem
+backend/src/main/resources/key.pem
+
+backend/bin/*

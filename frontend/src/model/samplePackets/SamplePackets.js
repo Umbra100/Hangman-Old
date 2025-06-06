@@ -11,5 +11,4 @@ class SamplePackets {
    static hostMatch = hostMatch;
    static readyConfirm = readyConfirm;
 }
-
 export default SamplePackets;
